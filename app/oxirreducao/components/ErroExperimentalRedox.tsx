@@ -386,11 +386,11 @@ const rotuloAnalito =
 
   const classificacaoPF =
     coincideComPF
-      ? "Coincidente com o PF teórico"
+      ? "Coincidente com o PEpot"
       : desvioPFAbsoluto <
           0
-        ? "Antes do PF teórico"
-        : "Após o PF teórico";
+        ? "Antes do PEpot"
+        : "Após o PEpot";
 
 
   const impactoAnalitico =
@@ -535,18 +535,17 @@ const rotuloAnalito =
       <header className="precipitacaoErrorExpandedIntro">
         <div>
           <span className="precipitacaoSectionLabel">
-            Erro experimental
+            Análise do ponto final observado
           </span>
 
           <h5>
-            PE × PF teórico × PF experimental
+            PE teórico × PEpot × PF observado
           </h5>
 
           <p>
-            Compare o ponto final observado
-            experimentalmente com o ponto de equivalência
-            estequiométrico e com o PF teórico determinado
-            pelas derivadas da curva potenciométrica.
+            Compare o ponto final observado visualmente (PF) com o PE teórico,
+            calculado pela estequiometria, e com o PEpot estimado
+            pelas derivadas da curva potenciométrica calculada pelo modelo.
           </p>
         </div>
       </header>
@@ -589,7 +588,7 @@ const rotuloAnalito =
 
           <article>
             <span>
-              PE teórico
+              PE teórico (estequiométrico)
             </span>
 
             <strong>
@@ -604,7 +603,7 @@ const rotuloAnalito =
 
           <article>
             <span>
-              PF teórico
+              PEpot
             </span>
 
             <strong>
@@ -619,7 +618,7 @@ const rotuloAnalito =
 
           <article>
             <span>
-              Erro relativo teórico
+              Desvio relativo PEpot–PEteo
             </span>
 
             <strong>
@@ -637,11 +636,11 @@ const rotuloAnalito =
       <div className="precipitacaoErrorWorkspace">
         <aside className="precipitacaoErrorControls">
           <span className="precipitacaoSectionLabel">
-            Determinação experimental
+            Determinação do PF visual observado
           </span>
 
           <h6>
-            Informe o PF observado
+            Informe o PF visual observado
           </h6>
 
           <p>
@@ -657,7 +656,7 @@ const rotuloAnalito =
             className="precipitacaoErrorForm"
           >
             <label htmlFor="volumeExperimentalRedox">
-              PF experimental
+              PF visual observado
             </label>
 
             <div className="precipitacaoErrorInputGroup">
@@ -731,7 +730,7 @@ const rotuloAnalito =
               type="submit"
               className="precipitacaoErrorPrimaryButton"
             >
-              Analisar erro experimental
+              Analisar desvio do PF observado
             </button>
           </form>
 
@@ -743,7 +742,7 @@ const rotuloAnalito =
               usarPFTeorico
             }
           >
-            Usar o PF teórico
+            Usar o PEpot
           </button>
 
 
@@ -783,13 +782,12 @@ const rotuloAnalito =
               </span>
 
               <h6>
-                PE × PF teórico × PF experimental
+                PE teórico × PEpot × PF observado
               </h6>
 
               <p>
-                A curva mostra simultaneamente o ponto de
-                equivalência, o ponto final matemático e o
-                volume observado experimentalmente.
+                A curva mostra o PE teórico, o PEpot estimado pelas
+                derivadas e o volume do PF observado na titulação.
               </p>
             </div>
           </header>
@@ -816,7 +814,7 @@ const rotuloAnalito =
 
           <footer>
             <span>
-              PE:{" "}
+              PE teórico:{" "}
               <strong>
                 {formatarNumero(
                   volumePE,
@@ -827,7 +825,7 @@ const rotuloAnalito =
             </span>
 
             <span>
-              PF teórico:{" "}
+              PEpot:{" "}
               <strong>
                 {formatarNumero(
                   volumePFTeorico,
@@ -838,7 +836,7 @@ const rotuloAnalito =
             </span>
 
             <span>
-              PF experimental:{" "}
+              PF observado:{" "}
               <strong>
                 {formatarNumero(
                   volumeExperimental,
@@ -874,7 +872,7 @@ const rotuloAnalito =
 
         <article>
           <span>
-            PF teórico
+            PEpot
           </span>
 
           <strong>
@@ -893,7 +891,7 @@ const rotuloAnalito =
 
         <article>
           <span>
-            PF experimental
+            PF observado
           </span>
 
           <strong>
@@ -924,7 +922,7 @@ const rotuloAnalito =
           </strong>
 
           <small>
-            VPF(exp) − VPE
+            V(PF observado) − V(PE teórico)
           </small>
         </article>
 
@@ -943,7 +941,7 @@ const rotuloAnalito =
           </strong>
 
           <small>
-            ((VPF − VPE) / VPE) × 100
+            ((V(PF observado) − V(PE teórico)) / V(PE teórico)) × 100
           </small>
         </article>
 
@@ -979,7 +977,7 @@ const rotuloAnalito =
             </span>
 
             <h6>
-              Condição no PF experimental
+              Condição no PF observado
             </h6>
           </header>
 
@@ -1025,7 +1023,7 @@ const rotuloAnalito =
 
             <article>
               <span>
-                Posição vs. PE
+                Posição vs. PE teórico
               </span>
 
               <strong>
@@ -1038,7 +1036,7 @@ const rotuloAnalito =
 
             <article>
               <span>
-                Posição vs. PF
+                Posição vs. PEpot
               </span>
 
               <strong>
@@ -1052,11 +1050,11 @@ const rotuloAnalito =
 
           <div className="precipitacaoErrorChemicalExplanation">
             <strong>
-              Desvio em relação ao PF teórico
+              Desvio em relação ao PEpot
             </strong>
 
             <p>
-              O PF experimental está{" "}
+              O PF observado está{" "}
               <strong>
                 {formatarComSinal(
                   desvioPFAbsoluto,
@@ -1064,7 +1062,7 @@ const rotuloAnalito =
                 )}{" "}
                 mL
               </strong>{" "}
-              em relação ao PF matemático, correspondendo
+              em relação ao PEpot estimado pela curva, correspondendo
               a{" "}
               <strong>
                 {formatarComSinal(
@@ -1104,7 +1102,7 @@ const rotuloAnalito =
             </strong>
 
             <small>
-              VPF experimental ÷ VPE
+              V(PF observado) ÷ V(PE teórico)
             </small>
           </div>
 
@@ -1135,18 +1133,17 @@ const rotuloAnalito =
 
             <strong>
               {dentroTolerancia
-                ? "Erro experimental aceitável para a tolerância informada."
-                : "Erro experimental acima da tolerância informada."}
+                ? "Desvio do PF observado dentro da tolerância informada."
+                : "Desvio do PF observado acima da tolerância informada."}
             </strong>
           </div>
 
 
           <p>
-            O erro total considera o PF experimental em
-            relação ao PE estequiométrico. O desvio
-            operacional, por outro lado, compara o PF
-            experimental diretamente com o PF teórico
-            determinado pela curva.
+            O erro total compara o PF observado com o PE teórico
+            (estequiométrico). O desvio operacional compara
+            o PF observado diretamente com o PEpot estimado
+            pelas derivadas da curva.
           </p>
         </section>
       </div>
@@ -1158,7 +1155,7 @@ const rotuloAnalito =
         </span>
 
         <h6>
-          Interpretação do erro experimental
+          Interpretação dos desvios
         </h6>
 
         <p>
@@ -1170,7 +1167,7 @@ const rotuloAnalito =
             )}{" "}
             mL
           </strong>
-          , enquanto o PF teórico calculado pela primeira
+          , enquanto o PEpot estimado pela primeira
           derivada é{" "}
           <strong>
             {formatarNumero(
@@ -1179,7 +1176,7 @@ const rotuloAnalito =
             )}{" "}
             mL
           </strong>
-          . O PF experimental informado foi{" "}
+          . O PF observado informado foi{" "}
           <strong>
             {formatarNumero(
               volumeExperimental,
@@ -1195,7 +1192,7 @@ const rotuloAnalito =
             )}
             %
           </strong>
-          . Em relação ao PF teórico, o desvio operacional
+          . Em relação ao PEpot, o desvio operacional
           foi de{" "}
           <strong>
             {formatarComSinal(
@@ -1502,7 +1499,7 @@ function GraficoErroExperimentalRedox({
     <svg
       viewBox={`0 0 ${largura} ${altura}`}
       role="img"
-      aria-label="Comparação entre PE, PF teórico e PF experimental"
+      aria-label="Comparação entre PE teórico, PEpot e PF observado"
     >
       {ticksY.map(
         (
@@ -1737,7 +1734,7 @@ function GraficoErroExperimentalRedox({
         y="40"
         className="erroGraficoRotulo"
       >
-        PF teórico
+        PEpot
       </text>
 
 
@@ -1753,7 +1750,7 @@ function GraficoErroExperimentalRedox({
         fontSize="13"
         fontWeight="750"
       >
-        PF experimental
+        PF observado
       </text>
 
 

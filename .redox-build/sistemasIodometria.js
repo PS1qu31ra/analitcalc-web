@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.buscarSistemaIodometria = exports.sistemasIodometria = exports.SISTEMA_IODATO = exports.SISTEMA_HIPOCLORITO = exports.SISTEMA_PEROXIDO_IODOMETRIA = exports.SISTEMA_OXIGENIO_DISSOLVIDO = exports.SISTEMA_COBRE_II = exports.SISTEMA_CLORO_ATIVO = void 0;
+exports.buscarSistemaIodometria = exports.sistemasIodometria = exports.SISTEMA_IODATO = exports.SISTEMA_HIPOCLORITO = exports.SISTEMA_PEROXIDO_IODOMETRIA = exports.SISTEMA_CLORO_ATIVO = void 0;
 /* =========================================================
  * SISTEMAS
  * ======================================================= */
@@ -13,26 +13,6 @@ exports.SISTEMA_CLORO_ATIVO = {
     titulante: "Na₂S₂O₃",
     status: "disponivel",
     observacao: "Primeiro sistema da iodometria. O cloro oxida I⁻ e forma I₃⁻, que é titulado com S₂O₃²⁻.",
-};
-exports.SISTEMA_COBRE_II = {
-    id: "cobre-ii",
-    nome: "Cobre(II)",
-    formulaAnalito: "Cu²⁺",
-    nomeCompleto: "Cobre(II) — Cu²⁺",
-    descricao: "Determinação indireta de Cu²⁺ por reação com iodeto e titulação do iodo formado com tiossulfato.",
-    titulante: "Na₂S₂O₃",
-    status: "em_desenvolvimento",
-    observacao: "Sistema será implementado após a validação do cloro ativo.",
-};
-exports.SISTEMA_OXIGENIO_DISSOLVIDO = {
-    id: "oxigenio-dissolvido",
-    nome: "Oxigênio dissolvido",
-    formulaAnalito: "O₂",
-    nomeCompleto: "Oxigênio dissolvido — O₂",
-    descricao: "Determinação indireta de oxigênio dissolvido por formação estequiométrica de iodo.",
-    titulante: "Na₂S₂O₃",
-    status: "em_desenvolvimento",
-    observacao: "Sistema será implementado em etapa posterior.",
 };
 exports.SISTEMA_PEROXIDO_IODOMETRIA = {
     id: "peroxido-hidrogenio",
@@ -69,8 +49,6 @@ exports.SISTEMA_IODATO = {
  * ======================================================= */
 exports.sistemasIodometria = [
     exports.SISTEMA_CLORO_ATIVO,
-    exports.SISTEMA_COBRE_II,
-    exports.SISTEMA_OXIGENIO_DISSOLVIDO,
     exports.SISTEMA_PEROXIDO_IODOMETRIA,
     exports.SISTEMA_HIPOCLORITO,
     exports.SISTEMA_IODATO,

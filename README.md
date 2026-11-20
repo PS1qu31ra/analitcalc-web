@@ -29,4 +29,4 @@ npm run test:redox
 npm run build
 ```
 
-O `test:redox` foi executado após as alterações: **50 testes aprovados**. O build Next.js completo deve ser confirmado no ambiente local do projeto.
+O `test:redox` foi executado após as alterações: **58 testes aprovados**. O build Next.js completo deve ser confirmado no ambiente local do projeto.

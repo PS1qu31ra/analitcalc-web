@@ -43,6 +43,7 @@ const {
   E0_TETRATIONATO_TIOS,
   E0_HCLO_CL_25C,
   E0_IO3_I_25C,
+  EXCESSO_KI_PERCENTUAL,
   sistemasIodometria: sistemasIodometriaCore,
 } = require('../.redox-build/iodometria.js');
 const { buscarSistemaIodometria } = require('../.redox-build/sistemasIodometria.js');
@@ -387,14 +388,6 @@ teste('Potenciais padrão da iodometria conferem com o Apêndice 5 de Skoog et a
     1.359, 1e-15, 'E° Cl₂/Cl⁻'
   );
   proximoDe(
-    obterSemirreacao('cobre-ii', 'Redução de Cu²⁺ com precipitação').potencialPadraoV,
-    0.86, 1e-15, 'E° Cu²⁺/CuI'
-  );
-  proximoDe(
-    obterSemirreacao('oxigenio-dissolvido', 'Referência termodinâmica do O₂').potencialPadraoV,
-    1.229, 1e-15, 'E° O₂/H₂O'
-  );
-  proximoDe(
     obterSemirreacao('peroxido-hidrogenio', 'Redução do peróxido').potencialPadraoV,
     1.776, 1e-15, 'E° H₂O₂/H₂O'
   );
@@ -441,7 +434,6 @@ teste('Potenciais padrão globais da geração de I₃⁻ e da titulação confe
   };
 
   proximoDe(potencialGlobalGeracao('cloro-ativo'), 0.823, 1e-12, 'E° global Cl₂/I⁻');
-  proximoDe(potencialGlobalGeracao('cobre-ii'), 0.324, 1e-12, 'E° global Cu²⁺/I⁻');
   proximoDe(potencialGlobalGeracao('peroxido-hidrogenio'), 1.240, 1e-12, 'E° global H₂O₂/I⁻');
   proximoDe(potencialGlobalGeracao('hipoclorito'), 0.9585, 1e-12, 'E° global HClO/I⁻');
   proximoDe(
@@ -461,8 +453,6 @@ teste('Potenciais padrão globais da geração de I₃⁻ e da titulação confe
 teste('Todas as semirreações do par I₃⁻/I⁻ são exibidas no sentido de redução', () => {
   const esperadas = [
     ['cloro-ativo', 'I₃⁻ + 2 e⁻ ⇌ 3 I⁻', 2],
-    ['cobre-ii', 'I₃⁻ + 2 e⁻ ⇌ 3 I⁻', 2],
-    ['oxigenio-dissolvido', '2 I₃⁻ + 4 e⁻ ⇌ 6 I⁻', 4],
     ['peroxido-hidrogenio', 'I₃⁻ + 2 e⁻ ⇌ 3 I⁻', 2],
     ['hipoclorito', 'I₃⁻ + 2 e⁻ ⇌ 3 I⁻', 2],
     ['iodato', '3 I₃⁻ + 6 e⁻ ⇌ 9 I⁻', 6],
@@ -493,11 +483,9 @@ teste('O PE formal usa a média ponderada dos E° (2 e 2 elétrons)', () => {
   );
 });
 
-teste('Os seis sistemas usam a média ponderada no volume estequiométrico de PE', () => {
+teste('Os quatro sistemas ativos usam a média ponderada no volume estequiométrico de PE', () => {
   const sistemas = [
     'cloro-ativo',
-    'cobre-ii',
-    'oxigenio-dissolvido',
     'peroxido-hidrogenio',
     'hipoclorito',
     'iodato',
@@ -520,11 +508,13 @@ teste('Busca binária identifica antes, PE e após o PE', () => {
   assert.equal(localizarRegiaoIodometriaPorBuscaBinaria(30, 25), 'apos_pe');
 });
 
-teste('Estequiometria do cloro calcula automaticamente o KI mínimo: 3 I⁻ por Cl₂', () => {
+teste('Estequiometria do cloro calcula o consumo total de iodeto: 3 I⁻ por Cl₂', () => {
   proximoDe(resumoIodo.molAnalitoInicial, 0.00025, 1e-15, 'mol Cl₂');
   proximoDe(resumoIodo.molI3Gerado, 0.00025, 1e-15, 'mol I₃⁻ gerado');
-  proximoDe(resumoIodo.molKIMinimo, 0.00075, 1e-15, 'mol KI mínimo');
-  proximoDe(resumoIodo.concentracaoKIMinimaMolL, 0.03, 1e-15, '[KI] mínima');
+  proximoDe(resumoIodo.molKIEstequiometrico, 0.00075, 1e-15, 'mol KI estequiométrico');
+  proximoDe(resumoIodo.molKIComExcesso, 0.0015, 1e-15, 'mol KI com 100% de excesso');
+  proximoDe(resumoIodo.concentracaoKIComExcessoMolL, 0.06, 1e-15, '[KI] com 100% de excesso');
+  assert.equal(resumoIodo.percentualExcessoKI, 100);
 });
 
 teste('Antes do PE reproduz a validação em 10 mL e fecha o equilíbrio dos dois pares', () => {
@@ -608,13 +598,15 @@ teste('Balanços de I₃⁻, I⁻, tiossulfato e tetrationato fecham antes, no e
   }
 });
 
-teste('A quantidade e a concentração mínima de KI são calculadas sem campo de entrada', () => {
+teste('A quantidade e a concentração de KI com 100% de excesso são calculadas sem campo de entrada', () => {
   const entrada = entradaPadraoIodometria('cloro-ativo');
   const resumo = calcularResumoEstequiometricoIodometria(entrada);
 
   assert.equal(Object.hasOwn(entrada, 'concentracaoIodetoInicialMolL'), false);
-  proximoDe(resumo.molKIMinimo, 0.00075, 1e-15, 'quantidade mínima de KI');
-  proximoDe(resumo.concentracaoKIMinimaMolL, 0.03, 1e-15, 'concentração mínima de KI');
+  proximoDe(resumo.molKIEstequiometrico, 0.00075, 1e-15, 'KI estequiométrico total');
+  proximoDe(resumo.molKIComExcesso, 0.0015, 1e-15, 'KI total com 100% de excesso');
+  proximoDe(resumo.concentracaoKIComExcessoMolL, 0.06, 1e-15, 'concentração de KI com 100% de excesso');
+  assert.equal(resumo.percentualExcessoKI, EXCESSO_KI_PERCENTUAL);
 });
 
 teste('Em 0 mL o potencial não é inventado; a curva começa no primeiro volume positivo', () => {
@@ -629,11 +621,9 @@ teste('Em 0 mL o potencial não é inventado; a curva começa no primeiro volume
   assert.ok(curva.pontosValidos.every((ponto) => Number.isFinite(ponto.potencialV)));
 });
 
-teste('Consumo de iodeto inclui a formação de I₃⁻ nos seis sistemas', () => {
+teste('Consumo de iodeto inclui a formação de I₃⁻ nos quatro sistemas ativos', () => {
   const casos = [
     ['cloro-ativo', 3],
-    ['cobre-ii', 2.5],
-    ['oxigenio-dissolvido', 6],
     ['peroxido-hidrogenio', 3],
     ['hipoclorito', 3],
     ['iodato', 8],
@@ -642,7 +632,7 @@ teste('Consumo de iodeto inclui a formação de I₃⁻ nos seis sistemas', () =
     const entrada = entradaPadraoIodometria(sistemaId);
     const resumo = calcularResumoEstequiometricoIodometria(entrada);
     proximoDe(
-      resumo.molKIMinimo,
+      resumo.molKIEstequiometrico,
       fator * resumo.molAnalitoInicial,
       1e-14,
       `consumo de I⁻ em ${sistemaId}`
@@ -650,11 +640,35 @@ teste('Consumo de iodeto inclui a formação de I₃⁻ nos seis sistemas', () =
   }
 });
 
-teste('Os seis sistemas iodimétricos geram curvas contínuas e potenciais finitos', () => {
+teste('O cálculo de KI aplica 100% de excesso sobre a estequiometria global nos quatro sistemas', () => {
+  const casos = [
+    ['cloro-ativo', 3],
+    ['peroxido-hidrogenio', 3],
+    ['hipoclorito', 3],
+    ['iodato', 8],
+  ];
+  for (const [sistemaId, coeficienteIodeto] of casos) {
+    const entrada = entradaPadraoIodometria(sistemaId);
+    const resumo = calcularResumoEstequiometricoIodometria(entrada);
+    const molEstequiometricoEsperado = coeficienteIodeto * resumo.molAnalitoInicial;
+    proximoDe(
+      resumo.molKIComExcesso,
+      molEstequiometricoEsperado * 2,
+      1e-14,
+      `KI com 100% de excesso em ${sistemaId}`
+    );
+    proximoDe(
+      resumo.concentracaoKIComExcessoMolL,
+      entrada.concentracaoAnalitoMolL * coeficienteIodeto * 2,
+      1e-12,
+      `[KI] com 100% de excesso em ${sistemaId}`
+    );
+  }
+});
+
+teste('Os quatro sistemas iodimétricos ativos geram curvas contínuas e potenciais finitos', () => {
   const sistemas = [
     'cloro-ativo',
-    'cobre-ii',
-    'oxigenio-dissolvido',
     'peroxido-hidrogenio',
     'hipoclorito',
     'iodato',
@@ -710,7 +724,7 @@ teste('Antes e depois do PE preservam os potenciais de Nernst da validação; o 
   proximoDe(depois.potencialV, 0.1729, 0.0001, 'Nernst depois do PE');
 });
 
-teste('As derivadas da curva iodimétrica são finitas e localizam o PF próximo ao PE', () => {
+teste('As derivadas da curva iodimétrica são finitas e localizam o PEpot próximo ao PE teórico', () => {
   const curva = gerarCurvaIodometria({ entrada: entradaIodo });
   const derivadas = calcularDerivadasIodometria(curva.pontosValidos);
   assert.ok(Number.isFinite(derivadas.volumePFPrimeiraDerivadaMl));
@@ -736,6 +750,12 @@ teste('A busca do motor iodimétrico rejeita identificador desconhecido', () => 
     () => buscarSistemaIodometriaCore('sistema-inexistente'),
     /desconhecido/
   );
+});
+
+teste('Cobre(II) e oxigênio dissolvido não integram os sistemas ativos da iodometria', () => {
+  assert.equal(sistemasIodometriaCore.length, 4);
+  assert.throws(() => buscarSistemaIodometriaCore('cobre-ii'), /desconhecido/);
+  assert.throws(() => buscarSistemaIodometriaCore('oxigenio-dissolvido'), /desconhecido/);
 });
 
 // 5 — Não mascarar sistema iodimétrico inválido.

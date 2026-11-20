@@ -16,39 +16,41 @@ Reações:
 - Geração do iodo: `Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻`
 - Titulação: `I₃⁻ + 2 S₂O₃²⁻ ⇌ 3 I⁻ + S₄O₆²⁻`
 
-## KI mínimo
+## Quantidade de KI com 100% de excesso
 
 `n(Cl₂) = 0,010 × 0,025 = 2,50 × 10⁻⁴ mol`
 
-`n(KI) mínimo = 3 × n(Cl₂) = 7,50 × 10⁻⁴ mol = 0,75 mmol`
+`n(KI) estequiométrico = 3 × n(Cl₂) = 7,50 × 10⁻⁴ mol = 0,75 mmol`
 
-`[KI] mínima na mistura = 0,75 mmol / 25,00 mL = 0,030 mol/L`
+`n(KI) com 100% de excesso = 2 × 0,75 mmol = 1,50 mmol`
 
-Esse é o limite estequiométrico. O procedimento experimental deve usar KI em excesso. Como a validação não informa o volume da solução-estoque adicionado, o AnalitCalc apresenta o mínimo estequiométrico, mas não presume o excesso operacional. O excesso real pode alterar as atividades e a curva experimental.
+`[KI] de referência = 1,50 mmol / 25,00 mL = 0,0600 mol/L`
 
-## Por que o motor foi alterado
+O coeficiente 3 da reação global `Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻` já inclui o iodeto oxidado e o iodeto incorporado ao I₃⁻. O excesso de 100% é aplicado sobre essa quantidade estequiométrica total, portanto a quantidade final de KI é o dobro. A concentração exibida usa o volume inicial da amostra como referência; a concentração da solução-estoque depende do volume de solução de KI efetivamente adicionado.
 
-A versão anterior aplicava uma equação de Nernst isolada antes do PE, outra após o PE e inseria `0,308 V` no PE pela média aritmética ponderada dos potenciais padrão. Isso cria assíntotas nos dois ramos: o potencial tende a valores divergentes quando o reagente limitante se aproxima de zero. A derivada numérica, portanto, gera picos artificiais.
+**Nota sobre a curva:** a dose de KI com excesso é apresentada como orientação de preparo. A curva potenciométrica mantém os balanços e as referências da validação acadêmica atual; o iodeto adicional não é somado ao iodeto livre do modelo, pois a concentração real após a adição depende do volume e da concentração da solução-estoque. Assim, os potenciais de referência já validados não são alterados por esta atualização da dose de KI.
 
-A média `0,308 V` continua disponível no código apenas como referência formal dos potenciais padrão. Ela não é usada como potencial real de equilíbrio, pois os quocientes de Nernst contêm potências estequiométricas diferentes (`[I⁻]³/[I₃⁻]` e `[S₂O₃²⁻]²/[S₄O₆²⁻]`).
+## Modelo de equilíbrio e tratamento do PE
 
-A nova implementação resolve simultaneamente:
+Antes e depois do PE, o motor resolve simultaneamente os potenciais dos pares I₃⁻/I⁻ e S₄O₆²⁻/S₂O₃²⁻ pelas equações de Nernst, usando os balanços de matéria da reação:
 
-`E(I₃⁻/I⁻) = E(S₄O₆²⁻/S₂O₃²⁻)`
+`I₃⁻ + 2 S₂O₃²⁻ ⇌ 3 I⁻ + S₄O₆²⁻`
 
-A extensão da reação é encontrada por bisseção em escala logarítmica, preservando os balanços de massa e evitando subtrações numéricas instáveis perto do PE. O modelo usa o KI mínimo estequiométrico; o excesso experimental não informado não é inventado.
+A extensão da reação é encontrada por bisseção em escala logarítmica, preservando os balanços de massa e evitando subtrações numéricas instáveis quando a reação se aproxima da completude.
+
+No volume exato do PE estequiométrico, o código aplica a referência formal de potencial adotada na validação acadêmica: a média ponderada dos potenciais padrão dos dois pares, igual a `0,308 V`. Nesse ponto, os balanços estequiométricos são aplicados diretamente: `I₃⁻ = 0`, `S₂O₃²⁻ = 0`, `I⁻ = 3 n(I₃⁻ inicial)` e `S₄O₆²⁻ = n(I₃⁻ inicial)`.
+
+O ponto exato do PE é excluído do cálculo das derivadas. Assim, a primeira e a segunda derivadas são calculadas nos ramos anteriores e posteriores ao PE, sem usar a referência formal isolada como se fosse um ponto interpolado da curva. Isso evita um pico numérico artificial na transição entre os critérios de cálculo.
 
 ## Resultados de referência do motor
 
 | Volume de Na₂S₂O₃ | Potencial calculado |
 |---:|---:|
 | 10,00 mL | 0,6494528 V |
-| 25,00 mL (PE) | 0,4633316 V |
+| 25,00 mL (PE teórico) | 0,3080000 V (referência formal) |
 | 30,00 mL | 0,1728938 V |
 
 Em 10,00 mL, os valores de `[I₃⁻]` e `[I⁻]` permanecem compatíveis com a validação acadêmica (0,004286 e 0,008571 mol/L, respectivamente). Em 30,00 mL, `[S₂O₃²⁻]` e `[S₄O₆²⁻]` também reproduzem os valores da validação.
-
-**Alteração metodológica explícita:** o potencial no PE passa de 0,308 V (média formal usada no documento) para aproximadamente 0,4633 V, resultado da resolução simultânea das duas equações de Nernst com os balanços da reação. Essa mudança é necessária para produzir uma curva contínua e derivadas sem singularidades artificiais.
 
 ## Volume zero
 
@@ -56,7 +58,7 @@ Em 0,00 mL ainda não há tiossulfato/tetrationato para definir o equilíbrio en
 
 ## Outros sistemas iodimétricos
 
-O mesmo resolvedor é aplicado aos seis sistemas cadastrados. A quantidade inicial de I₃⁻ e o volume de equivalência continuam determinados pela estequiometria específica de cada analito.
+O mesmo resolvedor é aplicado aos quatro sistemas ativos: cloro ativo, peróxido de hidrogênio, hipoclorito e iodato. A quantidade inicial de I₃⁻ e o volume de equivalência continuam determinados pela estequiometria específica de cada analito.
 
 
 ## Dedução dos potenciais padrão globais apresentada na interface
@@ -66,12 +68,9 @@ A aba **Semirreações** agora explicita a construção das reações globais po
 | Sistema | E°red do analito | E°red(I₃⁻/I⁻) | E°global = E°cátodo − E°ânodo |
 |---|---:|---:|---:|
 | Cl₂ | +1,359 V | +0,536 V | +0,823 V |
-| Cu²⁺/CuI(s) | +0,860 V | +0,536 V | +0,324 V |
 | H₂O₂ | +1,776 V | +0,536 V | +1,240 V |
 | HClO/Cl⁻ | +1,4945 V | +0,536 V | +0,9585 V |
 | IO₃⁻/I⁻ | +1,0859167 V | +0,536 V | +0,5499167 V |
-
-No método de Winkler, o O₂ não é tratado como oxidante direto do I⁻. O oxigênio é fixado por espécies de manganês e, após acidificação, ocorre a liberação do iodo. Por isso, a interface apresenta E°(O₂/H₂O) como referência termodinâmica, mas não calcula um potencial global direto O₂/I⁻.
 
 Para a etapa titulométrica comum:
 

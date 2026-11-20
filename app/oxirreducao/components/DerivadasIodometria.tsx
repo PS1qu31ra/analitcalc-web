@@ -261,11 +261,11 @@ function GraficoDerivadaIodometria({
       <div className="oxirreducaoDerivativeLegend">
         <span>
           <i className="oxirreducaoDerivativeLegendPE" />
-          Ponto de equivalência
+          PE teórico (estequiométrico)
         </span>
         <span>
           <i className="oxirreducaoDerivativeLegendPF" />
-          Ponto final pela derivada
+          PEpot pela derivada
         </span>
       </div>
     </div>
@@ -297,34 +297,35 @@ export default function DerivadasIodometria({
     <section className="oxirreducaoTabPanel">
       <header className="oxirreducaoTabHeader">
         <span className="oxirreducaoSectionLabel">Derivadas</span>
-        <h3>PE estequiométrico × PF potenciométrico</h3>
+        <h3>PE teórico × PEpot</h3>
         <p>
-          A curva iodimétrica é descendente. Por isso, a primeira derivada
-          apresenta um vale negativo próximo ao PE. A segunda derivada muda
-          de sinal na região de maior inclinação. Ambas são calculadas sobre
-          a mesma curva contínua de equilíbrio, sem interromper os dados na
-          vizinhança da equivalência.
+          O PE teórico é calculado pela estequiometria global da iodometria,
+          considerando a geração de I₃⁻ e sua titulação com tiossulfato.
+          O PEpot (ponto de equivalência potenciométrico) é estimado pela
+          região de inflexão da curva potenciométrica calculada pelo modelo.
+          Como o potencial diminui durante a titulação, a primeira derivada
+          apresenta um vale negativo; a segunda derivada cruza zero nessa região.
         </p>
       </header>
 
       <div className="oxirreducaoDerivativeSummary">
         <article>
-          <span>PE estequiométrico</span>
+          <span>PE teórico (estequiométrico)</span>
           <strong>{formatarNumero(volumeEquivalenciaMl, 3)} mL</strong>
           <small>Determinado pela reação global</small>
         </article>
         <article>
-          <span>PF — 1ª derivada</span>
+          <span>PEpot — 1ª derivada</span>
           <strong>{formatarNumero(derivadas.volumePFPrimeiraDerivadaMl, 3)} mL</strong>
           <small>Vale de dE/dV</small>
         </article>
         <article>
           <span>Desvio — 1ª derivada</span>
           <strong>{formatarNumero(erroPrimeira, 4)} mL</strong>
-          <small>PF₁ − PE</small>
+          <small>PEpot₁ − PEteo</small>
         </article>
         <article>
-          <span>PF — 2ª derivada</span>
+          <span>PEpot — 2ª derivada</span>
           <strong>
             {derivadas.volumePFSegundaDerivadaMl !== null
               ? `${formatarNumero(derivadas.volumePFSegundaDerivadaMl, 3)} mL`
@@ -332,14 +333,14 @@ export default function DerivadasIodometria({
           </strong>
           <small>
             {erroSegunda !== null
-              ? `PF₂ − PE = ${formatarNumero(erroSegunda, 4)} mL`
+              ? `PEpot₂ − PEteo = ${formatarNumero(erroSegunda, 4)} mL`
               : "Sem cruzamento real por zero"}
           </small>
         </article>
         <article>
           <span>Extremo de dE/dV</span>
           <strong>{formatarNumero(derivadas.valorExtremoPrimeiraDerivada, 4)}</strong>
-          <small>V·mL⁻¹</small>
+          <small>V/mL</small>
         </article>
       </div>
 
@@ -348,13 +349,13 @@ export default function DerivadasIodometria({
           <span>1ª derivada</span>
           <h4>ΔE / ΔV</h4>
           <p>
-            O potencial diminui com a adição de tiossulfato. O ponto final é
+            O potencial diminui com a adição de tiossulfato. O PEpot é
             estimado pelo mínimo algébrico (vale) da primeira derivada.
           </p>
         </header>
         <GraficoDerivadaIodometria
           pontos={pontosPrimeira}
-          tituloEixoY="ΔE/ΔV (V·mL⁻¹)"
+          tituloEixoY="ΔE/ΔV (V/mL)"
           volumeEquivalenciaMl={volumeEquivalenciaMl}
           volumeDestaque={derivadas.volumePFPrimeiraDerivadaMl}
           valorDestaque={derivadas.valorExtremoPrimeiraDerivada}
@@ -366,14 +367,14 @@ export default function DerivadasIodometria({
           <span>2ª derivada</span>
           <h4>Δ²E / ΔV²</h4>
           <p>
-            O ponto final pela segunda derivada é identificado no cruzamento
+            O PEpot pela segunda derivada é identificado no cruzamento
             real por zero, que marca a mudança de concavidade da curva
             potenciométrica.
           </p>
         </header>
         <GraficoDerivadaIodometria
           pontos={pontosSegunda}
-          tituloEixoY="Δ²E/ΔV² (V·mL⁻²)"
+          tituloEixoY="Δ²E/ΔV² (V/mL²)"
           volumeEquivalenciaMl={volumeEquivalenciaMl}
           volumeDestaque={derivadas.volumePFSegundaDerivadaMl}
           valorDestaque={
@@ -386,10 +387,11 @@ export default function DerivadasIodometria({
       <div className="oxirreducaoEducationalNote">
         <strong>Como interpretar?</strong>
         <p>
-          A linha tracejada marca o PE estequiométrico. O vale da primeira
-          derivada e o cruzamento da segunda derivada são métodos
-          independentes para estimar o ponto final. Como a curva é contínua,
-          não há faixa artificialmente removida ao redor do PE.
+          A linha tracejada marca o PE teórico (estequiométrico). O vale da
+          primeira derivada e o cruzamento da segunda derivada são métodos
+          independentes para estimar o PEpot. Pequenas diferenças entre as
+          estimativas podem ocorrer devido à discretização e às aproximações
+          numéricas da curva.
         </p>
       </div>
     </section>

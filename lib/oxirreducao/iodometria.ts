@@ -6,8 +6,6 @@ import { calcularDerivadasRedox } from "./derivadas";
 
 export type SistemaIodometriaId =
   | "cloro-ativo"
-  | "cobre-ii"
-  | "oxigenio-dissolvido"
   | "peroxido-hidrogenio"
   | "hipoclorito"
   | "iodato";
@@ -95,6 +93,10 @@ export const ELETRONS_PAR_TETRATIONATO_TIOS = 2;
 /** Constante de Nernst usada nos slides a 25 °C (V por década, para n = 1). */
 export const FATOR_NERNST_25C = 0.0592;
 
+/** Excesso de iodeto adotado para o preparo da mistura iodimétrica. */
+export const EXCESSO_KI_PERCENTUAL = 100;
+const FATOR_KI_COM_EXCESSO = 1 + EXCESSO_KI_PERCENTUAL / 100;
+
 export const REACAO_TIOS =
   "I₃⁻ + 2 S₂O₃²⁻ → 3 I⁻ + S₄O₆²⁻";
 
@@ -160,108 +162,6 @@ export const sistemasIodometria: SistemaIodometria[] = [
       "O cloro ativo é expresso como Cl₂. O iodeto deve estar em excesso para garantir geração quantitativa de iodo.",
     concentracaoAnalitoPadraoMolL: 0.01,
     concentracaoTiossulfatoPadraoMolL: 0.02,
-  },
-  {
-    id: "cobre-ii",
-    nome: "Cobre(II)",
-    formulaAnalito: "Cu²⁺",
-    nomeCompleto: "Cobre(II) — Cu²⁺",
-    descricao:
-      "Cu²⁺ reage com iodeto e forma CuI(s); o iodo oxidado permanece predominantemente como I₃⁻ em excesso de KI.",
-    titulante: "Na₂S₂O₃",
-    indicador: "Amido",
-    semirreacoes: [
-      {
-        titulo: "Redução de Cu²⁺ com precipitação",
-        equacao: "Cu²⁺ + I⁻ + e⁻ ⇌ CuI(s)",
-        eletrons: 1,
-        potencialPadraoV: 0.86,
-        observacao:
-          "O potencial considera a formação de CuI(s), que desloca a reação para a formação de Cu(I).",
-      },
-      {
-        titulo: "Redução do triiodeto",
-        equacao: "I₃⁻ + 2 e⁻ ⇌ 3 I⁻",
-        eletrons: 2,
-        potencialPadraoV: E0_I3_I_25C,
-        observacao: OBSERVACAO_PAR_I3_I_REDUCAO,
-      },
-    ],
-    etapasPreTitulacao: [
-      "2 Cu²⁺ + 5 I⁻ → 2 CuI(s) + I₃⁻",
-    ],
-    reacaoGlobalGeracaoIodo:
-      "2 Cu²⁺ + 5 I⁻ → 2 CuI(s) + I₃⁻",
-    eletronsGeracaoIodo: 2,
-    molI3PorMolAnalito: 0.5,
-    molTiossulfatoPorMolAnalito: 1,
-    molIodetoConsumidoPorMolAnalito: 2.5,
-    relacaoPrimeiraEtapa: "2 Cu²⁺ : 1 I₃⁻",
-    relacaoSegundaEtapa: "1 I₃⁻ : 2 S₂O₃²⁻",
-    relacaoGlobal: "2 Cu²⁺ : 1 I₃⁻ : 2 S₂O₃²⁻",
-    igualdadeMolsPrimeiraEtapa: "n(I₃⁻) = ½ n(Cu²⁺)",
-    igualdadeMolsSegundaEtapa: "n(S₂O₃²⁻) = 2 n(I₃⁻)",
-    igualdadeMolsGlobal: "n(S₂O₃²⁻) = n(Cu²⁺)",
-    agenteOxidantePrimeiraEtapa: "Cu²⁺",
-    agenteRedutorPrimeiraEtapa: "I⁻",
-    observacao:
-      "A formação do precipitado CuI remove Cu(I) do meio e favorece a reação quantitativa com iodeto.",
-    concentracaoAnalitoPadraoMolL: 0.02,
-    concentracaoTiossulfatoPadraoMolL: 0.02,
-  },
-  {
-    id: "oxigenio-dissolvido",
-    nome: "Oxigênio dissolvido",
-    formulaAnalito: "O₂",
-    nomeCompleto: "Oxigênio dissolvido — O₂ (Winkler)",
-    descricao:
-      "O método de Winkler fixa o O₂ por espécies de manganês; após acidificação, iodo equivalente ao O₂ original é liberado e titulado.",
-    titulante: "Na₂S₂O₃",
-    indicador: "Amido",
-    semirreacoes: [
-      {
-        titulo: "Referência termodinâmica do O₂",
-        equacao: "O₂ + 4 H⁺ + 4 e⁻ ⇌ 2 H₂O",
-        eletrons: 4,
-        potencialPadraoV: 1.229,
-        observacao:
-          "É uma referência termodinâmica. No método de Winkler, o O₂ não é titulado diretamente com iodeto: ele é inicialmente fixado por manganês.",
-      },
-      {
-        titulo: "Redução do triiodeto equivalente",
-        equacao: "2 I₃⁻ + 4 e⁻ ⇌ 6 I⁻",
-        eletrons: 4,
-        potencialPadraoV: E0_I3_I_25C,
-        observacao: OBSERVACAO_PAR_I3_I_REDUCAO,
-      },
-    ],
-    etapasPreTitulacao: [
-      "Mn²⁺ + 2 OH⁻ → Mn(OH)₂(s)",
-      "2 Mn(OH)₂ + ½ O₂ + H₂O → 2 Mn(OH)₃(s)",
-      "2 Mn(OH)₃ + 6 H⁺ + 3 I⁻ → 2 Mn²⁺ + I₃⁻ + 6 H₂O",
-      "I₃⁻ ⇌ I₂ + I⁻",
-      "Equivalente global em KI em excesso: O₂ + 6 I⁻ + 4 H⁺ → 2 I₃⁻ + 2 H₂O",
-    ],
-    reacaoGlobalGeracaoIodo:
-      "O₂ + 6 I⁻ + 4 H⁺ → 2 I₃⁻ + 2 H₂O (equivalente global do Winkler em KI em excesso)",
-    eletronsGeracaoIodo: 4,
-    molI3PorMolAnalito: 2,
-    molTiossulfatoPorMolAnalito: 4,
-    molIodetoConsumidoPorMolAnalito: 6,
-    relacaoPrimeiraEtapa: "1 O₂ : 2 I₃⁻",
-    relacaoSegundaEtapa: "1 I₃⁻ : 2 S₂O₃²⁻",
-    relacaoGlobal: "1 O₂ : 2 I₃⁻ : 4 S₂O₃²⁻",
-    igualdadeMolsPrimeiraEtapa: "n(I₃⁻) = 2 n(O₂)",
-    igualdadeMolsSegundaEtapa: "n(S₂O₃²⁻) = 2 n(I₃⁻)",
-    igualdadeMolsGlobal: "n(S₂O₃²⁻) = 4 n(O₂)",
-    agenteOxidantePrimeiraEtapa:
-      "O₂ (via manganês oxidado no método de Winkler)",
-    agenteRedutorPrimeiraEtapa:
-      "I⁻ na etapa de liberação do iodo",
-    observacao:
-      "O motor preserva a estequiometria global do Winkler. A concentração padrão de O₂ corresponde a aproximadamente 8 mg L⁻¹.",
-    concentracaoAnalitoPadraoMolL: 0.00025,
-    concentracaoTiossulfatoPadraoMolL: 0.001,
   },
   {
     id: "peroxido-hidrogenio",
@@ -548,12 +448,19 @@ export type ResultadoCurvaIodometria = {
   molI3Gerado:
     number;
 
-  /** Quantidade mínima estequiométrica de KI (1 mol KI fornece 1 mol I⁻). */
-  molKIMinimo:
+  /** Quantidade de KI exigida pela estequiometria global, antes do excesso. */
+  molKIEstequiometrico:
     number;
 
-  /** Concentração mínima estequiométrica de KI na mistura inicial. */
-  concentracaoKIMinimaMolL:
+  /** Quantidade total de KI após aplicar 100% de excesso. */
+  molKIComExcesso:
+    number;
+
+  /** Concentração de referência de KI na amostra, já com 100% de excesso. */
+  concentracaoKIComExcessoMolL:
+    number;
+
+  percentualExcessoKI:
     number;
 
   molTiossulfatoEquivalencia:
@@ -598,14 +505,14 @@ function validarEntrada(entrada: EntradaIodometria) {
 }
 
 /**
- * Resumo estequiométrico da geração de I₃⁻ e da necessidade de KI.
+ * Calcula a quantidade de KI para a reação global de geração de I₃⁻,
+ * incluindo 100% de excesso sobre o consumo estequiométrico total de I⁻.
  *
- * Como cada mol de KI fornece um mol de I⁻, a quantidade mínima de KI é
- * calculada pelo consumo estequiométrico de iodeto do sistema selecionado.
- * A concentração apresentada corresponde à mistura inicial, considerando
- * o volume informado em volumeAmostraMl. Na prática, deve-se trabalhar com
- * KI em excesso; a concentração da solução-estoque depende do volume de KI
- * adicionado e não pode ser determinada sem esse dado adicional.
+ * O consumo estequiométrico inclui tanto o iodeto oxidado pelo analito
+ * quanto o iodeto incorporado ao triiodeto. Como 1 mol de KI fornece 1 mol
+ * de I⁻, 100% de excesso corresponde ao dobro dessa quantidade total.
+ * A concentração exibida usa o volume inicial da amostra como referência;
+ * não corresponde à concentração da solução-estoque de KI.
  */
 export function calcularResumoEstequiometricoIodometria(
   entrada: EntradaIodometria
@@ -623,11 +530,15 @@ export function calcularResumoEstequiometricoIodometria(
 
   // Consumo global de I⁻ inclui o iodeto oxidado e o incorporado ao I₃⁻.
   // Ex.: Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻.
-  const molKIMinimo =
+  const molKIEstequiometrico =
     molAnalitoInicial * sistema.molIodetoConsumidoPorMolAnalito;
 
-  const concentracaoKIMinimaMolL =
-    molKIMinimo / volumeAmostraL;
+  // Aplica 100% de excesso sobre a quantidade estequiométrica TOTAL.
+  const molKIComExcesso =
+    molKIEstequiometrico * FATOR_KI_COM_EXCESSO;
+
+  const concentracaoKIComExcessoMolL =
+    molKIComExcesso / volumeAmostraL;
 
   const molTiossulfatoEquivalencia =
     molAnalitoInicial * sistema.molTiossulfatoPorMolAnalito;
@@ -641,8 +552,10 @@ export function calcularResumoEstequiometricoIodometria(
     sistema,
     molAnalitoInicial,
     molI3Gerado,
-    molKIMinimo,
-    concentracaoKIMinimaMolL,
+    molKIEstequiometrico,
+    molKIComExcesso,
+    concentracaoKIComExcessoMolL,
+    percentualExcessoKI: EXCESSO_KI_PERCENTUAL,
     molTiossulfatoEquivalencia,
     volumeEquivalenciaMl,
   };
@@ -803,9 +716,11 @@ function converterLogMolsParaNumero(logMols: number) {
  * A busca é feita em logaritmo da fração de reagentes remanescentes para
  * manter precisão mesmo quando a reação é praticamente quantitativa.
  *
- * O modelo usa o requisito estequiométrico mínimo de KI calculado pelo
- * sistema. O excesso operacional de KI usado em laboratório não é inferido,
- * pois sua quantidade depende do volume/concentração da solução-estoque.
+ * A quantidade de KI exibida para preparo inclui 100% de excesso sobre a
+ * estequiometria global de formação de I₃⁻. A curva potenciométrica mantém
+ * os balanços e as referências da validação acadêmica atual; o excesso de
+ * preparo não é somado ao iodeto livre do modelo, pois a concentração real
+ * após a adição depende do volume e da concentração da solução-estoque.
  */
 function resolverEquilibrioIodometria({
   entrada,
@@ -1300,13 +1215,21 @@ export function gerarCurvaIodometria({
       resumo
         .molI3Gerado,
 
-    molKIMinimo:
+    molKIEstequiometrico:
       resumo
-        .molKIMinimo,
+        .molKIEstequiometrico,
 
-    concentracaoKIMinimaMolL:
+    molKIComExcesso:
       resumo
-        .concentracaoKIMinimaMolL,
+        .molKIComExcesso,
+
+    concentracaoKIComExcessoMolL:
+      resumo
+        .concentracaoKIComExcessoMolL,
+
+    percentualExcessoKI:
+      resumo
+        .percentualExcessoKI,
 
     molTiossulfatoEquivalencia:
       resumo

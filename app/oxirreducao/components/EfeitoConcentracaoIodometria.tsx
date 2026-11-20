@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
   gerarCurvaIodometria,
+  EXCESSO_KI_PERCENTUAL,
   type EntradaIodometria,
   type ResultadoCurvaIodometria,
 } from "@/lib/oxirreducao/iodometria";
@@ -161,7 +162,7 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
         <span className="oxirreducaoSectionLabel">Efeito da concentração</span>
         <h3>Curva original × condição simulada</h3>
         <p>
-          Altere as concentrações de {rotuloAnalito} e de {titulante}. O volume da amostra e a temperatura permanecem constantes. A necessidade mínima de KI é recalculada automaticamente em cada simulação, sem solicitar sua concentração como dado de entrada.
+          Altere as concentrações de {rotuloAnalito} e de {titulante}. O volume da amostra e a temperatura permanecem constantes. A quantidade de KI para a reação completa, com {EXCESSO_KI_PERCENTUAL}% de excesso, é recalculada automaticamente em cada simulação.
         </p>
       </header>
 
@@ -231,13 +232,13 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
             <small>Δ = {formatarConcentracao(deltaTios)} mol/L</small>
           </article>
           <article>
-            <span>KI mínimo original</span>
-            <strong>{formatarConcentracao(resultadoBase.concentracaoKIMinimaMolL)} mol/L</strong>
+            <span>KI ({EXCESSO_KI_PERCENTUAL}% de excesso) — original</span>
+            <strong>{formatarConcentracao(resultadoBase.concentracaoKIComExcessoMolL)} mol/L</strong>
           </article>
           <article>
-            <span>KI mínimo simulado</span>
-            <strong>{formatarConcentracao(resultadoSimulado.concentracaoKIMinimaMolL)} mol/L</strong>
-            <small>Recalculado pela estequiometria</small>
+            <span>KI ({EXCESSO_KI_PERCENTUAL}% de excesso) — simulado</span>
+            <strong>{formatarConcentracao(resultadoSimulado.concentracaoKIComExcessoMolL)} mol/L</strong>
+            <small>Recalculado com {EXCESSO_KI_PERCENTUAL}% de excesso</small>
           </article>
 
           <div className="oxirreducaoConcentracaoQuickActions">
@@ -425,7 +426,7 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
       <div className="oxirreducaoEducationalNote">
         <strong>O que permanece constante?</strong>
         <p>
-          A simulação altera somente as concentrações de {rotuloAnalito} e Na₂S₂O₃. O volume da amostra e a temperatura permanecem iguais aos da calculadora principal. A quantidade e a concentração mínima estequiométrica de KI são recalculadas automaticamente para cada nova concentração do analito; o valor calculado é um limite mínimo, não uma concentração de estoque recomendada.
+          A simulação altera somente as concentrações de {rotuloAnalito} e Na₂S₂O₃. O volume da amostra e a temperatura permanecem iguais aos da calculadora principal. A quantidade de KI é recalculada para cada concentração do analito, considerando o consumo total de iodeto na reação global de formação de I₃⁻ e {EXCESSO_KI_PERCENTUAL}% de excesso. A concentração exibida usa o volume inicial da amostra como referência, não a concentração da solução-estoque.
         </p>
       </div>
     </section>

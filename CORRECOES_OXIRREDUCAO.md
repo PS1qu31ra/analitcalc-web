@@ -2,7 +2,7 @@
 
 ## Escopo desta entrega
 
-Esta versão aplica correções no núcleo matemático da permanganometria, iodometria, equação de Nernst e identificação dos pontos finais pelas derivadas.
+Esta versão aplica correções no núcleo matemático da permanganometria, iodometria, equação de Nernst e estimativa do PE potenciométrico (PEpot) pelas derivadas.
 
 ## Correções implementadas
 
@@ -13,7 +13,7 @@ Esta versão aplica correções no núcleo matemático da permanganometria, iodo
 
   `E''(Vᵢ) ≈ 2/(h₁+h₂) × [(Eᵢ₊₁-Eᵢ)/h₂ - (Eᵢ-Eᵢ₋₁)/h₁]`
 
-- O ponto final pela segunda derivada só é informado quando há cruzamento real de sinal. Não há mais inserção de zero baseada no resultado da primeira derivada.
+- O PEpot pela segunda derivada só é informado quando há cruzamento real de sinal. Não há mais inserção de zero baseada no resultado da primeira derivada.
 - Se não existir cruzamento, `volumePFSegundaDerivadaMl` retorna `null` e a interface mostra “Não localizado”.
 - A iodometria utiliza o mesmo motor, procurando o extremo de maior magnitude da primeira derivada porque seu potencial normalmente decresce durante a titulação.
 
@@ -61,13 +61,14 @@ O motor iodométrico foi ajustado para reproduzir os balanços e os potenciais a
 - Em `25,00 mL`, o PE permanece em `0,308 V`, pela média ponderada dos dois pares de dois elétrons.
 - Em `30,00 mL`, o potencial permanece em aproximadamente `0,1729 V`, calculado pelo par `S₄O₆²⁻/S₂O₃²⁻`.
 
-**Cálculo automático da necessidade de KI:**
+**Cálculo automático de KI com 100% de excesso:**
 
 - O campo de concentração inicial de KI foi removido da entrada.
-- A quantidade mínima estequiométrica é calculada por `n(KI)min = n(analito) × coeficiente estequiométrico de I⁻`.
-- A concentração mínima é `C(KI)min = n(KI)min / V(amostra)`. Para cloro ativo com `C(Cl₂) = 0,010 mol/L`, o limite estequiométrico é `0,030 mol/L` e a quantidade mínima em 25,00 mL é `0,00075 mol` (`0,75 mmol`).
-- O valor é um limite estequiométrico, não uma concentração com excesso. Na prática, deve-se usar KI acima desse limite.
-- O resultado representa a concentração na mistura inicial, tomando `V(amostra)` como volume de referência. A concentração da solução-estoque de KI não pode ser calculada sem informar também o volume de solução de KI adicionado.
+- A quantidade estequiométrica total é `n(KI) = n(analito) × coeficiente global de I⁻`, incluindo o iodeto oxidado e o incorporado ao I₃⁻.
+- A interface aplica `100% de excesso` sobre essa quantidade total: `n(KI, 100%) = 2 × n(KI, estequiométrico)`.
+- Para cloro ativo com `C(Cl₂) = 0,010 mol/L` e amostra de 25,00 mL, o resultado exibido é `0,0600 mol/L` e `0,00150 mol` (`1,500 mmol`) de KI.
+- A concentração exibida usa `V(amostra)` como referência. A concentração da solução-estoque de KI depende também do volume de solução adicionado.
+- A dose com 100% de excesso é uma orientação de preparo; os potenciais da curva permanecem na base da validação acadêmica atual e não incorporam o iodeto adicional sem dados da solução-estoque.
 
 **Ponto inicial da curva:**
 
@@ -76,8 +77,9 @@ O motor iodométrico foi ajustado para reproduzir os balanços e os potenciais a
 
 - O potencial padrão `+0,536 V` para `I₃⁻/I⁻` é mantido; `+0,621 V` não é utilizado.
 - O potencial no PE continua sendo `EPE = (2 × 0,536 + 2 × 0,080) / 4 = 0,308 V`.
+- O ponto exato do PE é excluído do cálculo das derivadas; a estimativa do PEpot é obtida nos ramos anteriores e posteriores, evitando um pico numérico artificial na transição.
 - Após o PE, a equação de Nernst do par do titulante continua sendo aplicada a `[S₂O₃²⁻]` e `[S₄O₆²⁻]`.
-- A curva e as derivadas mantêm a identificação do ponto final por dados calculados, sem inserção artificial de cruzamentos.
+- A curva e as derivadas mantêm a estimativa do PEpot a partir dos dados calculados, sem inserção artificial de cruzamentos.
 
 ## Testes de regressão
 
@@ -99,12 +101,12 @@ A suíte cobre:
 - cálculo no PE pela média ponderada;
 - cálculo pós-PE pelo par do titulante;
 - balanços de matéria de I₃⁻, I⁻, S₂O₃²⁻ e S₄O₆²⁻;
-- cálculo automático da quantidade e concentração mínima de KI nos seis sistemas;
+- cálculo automático da quantidade de KI com 100% de excesso nos quatro sistemas ativos;
 - busca binária para classificar a região de cada volume consultado;
 - localização das derivadas e rejeição de identificadores inválidos;
 - notação científica sem o caractere `e` de programação.
 
-**Resultado desta entrega: 49 testes aprovados.**
+**Resultado desta entrega: 58 testes aprovados.**
 
 ## Limitações que permanecem explícitas
 

@@ -21,6 +21,7 @@ import {
 } from "@/lib/oxirreducao/permanganometriaOxalato";
 
 import {
+  calcularDerivadasIodometria,
   calcularPontoIodometria,
   type ResultadoCurvaIodometria,
 } from "@/lib/oxirreducao/iodometria";
@@ -206,7 +207,7 @@ function nomePar(
 }
 
 
-/** Coloca a bolinha do PF exatamente sobre a polilinha que está desenhada. */
+/** Coloca a bolinha do PEpot exatamente sobre a polilinha que está desenhada. */
 function interpolarPotencialNoTracado(
   pontos: ResultadoGrafico["pontosValidos"],
   volumeMl: number
@@ -479,10 +480,10 @@ function GraficoCurvaConsultavel({
         .potencialEquivalenciaV
     );
 
-  // O PF vem da 1ª derivada; sua bolinha usa interpolação visual
+  // O PEpot vem da 1ª derivada; sua bolinha usa interpolação visual
   // para ficar sobre o traçado E × V já existente.
   const potencialPF =
-    modo !== "iodometria" && volumePFPrimeiraMl !== null
+    volumePFPrimeiraMl !== null
       ? interpolarPotencialNoTracado(pontosLinha, volumePFPrimeiraMl)
       : null;
   const mostrarPF =
@@ -653,16 +654,6 @@ function GraficoCurvaConsultavel({
         />
 
 
-        {mostrarPF && (
-          <line
-            x1={xPF}
-            x2={xPF}
-            y1={margemSuperior}
-            y2={altura - margemInferior}
-            className="oxirreducaoChartPFLine"
-          />
-        )}
-
         <polyline
           points={
             polyline
@@ -712,20 +703,20 @@ function GraficoCurvaConsultavel({
           }
           className="oxirreducaoChartPELabel"
         >
-          PE ={" "}
+          PEteo ={" "}
           {formatarNumero(
             resultado
               .volumeEquivalenciaMl,
             2
           )}{" "}
-          mL{modo === "iodometria" ? " · média ponderada" : ""}
+          mL
         </text>
 
 
         {mostrarPF && (
           <>
             <circle cx={xPF} cy={yPF} r="5.5" className="oxirreducaoChartPFPoint">
-              <title>PF da 1ª derivada: {formatarNumero(volumePFPrimeiraMl, 3)} mL</title>
+              <title>PEpot da 1ª derivada: {formatarNumero(volumePFPrimeiraMl, 3)} mL</title>
             </circle>
             <text
               x={xPF + (pfProximoMargemDireita ? -10 : 10)}
@@ -733,7 +724,7 @@ function GraficoCurvaConsultavel({
               textAnchor={pfProximoMargemDireita ? "end" : "start"}
               className="oxirreducaoChartPFLabel"
             >
-              PF = {formatarNumero(volumePFPrimeiraMl, 3)} mL
+              PEpot = {formatarNumero(volumePFPrimeiraMl, 3)} mL
             </text>
           </>
         )}
@@ -910,21 +901,38 @@ export default function ConsultaCurvaOxirreducao(
   );
 
 
-  const pontosParaCalcularPF =
+  const pontosOxalatoRefinados =
     props.modo === "oxalato"
-      ? props.pontosPFRefinados ?? props.resultado.pontosValidos
-      : props.resultado.pontosValidos;
+      ? props.pontosPFRefinados
+      : undefined;
 
   const volumePFPrimeiraMl = useMemo(() => {
-    if (props.modo === "iodometria" || pontosParaCalcularPF.length < 4) return null;
     try {
-      const volume = calcularDerivadasRedox(pontosParaCalcularPF).volumePFPrimeiraDerivadaMl;
+      if (props.modo === "iodometria") {
+        const pontos = props.resultado.pontosValidos;
+        if (pontos.length < 4) return null;
+
+        // Usa a mesma amostragem da aba Derivadas para manter o PEpot idêntico.
+        const volume =
+          calcularDerivadasIodometria(pontos).volumePFPrimeiraDerivadaMl;
+        return Number.isFinite(volume) ? volume : null;
+      }
+
+      const pontos =
+        props.modo === "oxalato"
+          ? pontosOxalatoRefinados ?? props.resultado.pontosValidos
+          : props.resultado.pontosValidos;
+
+      if (pontos.length < 4) return null;
+
+      const volume =
+        calcularDerivadasRedox(pontos).volumePFPrimeiraDerivadaMl;
       return Number.isFinite(volume) ? volume : null;
     } catch {
-      // Sem dados suficientes, não inventamos um marcador de PF.
+      // Sem dados suficientes, não inventamos um marcador de PEpot.
       return null;
     }
-  }, [props.modo, pontosParaCalcularPF]);
+  }, [props.modo, props.resultado, pontosOxalatoRefinados]);
 
   const volumeMaximo =
     props
@@ -1355,23 +1363,46 @@ export default function ConsultaCurvaOxirreducao(
   }
 
 
+  
   return (
     <>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "12px 24px",
+          alignItems: "center",
+          marginBottom: "18px",
+          padding: "14px 18px",
+          border: "1px solid #E5E7EB",
+          borderRadius: "14px",
+          background: "#FAFAFA",
+          color: "#344054",
+          fontSize: "13px",
+          lineHeight: 1.6,
+        }}
+      >
+        <span>
+          <strong style={{ color: "#A31616" }}>PEteo</strong>
+          {" — "}
+          Ponto de equivalência teórico: calculado pela estequiometria da reação.
+        </span>
+
+        <span>
+          <strong style={{ color: "#A31616" }}>PEpot</strong>
+          {" — "}
+          Ponto de equivalência potenciométrico: estimado pela análise das derivadas da curva.
+        </span>
+      </div>
+
       <GraficoCurvaConsultavel
-        resultado={
-          props.resultado
-        }
-        consulta={
-          consulta
-        }
-        rotuloEixoX={
-          rotuloEixoX
-        }
-        modo={
-          props.modo
-        }
+        resultado={props.resultado}
+        consulta={consulta}
+        rotuloEixoX={rotuloEixoX}
+        modo={props.modo}
         volumePFPrimeiraMl={volumePFPrimeiraMl}
       />
+
 
 
       <div className="chartLegend">
@@ -1383,14 +1414,14 @@ export default function ConsultaCurvaOxirreducao(
         <span>
           <i className="legendLine pe" />
           {props.modo === "iodometria"
-            ? "PE — média formal dos E°"
-            : "Ponto de equivalência"}
+            ? "PE teórico (estequiométrico)"
+            : "PE teórico (estequiométrico)"}
         </span>
 
-        {props.modo !== "iodometria" && volumePFPrimeiraMl !== null && (
+        {volumePFPrimeiraMl !== null && (
           <span>
             <i className="legendLine pf" />
-            PF (1ª derivada) = {formatarNumero(volumePFPrimeiraMl, 3)} mL
+            PEpot (1ª derivada) = {formatarNumero(volumePFPrimeiraMl, 3)} mL
           </span>
         )}
 
@@ -1417,7 +1448,7 @@ export default function ConsultaCurvaOxirreducao(
       marginBottom: "8px",
     }}
   >
-    Por que PF e PE podem ser diferentes?
+    Por que o PEpot pode diferir do PE teórico?
   </h3>
 
   <p
@@ -1428,10 +1459,24 @@ export default function ConsultaCurvaOxirreducao(
       margin: 0,
     }}
   >
-    Na permanganatometria, a reação não ocorre em proporção 1:1. 
-    O PE é calculado pela estequiometria, enquanto o PF é
-    estimado pelo máximo da 1ª derivada da curva, podendo
-    apresentar um pequeno deslocamento em relação ao PE teórico.
+    {props.modo === "iodometria" ? (
+      <>
+        Na iodometria, o PE teórico é calculado pela estequiometria global
+        da geração de I₃⁻ e de sua titulação com tiossulfato. O PEpot é
+        estimado pela região de inflexão da curva: o vale da primeira
+        derivada ou o cruzamento da segunda derivada por zero. Como o
+        potencial diminui durante a titulação, a primeira derivada apresenta
+        um mínimo negativo.
+      </>
+    ) : (
+      <>
+        Na permanganatometria, o PE teórico é calculado pela estequiometria
+        específica do analito (Fe²⁺, H₂O₂ ou ácido oxálico), cuja proporção
+        com MnO₄⁻ não é necessariamente 1:1. O PEpot é estimado pelo máximo
+        da primeira derivada ou pelo cruzamento da segunda derivada por zero.
+      </>
+    )} Pequenas diferenças entre PE teórico e PEpot podem ocorrer devido
+    à discretização e às aproximações numéricas da curva potenciométrica calculada pelo modelo.
   </p>
 </div>
 
@@ -1534,7 +1579,7 @@ export default function ConsultaCurvaOxirreducao(
               <span>
                 {props.modo === "iodometria" &&
                 consulta.regiao === "Ponto de equivalência"
-                  ? "Potencial formal no PE"
+                  ? "Potencial no PE"
                   : "Potencial E"}
               </span>
 

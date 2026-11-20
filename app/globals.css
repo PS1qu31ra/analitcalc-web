@@ -2904,6 +2904,52 @@ section.container.calculatorSection + section.container.calculatorSection {
   word-break: break-word;
 }
 
+.redoxMathEquation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+  max-width: 100%;
+  margin: 12px auto;
+  color: #101828;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-size: 1.42rem;
+  line-height: 1.35;
+}
+
+.redoxMathFraction {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  min-width: 2.8rem;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 0.88em;
+  line-height: 1.2;
+}
+
+.redoxMathFraction > span:first-child {
+  padding: 0 0.24rem 0.12rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.redoxMathFraction > span:last-child {
+  padding: 0.12rem 0.24rem 0;
+}
+
+.redoxMathEquation sup,
+.redoxMathEquation sub {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+@media (max-width: 700px) {
+  .redoxMathEquation {
+    gap: 0.22rem;
+    font-size: 1.08rem;
+  }
+}
+
 .reactionStepsList {
   display: grid;
   gap: 12px;

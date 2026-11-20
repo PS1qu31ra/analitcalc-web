@@ -700,7 +700,7 @@ import {
           )}
   
   
-          {/* PF obtido pela derivada: linha tracejada na posição calculada. */}
+          {/* PEpot estimado pela derivada: linha tracejada na posição calculada. */}
           {destaqueDentro && (
             <line
               x1={x(volumeDestaque)}
@@ -804,12 +804,12 @@ import {
           </text>
         </svg>
         <div className="oxirreducaoMarkerLegend" aria-label="Legenda dos marcadores">
-          <span><i className="oxirreducaoMarkerSwatch pe" />PE estequiométrico</span>
+          <span><i className="oxirreducaoMarkerSwatch pe" />PE teórico (estequiométrico)</span>
           {destaqueDentro && (
-            <span><i className="oxirreducaoMarkerSwatch pf" />{rotuloDestaque ?? "PF"}: {formatarNumero(volumeDestaque, 3)} mL</span>
+            <span><i className="oxirreducaoMarkerSwatch pf" />{rotuloDestaque ?? "PEpot"}: {formatarNumero(volumeDestaque, 3)} mL</span>
           )}
           {!destaqueDentro && (
-            <span>PF não localizado neste gráfico</span>
+            <span>PEpot não localizado neste gráfico</span>
           )}
         </div>
       </div>
@@ -933,27 +933,25 @@ import {
   </span>
 
   <h3>
-    PE teórico × PF teórico
+    PE teórico × PEpot
   </h3>
 
   <p>
-  O PE corresponde ao ponto de equivalência
-  determinado pela estequiometria da reação. O PF
-  teórico é determinado matematicamente pela região
-  de inflexão da curva potenciométrica. No sistema{" "}
-  <strong>
-    {nomeSistema}
-  </strong>
-  , a assimetria da titulação faz com que PE e PF
-  não precisem coincidir.
-</p>
+    O PE teórico é calculado pela estequiometria da reação. O PEpot
+    (ponto de equivalência potenciométrico) é estimado a partir da região
+    de inflexão da curva potenciométrica calculada pelo modelo: pelo máximo
+    da primeira derivada ou pelo cruzamento da segunda derivada por zero.
+    No sistema{" "}
+    <strong>{nomeSistema}</strong>, pequenas diferenças entre PE teórico e
+    PEpot podem ocorrer devido à discretização e às aproximações numéricas.
+  </p>
 </header>
 
 
 <div className="oxirreducaoDerivativeSummary">
 <article>
   <span>
-    PE estequiométrico
+    PE teórico (estequiométrico)
   </span>
 
   <strong>
@@ -974,7 +972,7 @@ import {
 
   <article>
     <span>
-      PF teórico — 1ª derivada
+      PEpot — 1ª derivada
     </span>
 
     <strong>
@@ -987,7 +985,7 @@ import {
     </strong>
 
     <small>
-      VPF − VPE ={" "}
+      VPEpot − VPEteo ={" "}
       {formatarNumero(
         erroAbsolutoPrimeira,
         3
@@ -1011,14 +1009,14 @@ import {
     </strong>
 
     <small>
-      ((VPF − VPE) / VPE) × 100
+      ((VPEpot − VPEteo) / VPEteo) × 100
     </small>
   </article>
 
 
   <article>
     <span>
-      PF teórico — 2ª derivada
+      PEpot — 2ª derivada
     </span>
 
     <strong>
@@ -1036,7 +1034,7 @@ import {
     {erroAbsolutoSegunda !==
       null && (
       <small>
-        VPF − VPE ={" "}
+        VPEpot − VPEteo ={" "}
         {formatarNumero(
           erroAbsolutoSegunda,
           3
@@ -1063,7 +1061,7 @@ import {
     </strong>
 
     <small>
-      ((VPF − VPE) / VPE) × 100
+      ((VPEpot − VPEteo) / VPEteo) × 100
     </small>
   </article>
 
@@ -1082,7 +1080,7 @@ import {
     </strong>
 
     <small>
-      V·mL⁻¹
+      V/mL
     </small>
   </article>
 </div>
@@ -1105,7 +1103,7 @@ import {
   maior valor discreto, três pontos são ajustados
   por uma parábola para refinar matematicamente
   a posição do máximo de ΔE/ΔV e determinar o
-  PF teórico.
+  PEpot.
 </p>
   </header>
 
@@ -1114,7 +1112,7 @@ import {
     pontos={
       pontosPrimeira
     }
-    tituloEixoY="ΔE/ΔV (V·mL⁻¹)"
+    tituloEixoY="ΔE/ΔV (V/mL)"
     volumeEquivalenciaMl={
       volumeEquivalenciaMl
     }
@@ -1126,7 +1124,7 @@ import {
       resultado
         .valorMaximoPrimeiraDerivada
     }
-    rotuloDestaque="PF — 1ª derivada"
+    rotuloDestaque="PEpot — 1ª derivada"
   />
 </div>
   
@@ -1144,7 +1142,7 @@ import {
     <p>
   A segunda derivada é calculada independentemente
   a partir dos potenciais da curva E × V, usando
-  diferenças finitas de três pontos. O PF por esse
+  diferenças finitas de três pontos. O PEpot por esse
   método só é informado quando a segunda derivada
   apresenta um cruzamento real por zero; caso contrário,
   o sistema informa que o ponto não foi localizado.
@@ -1156,7 +1154,7 @@ import {
     pontos={
       pontosSegunda
     }
-    tituloEixoY="Δ²E/ΔV² (V·mL⁻²)"
+    tituloEixoY="Δ²E/ΔV² (V/mL²)"
     volumeEquivalenciaMl={
       volumeEquivalenciaMl
     }
@@ -1172,7 +1170,7 @@ import {
         ? 0
         : null
     }
-    rotuloDestaque="PF — 2ª derivada"
+    rotuloDestaque="PEpot — 2ª derivada"
   />
 </div>
   
@@ -1184,16 +1182,15 @@ import {
 
   <p>
     A linha tracejada laranja representa o PE estequiométrico.
-    A linha tracejada azul e a bolinha identificam o PF do método correspondente,
-    quando localizado. O máximo da primeira derivada
-    e o cruzamento
-    da segunda derivada são estimativas independentes
-    do ponto de inflexão. Elas podem apresentar pequena
-    diferença por discretização e ruído. A ausência de
-    cruzamento na segunda derivada não é substituída por
-    um zero artificial. PE e PF também podem ocorrer em
-    volumes diferentes. O erro absoluto é VPF − VPE e o
-    erro relativo é ((VPF − VPE) / VPE) × 100.
+    A linha tracejada azul e a bolinha identificam o PEpot
+    estimado pelo método correspondente, quando localizado.
+    O máximo da primeira derivada e o cruzamento da segunda
+    derivada são estimativas independentes do ponto de inflexão.
+    Podem apresentar pequena diferença por discretização e ruído.
+    A ausência de cruzamento na segunda derivada não é substituída
+    por um zero artificial. O PEpot pode apresentar pequeno desvio
+    em relação ao PE teórico. O desvio absoluto é VPEpot − VPEteo
+    e o relativo é ((VPEpot − VPEteo) / VPEteo) × 100.
   </p>
 </div>
       </section>

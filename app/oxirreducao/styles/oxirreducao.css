@@ -4177,8 +4177,9 @@
 }
 
 /* =========================================================
-   PF na permanganatometria — curva E × V e derivadas
-   Azul: PF pela derivada; laranja: PE estequiométrico.
+   PEpot na curva E × V e nos gráficos de derivadas
+   Azul: marcador pontual no gráfico E × V; laranja: PE estequiométrico.
+   A linha tracejada azul permanece apenas nos gráficos de derivadas.
    Apenas apresentação: não interfere no motor redox.
 ========================================================= */
 .oxirreducaoChartPFLine {
@@ -4207,13 +4208,16 @@
   pointer-events: none;
 }
 
-/* Legenda junto ao gráfico E × V; sem afetar a iodometria. */
+/* Legenda do PEpot: marcador circular azul, sem linha tracejada. */
 .oxirreducaoTabPanel .chartLegend .legendLine.pf {
-  width: 27px;
-  height: 0;
-  border-top: 3px dashed #2563eb;
-  border-radius: 0;
-  background: transparent;
+  display: inline-block;
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 1px #2563eb;
 }
 
 .oxirreducaoMarkerLegend {

@@ -9,6 +9,7 @@ import {
 
 import {
   E0_I3_I_25C,
+  EXCESSO_KI_PERCENTUAL,
   E0_TETRATIONATO_TIOS,
   REACAO_TIOS,
   EQUILIBRIO_TRIIODeto,
@@ -131,10 +132,10 @@ function VisaoGeralIodometria({
         </article>
 
         <article>
-          <span>Concentração mínima de KI</span>
-          <strong>{formatarNumero(resultado.concentracaoKIMinimaMolL, 4)} mol/L</strong>
+          <span>Concentração de KI ({EXCESSO_KI_PERCENTUAL}% de excesso)</span>
+          <strong>{formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol/L</strong>
           <p>
-            Limite estequiométrico calculado automaticamente. Na prática, utilizar KI em concentração superior para manter I⁻ em excesso.
+            Concentração de referência calculada para a reação completa do analito, com excesso de iodeto para favorecer a formação de I₃⁻.
           </p>
         </article>
 
@@ -175,14 +176,6 @@ function VisaoGeralIodometria({
         <p>{TEXTO_INDICADOR_AMIDO}</p>
       </div>
 
-      {sistema.id === "oxigenio-dissolvido" && (
-        <div className="explanationBox">
-          <h3>Particularidade do método de Winkler</h3>
-          <p>
-            O O₂ dissolvido não é considerado como oxidante direto de I⁻ no procedimento experimental. Primeiro ele oxida manganês(II) precipitado em meio alcalino; após acidificação, a espécie de manganês oxidada libera iodo em quantidade equivalente ao O₂ originalmente presente.
-          </p>
-        </div>
-      )}
     </section>
   );
 }
@@ -231,8 +224,6 @@ function SemirreacoesIodometria({
       ? semiAnalito.potencialPadraoV -
         semiIodo.potencialPadraoV
       : null;
-
-  const metodoWinkler = sistema.id === "oxigenio-dissolvido";
 
   const equacaoOxidacaoTiossulfato = inverterSemirreacao(
     SEMIRREACAO_TIOS
@@ -409,25 +400,7 @@ function SemirreacoesIodometria({
 
         <h2>Potencial padrão global — geração de I₃⁻</h2>
 
-        {metodoWinkler ? (
-          <div className="redoxDerivationNotice">
-            <strong>
-              Particularidade do método de Winkler
-            </strong>
-            <p>
-              Não se calcula um potencial global direto entre O₂ e I⁻.
-              No procedimento de Winkler, o oxigênio é inicialmente fixado
-              por espécies de manganês em meio alcalino; após a acidificação,
-              a espécie de manganês oxidada libera o iodo. Portanto, o
-              potencial do par O₂/H₂O é apresentado apenas como referência
-              termodinâmica, e não como uma semirreação diretamente somada
-              à oxidação do iodeto.
-            </p>
-            <span>Equivalência estequiométrica global em KI em excesso</span>
-            <strong>{sistema.reacaoGlobalGeracaoIodo}</strong>
-          </div>
-        ) : (
-          <>
+        <>
             <p className="redoxDerivationIntro">
               Para obter a reação global, mantém-se a semirreação do analito
               no sentido de redução e inverte-se a semirreação de redução
@@ -513,14 +486,11 @@ function SemirreacoesIodometria({
                 </div>
               )}
             </div>
-          </>
-        )}
+        </>
 
         <p className="redoxDerivationFootnote">
           O potencial padrão global expressa a tendência termodinâmica da
-          reação nas condições padrão a 25 °C. Ele não corresponde ao
-          potencial formal no PE, calculado nesta validação pela média
-          ponderada dos E° dos dois pares de 2 elétrons.
+          reação nas condições padrão a 25 °C.
         </p>
       </div>
 
@@ -544,17 +514,32 @@ function SemirreacoesIodometria({
             <span>Formação da espécie titulada em excesso de KI</span>
             <strong>{EQUILIBRIO_TRIIODeto}</strong>
             <small>
-              O AnalitCalc informa a quantidade mínima estequiométrica de KI.
-              O excesso operacional utilizado em laboratório não é presumido
-              pelo motor, pois depende da quantidade real de solução de KI adicionada.
+              A quantidade de KI apresentada considera a estequiometria global
+              de formação de I₃⁻ acrescida de {EXCESSO_KI_PERCENTUAL}% de excesso.
+              A concentração exibida usa o volume inicial da amostra como referência;
+              a concentração da solução-estoque depende do volume efetivamente adicionado.
             </small>
           </div>
 
           <div className="reactionWideCard">
             <span>Equação de Nernst — par I₃⁻/I⁻</span>
-            <strong>
-              E = E°(I₃⁻/I⁻) − (0,0592/2) log([I⁻]³/[I₃⁻])
-            </strong>
+            <div
+              className="redoxMathEquation"
+              role="math"
+              aria-label="E igual a E padrão menos 0,0592 dividido por 2 vezes o logaritmo de iodeto ao cubo dividido por triiodeto"
+            >
+              <span>E = E°<sub>I₃⁻/I⁻</sub> −</span>
+              <span className="redoxMathFraction">
+                <span>0,0592</span>
+                <span>2</span>
+              </span>
+              <span>log₁₀ (</span>
+              <span className="redoxMathFraction">
+                <span>[I<sup>−</sup>]<sup>3</sup></span>
+                <span>[I<sub>3</sub><sup>−</sup>]</span>
+              </span>
+              <span>)</span>
+            </div>
             <small>
               E° = {formatarNumero(E0_I3_I_25C, 3)} V a 25 °C.
             </small>
@@ -573,9 +558,23 @@ function SemirreacoesIodometria({
 
           <div className="reactionWideCard">
             <span>Equação de Nernst — par S₄O₆²⁻/S₂O₃²⁻</span>
-            <strong>
-              E = E°(S₄O₆²⁻/S₂O₃²⁻) − (0,0592/2) log([S₂O₃²⁻]²/[S₄O₆²⁻])
-            </strong>
+            <div
+              className="redoxMathEquation"
+              role="math"
+              aria-label="E igual a E padrão menos 0,0592 dividido por 2 vezes o logaritmo de tiossulfato ao quadrado dividido por tetrationato"
+            >
+              <span>E = E°<sub>S₄O₆²⁻/S₂O₃²⁻</sub> −</span>
+              <span className="redoxMathFraction">
+                <span>0,0592</span>
+                <span>2</span>
+              </span>
+              <span>log₁₀ (</span>
+              <span className="redoxMathFraction">
+                <span>[S<sub>2</sub>O<sub>3</sub><sup>2−</sup>]<sup>2</sup></span>
+                <span>[S<sub>4</sub>O<sub>6</sub><sup>2−</sup>]</span>
+              </span>
+              <span>)</span>
+            </div>
             <small>
               E° = {formatarNumero(E0_TETRATIONATO_TIOS, 3)} V a 25 °C.
             </small>
@@ -835,33 +834,15 @@ function CurvaIodometria({
         <span className="eyebrow">Curva E × V</span>
         <h2>Curva potenciométrica da iodometria</h2>
 
-        <p>
-          A linha E × V e suas derivadas utilizam a resolução contínua das
-          equações de Nernst. O potencial formal no PE exibido nos resultados
-          (0,308 V) segue a média ponderada escolhida na validação acadêmica.
-          É uma referência separada da curva de equilíbrio, não um ponto
-          interpolado da linha; por isso, não cria picos artificiais nas derivadas.
-        </p>
-
         <div className="resultGrid">
           <div className="resultCard">
-            <span>Volume PE</span>
+            <span>Volume do PE teórico</span>
             <strong>{formatarNumero(resultado.volumeEquivalenciaMl, 3)} mL</strong>
           </div>
 
           <div className="resultCard">
-            <span>Potencial formal no PE (média 2 e⁻ / 2 e⁻)</span>
+            <span>Potencial no PE (média 2 e⁻ / 2 e⁻)</span>
             <strong>{formatarNumero(resultado.potencialEquivalenciaV, 3)} V</strong>
-          </div>
-
-          <div className="resultCard">
-            <span>Triiodeto gerado (I₃⁻)</span>
-            <strong>{formatarCientifico(resultado.molI3Gerado)} mol</strong>
-          </div>
-
-          <div className="resultCard">
-            <span>S₂O₃²⁻ no PE</span>
-            <strong>{formatarCientifico(resultado.molTiossulfatoEquivalencia)} mol</strong>
           </div>
         </div>
       </div>
@@ -875,14 +856,13 @@ function CurvaIodometria({
 
       <div className="explanationBox">
         <p>
-          A concentração mínima de KI é calculada automaticamente pela
-          estequiometria da geração de I₃⁻. A curva é resolvida pelo equilíbrio
-          simultâneo dos pares I₃⁻/I⁻ e S₄O₆²⁻/S₂O₃²⁻, com balanços de matéria
-          em cada volume. A referência formal do PE segue a média ponderada
-          dos potenciais padrão (2 e⁻/2 e⁻), independentemente da linha contínua.
-          O excesso operacional de KI não é presumido; a
-          quantidade experimental utilizada pode alterar as atividades e o
-          potencial medido. Os potenciais padrão são referências a 25 °C.
+          A quantidade de KI é calculada automaticamente para a reação completa
+          do analito, considerando {EXCESSO_KI_PERCENTUAL}% de excesso sobre o
+          iodeto exigido pela reação global de geração de I₃⁻. A concentração
+          apresentada é uma referência baseada no volume inicial da amostra;
+          a concentração da solução-estoque depende do volume efetivamente adicionado.
+          A curva potenciométrica mantém os balanços e as referências da validação
+          acadêmica atual. Os potenciais padrão utilizados são referências a 25 °C.
         </p>
       </div>
     </section>
@@ -1034,7 +1014,7 @@ function TempoRealIodometria({
               className="secondaryButton"
               onClick={() => irPara(volumePF)}
             >
-              Ir para PF
+              Ir para PEpot
             </button>
 
             <button
@@ -1329,7 +1309,7 @@ function ErroExperimentalIodometria({
    * =======================================================
    * ERRO EXPERIMENTAL TOTAL EM RELAÇÃO AO PE
    *
-   * ((VPF experimental - VPE) / VPE) × 100
+   * ((VPF observado - VPE) / VPE) × 100
    * =======================================================
    */
 
@@ -1422,11 +1402,11 @@ function ErroExperimentalIodometria({
 
   const classificacaoPF =
     coincideComPF
-      ? "Coincidente com o PF teórico"
+      ? "Coincidente com o PEpot"
       : desvioPFAbsoluto <
           0
-        ? "Antes do PF teórico"
-        : "Após o PF teórico";
+        ? "Antes do PEpot"
+        : "Após o PEpot";
 
 
   const impactoAnalitico =
@@ -1471,7 +1451,7 @@ function ErroExperimentalIodometria({
       volumeNumerico <= 0
     ) {
       setErroEntrada(
-        "Informe um PF experimental maior que 0 mL para aplicar a equação de Nernst."
+        "Informe um PF observado maior que 0 mL para aplicar a equação de Nernst."
       );
 
       return;
@@ -1483,7 +1463,7 @@ function ErroExperimentalIodometria({
       limiteVolume
     ) {
       setErroEntrada(
-        `O PF experimental deve estar entre 0 e ${formatarNumero(
+        `O PF observado deve estar entre 0 e ${formatarNumero(
           limiteVolume,
           2
         )} mL para esta curva.`
@@ -1572,18 +1552,17 @@ function ErroExperimentalIodometria({
       <header className="precipitacaoErrorExpandedIntro">
         <div>
           <span className="precipitacaoSectionLabel">
-            Erro experimental
+            Análise do ponto final observado
           </span>
 
           <h5>
-            PE × PF teórico × PF experimental
+            PE teórico × PEpot × PF observado
           </h5>
 
           <p>
-            Compare o ponto final observado
-            experimentalmente com o ponto de equivalência
-            estequiométrico e com o PF teórico determinado
-            pelas derivadas da curva iodométrica.
+            Compare o ponto final observado visualmente (PF) com o PE teórico,
+            calculado pela estequiometria, e com o PEpot estimado pelas
+            derivadas da curva potenciométrica iodométrica calculada pelo modelo.
           </p>
         </div>
       </header>
@@ -1630,7 +1609,7 @@ function ErroExperimentalIodometria({
 
           <article>
             <span>
-              PE teórico
+              PE teórico (estequiométrico)
             </span>
 
             <strong>
@@ -1645,7 +1624,7 @@ function ErroExperimentalIodometria({
 
           <article>
             <span>
-              PF teórico
+              PEpot
             </span>
 
             <strong>
@@ -1660,7 +1639,7 @@ function ErroExperimentalIodometria({
 
           <article>
             <span>
-              Erro relativo teórico
+              Desvio relativo PEpot–PEteo
             </span>
 
             <strong>
@@ -1682,17 +1661,16 @@ function ErroExperimentalIodometria({
       <div className="precipitacaoErrorWorkspace">
         <aside className="precipitacaoErrorControls">
           <span className="precipitacaoSectionLabel">
-            Determinação experimental
+            Determinação do PF visual observado
           </span>
 
           <h6>
-            Informe o PF observado
+            Informe o PF visual observado
           </h6>
 
           <p>
-            Digite o volume em que a titulação
-            iodométrica foi considerada encerrada
-            experimentalmente.
+            Digite o volume em que o indicador visual assinalou
+            o término da titulação iodométrica.
           </p>
 
 
@@ -1703,7 +1681,7 @@ function ErroExperimentalIodometria({
             className="precipitacaoErrorForm"
           >
             <label htmlFor="volumeExperimentalIodometria">
-              PF experimental
+              PF visual observado
             </label>
 
             <div className="precipitacaoErrorInputGroup">
@@ -1775,7 +1753,7 @@ function ErroExperimentalIodometria({
               type="submit"
               className="precipitacaoErrorPrimaryButton"
             >
-              Analisar erro experimental
+              Analisar desvio do PF observado
             </button>
           </form>
 
@@ -1787,7 +1765,7 @@ function ErroExperimentalIodometria({
               usarPFTeorico
             }
           >
-            Usar o PF teórico
+            Usar o PEpot
           </button>
 
 
@@ -1827,13 +1805,12 @@ function ErroExperimentalIodometria({
               </span>
 
               <h6>
-                PE × PF teórico × PF experimental
+                PE teórico × PEpot × PF observado
               </h6>
 
               <p>
-                A curva mostra simultaneamente o ponto de
-                equivalência, o ponto final matemático e o
-                volume observado experimentalmente.
+                A curva mostra o PE teórico, o PEpot estimado pelas
+                derivadas e o volume do PF observado na titulação.
               </p>
             </div>
           </header>
@@ -1857,7 +1834,7 @@ function ErroExperimentalIodometria({
 
           <footer>
             <span>
-              PE:{" "}
+              PE teórico:{" "}
               <strong>
                 {formatarNumero(
                   volumePE,
@@ -1868,7 +1845,7 @@ function ErroExperimentalIodometria({
             </span>
 
             <span>
-              PF teórico:{" "}
+              PEpot:{" "}
               <strong>
                 {formatarNumero(
                   volumePFTeorico,
@@ -1879,7 +1856,7 @@ function ErroExperimentalIodometria({
             </span>
 
             <span>
-              PF experimental:{" "}
+              PF observado:{" "}
               <strong>
                 {formatarNumero(
                   volumeExperimental,
@@ -1919,7 +1896,7 @@ function ErroExperimentalIodometria({
 
         <article>
           <span>
-            PF teórico
+            PEpot
           </span>
 
           <strong>
@@ -1938,7 +1915,7 @@ function ErroExperimentalIodometria({
 
         <article>
           <span>
-            PF experimental
+            PF observado
           </span>
 
           <strong>
@@ -1969,7 +1946,7 @@ function ErroExperimentalIodometria({
           </strong>
 
           <small>
-            VPF(exp) − VPE
+            V(PF observado) − V(PE teórico)
           </small>
         </article>
 
@@ -1988,7 +1965,7 @@ function ErroExperimentalIodometria({
           </strong>
 
           <small>
-            ((VPF − VPE) / VPE) × 100
+            ((V(PF observado) − V(PE teórico)) / V(PE teórico)) × 100
           </small>
         </article>
 
@@ -2028,7 +2005,7 @@ function ErroExperimentalIodometria({
             </span>
 
             <h6>
-              Condição no PF experimental
+              Condição no PF observado
             </h6>
           </header>
 
@@ -2069,7 +2046,7 @@ function ErroExperimentalIodometria({
 
             <article>
               <span>
-                Posição vs. PE
+                Posição vs. PE teórico
               </span>
 
               <strong>
@@ -2080,7 +2057,7 @@ function ErroExperimentalIodometria({
 
             <article>
               <span>
-                Posição vs. PF
+                Posição vs. PEpot
               </span>
 
               <strong>
@@ -2092,11 +2069,11 @@ function ErroExperimentalIodometria({
 
           <div className="precipitacaoErrorChemicalExplanation">
             <strong>
-              Desvio em relação ao PF teórico
+              Desvio em relação ao PEpot
             </strong>
 
             <p>
-              O PF experimental está{" "}
+              O PF observado está{" "}
               <strong>
                 {formatarComSinalIodometria(
                   desvioPFAbsoluto,
@@ -2104,7 +2081,7 @@ function ErroExperimentalIodometria({
                 )}{" "}
                 mL
               </strong>{" "}
-              em relação ao PF matemático, correspondendo
+              em relação ao PEpot estimado pela curva, correspondendo
               a{" "}
               <strong>
                 {formatarComSinalIodometria(
@@ -2144,7 +2121,7 @@ function ErroExperimentalIodometria({
             </strong>
 
             <small>
-              VPF experimental ÷ VPE
+              V(PF observado) ÷ V(PE teórico)
             </small>
           </div>
 
@@ -2180,10 +2157,10 @@ function ErroExperimentalIodometria({
 
 
           <p>
-            O erro total compara o PF experimental com o
-            PE estequiométrico. O desvio operacional
-            compara o PF experimental diretamente com o
-            PF teórico determinado pela curva.
+            O erro total compara o PF observado com o PE teórico
+            (estequiométrico). O desvio operacional compara
+            o PF observado diretamente com o PEpot estimado
+            pelas derivadas da curva.
           </p>
         </section>
       </div>
@@ -2199,7 +2176,7 @@ function ErroExperimentalIodometria({
         </span>
 
         <h6>
-          Interpretação do erro experimental
+          Interpretação dos desvios
         </h6>
 
         <p>
@@ -2211,7 +2188,7 @@ function ErroExperimentalIodometria({
             )}{" "}
             mL
           </strong>
-          , enquanto o PF teórico calculado pelas
+          , enquanto o PEpot estimado pelas
           derivadas é{" "}
           <strong>
             {formatarNumero(
@@ -2220,7 +2197,7 @@ function ErroExperimentalIodometria({
             )}{" "}
             mL
           </strong>
-          . O PF experimental informado foi{" "}
+          . O PF observado informado foi{" "}
           <strong>
             {formatarNumero(
               volumeExperimental,
@@ -2236,7 +2213,7 @@ function ErroExperimentalIodometria({
             )}
             %
           </strong>
-          . Em relação ao PF teórico, o desvio
+          . Em relação ao PEpot, o desvio
           operacional foi de{" "}
           <strong>
             {formatarComSinalIodometria(
@@ -2497,7 +2474,7 @@ function GraficoErroExperimentalIodometria({
    * FAIXA VISUAL DO ERRO
    *
    * Mesmo princípio utilizado na permanganometria:
-   * região compreendida entre o PF experimental e o PE.
+   * região compreendida entre o PF observado e o PE.
    * =======================================================
    */
 
@@ -2519,7 +2496,7 @@ function GraficoErroExperimentalIodometria({
     <svg
       viewBox={`0 0 ${largura} ${altura}`}
       role="img"
-      aria-label="Comparação entre PE, PF teórico e PF experimental na iodometria"
+      aria-label="Comparação entre PE teórico, PEpot e PF observado na iodometria"
     >
       {/* ===================================================
        * GRADE HORIZONTAL
@@ -2786,7 +2763,7 @@ function GraficoErroExperimentalIodometria({
         y="40"
         className="erroGraficoRotulo"
       >
-        PF teórico
+        PEpot
       </text>
 
 
@@ -2802,7 +2779,7 @@ function GraficoErroExperimentalIodometria({
         fontSize="13"
         fontWeight="750"
       >
-        PF experimental
+        PF observado
       </text>
 
 
@@ -3024,13 +3001,6 @@ export default function Iodometria() {
     [resultado]
   );
 
-  const oxigenioMgL =
-    sistemaAtivo === "oxigenio-dissolvido" && resultado
-      ? resultado.entrada.concentracaoAnalitoMolL *
-        32 *
-        1000
-      : null;
-
   return (
     <>
       <section className="container calculatorSection">
@@ -3135,7 +3105,7 @@ export default function Iodometria() {
 
             <div className="explanationBox">
               <p>
-                A concentração mínima de KI não precisa ser informada. A plataforma calcula automaticamente o limite estequiométrico a partir da concentração do analito e apresenta o resultado na Visão geral. Na prática, deve-se utilizar KI em excesso.
+                A concentração da solução-estoque de KI não precisa ser informada. A plataforma calcula automaticamente a quantidade para a reação completa do analito, considerando {EXCESSO_KI_PERCENTUAL}% de excesso sobre o iodeto exigido pela reação global de formação de I₃⁻.
               </p>
             </div>
 
@@ -3204,26 +3174,20 @@ export default function Iodometria() {
               </div>
 
               <div className="resultCard">
-                <span>Volume PE</span>
+                <span>Volume do PE teórico</span>
                 <strong>{formatarNumero(resultado.volumeEquivalenciaMl, 3)} mL</strong>
               </div>
 
               <div className="resultCard">
-                <span>Potencial formal no PE (média 2 e⁻ / 2 e⁻)</span>
+                <span>Potencial no PE (média 2 e⁻ / 2 e⁻)</span>
                 <strong>{formatarNumero(resultado.potencialEquivalenciaV, 3)} V</strong>
               </div>
 
               <div className="resultCard">
-                <span>PF refinado</span>
+                <span>PEpot refinado</span>
                 <strong>{formatarNumero(derivadas.volumePFPrimeiraDerivadaMl, 3)} mL</strong>
               </div>
 
-              {oxigenioMgL !== null && (
-                <div className="resultCard">
-                  <span>O₂ equivalente</span>
-                  <strong>{formatarNumero(oxigenioMgL, 2)} mg/L</strong>
-                </div>
-              )}
             </div>
 
             
@@ -3234,11 +3198,12 @@ export default function Iodometria() {
         REAGENTE AUXILIAR
       </span>
 
-      <h3>Necessidade de iodeto de potássio (KI)</h3>
+      <h3>Iodeto de potássio (KI)</h3>
 
       <p>
-        Limites estequiométricos calculados automaticamente
-        para garantir a geração de triiodeto.
+        Quantidade calculada para reagir completamente com o analito, acrescida
+        de {EXCESSO_KI_PERCENTUAL}% de excesso em relação ao iodeto exigido pela
+        reação global de formação de triiodeto (I₃⁻).
       </p>
     </div>
 
@@ -3249,26 +3214,26 @@ export default function Iodometria() {
 
   <div className="iodometriaKiGrid">
     <article className="resultCard iodometriaKiCard">
-      <span>Concentração mínima de KI</span>
+      <span>Concentração de KI ({EXCESSO_KI_PERCENTUAL}% de excesso)</span>
 
       <strong>
-        {formatarNumero(resultado.concentracaoKIMinimaMolL, 4)} mol/L
+        {formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol/L
       </strong>
 
       <small>
-        Limite estequiométrico na mistura inicial
+        Concentração de referência na mistura inicial
       </small>
     </article>
 
     <article className="resultCard iodometriaKiCard">
-      <span>Quantidade mínima de KI</span>
+      <span>Quantidade de KI ({EXCESSO_KI_PERCENTUAL}% de excesso)</span>
 
       <strong>
-        {formatarCientifico(resultado.molKIMinimo)} mol
+        {formatarCientifico(resultado.molKIComExcesso)} mol
       </strong>
 
       <small>
-        {formatarNumero(resultado.molKIMinimo * 1000, 3)} mmol
+        {formatarNumero(resultado.molKIComExcesso * 1000, 3)} mmol
       </small>
     </article>
   </div>
@@ -3276,7 +3241,7 @@ export default function Iodometria() {
 
             <div className="explanationBox">
               <p>
-                {sistema.observacao} Como 1 mol de KI fornece 1 mol de I⁻, o valor exibido é o mínimo estequiométrico para a mistura inicial. Para garantir excesso de iodeto, utilize concentração superior. A concentração da solução-estoque de KI depende do volume efetivamente adicionado.
+                {sistema.observacao} Como 1 mol de KI fornece 1 mol de I⁻, a quantidade exibida corresponde ao consumo estequiométrico total da reação global de geração de I₃⁻, acrescido de {EXCESSO_KI_PERCENTUAL}% de excesso. A concentração é calculada usando o volume inicial da amostra como referência; a concentração da solução-estoque depende do volume efetivamente adicionado.
               </p>
             </div>
           </div>

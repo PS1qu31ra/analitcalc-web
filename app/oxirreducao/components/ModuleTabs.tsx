@@ -51,7 +51,7 @@ const estudos: {
       "Determinação indireta de espécies oxidantes por geração de iodo in situ e posterior titulação com tiossulfato de sódio.",
 
     orientacao:
-      "Sistemas disponíveis: Cl₂, Cu²⁺, O₂ dissolvido, H₂O₂, ClO⁻ e IO₃⁻.",
+      "Sistemas disponíveis: Cl₂, H₂O₂, ClO⁻ e IO₃⁻.",
   },
 ];
 

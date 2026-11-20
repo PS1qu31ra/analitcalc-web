@@ -189,7 +189,7 @@ const nomeAnalito =
 
   /*
    * =======================================================
-   * PE / PF
+   * PE teórico / PEpot
    * =======================================================
    */
 
@@ -724,7 +724,7 @@ const nomeAnalito =
                   irParaPFTempoReal
                 }
               >
-                Ir para PF
+                Ir para PEpot
               </button>
 
 
@@ -1140,7 +1140,7 @@ const nomeAnalito =
           <div className="resultGrid">
             <div className="resultCard">
               <span>
-                PE estequiométrico
+                PE teórico (estequiométrico)
               </span>
 
               <strong>
@@ -1155,7 +1155,7 @@ const nomeAnalito =
 
             <div className="resultCard">
               <span>
-                PF teórico
+                PEpot
               </span>
 
               <strong>
@@ -1170,7 +1170,7 @@ const nomeAnalito =
 
             <div className="resultCard">
               <span>
-                PF − PE
+                PEpot − PEteo
               </span>
 
               <strong>
@@ -1201,10 +1201,10 @@ const nomeAnalito =
 
           <div className="explanationBox">
             <p>
-              O PF corresponde ao mesmo ponto de inflexão
+              O PEpot corresponde ao ponto de inflexão
               identificado pelo máximo da primeira derivada
               e pelo zero da segunda derivada. O erro relativo
-              é calculado por ((VPF − VPE) / VPE) × 100.
+              é calculado por ((VPEpot − VPEteo) / VPEteo) × 100.
             </p>
           </div>
         </div>
