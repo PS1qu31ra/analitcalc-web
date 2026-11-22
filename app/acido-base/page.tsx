@@ -2819,11 +2819,11 @@ const tabelaSegundaDerivadaMono =
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Vol(mL)</th>
+                  <th>Volume (mL)</th>
                   <th>pH</th>
-                  <th>V médio</th>
+                  <th>V médio (mL)</th>
                   <th>ΔpH</th>
-                  <th>ΔV</th>
+                  <th>ΔV (mL)</th>
                   <th>ΔpH/ΔV</th>
                   <th>Status</th>
                 </tr>
@@ -2880,11 +2880,11 @@ const tabelaSegundaDerivadaMono =
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>V médio 1ª</th>
+                  <th>V médio 1ª (mL)</th>
                   <th>1ª derivada</th>
-                  <th>V 2ª derivada</th>
+                  <th>V 2ª derivada (mL)</th>
                   <th>Δ(1ª derivada)</th>
-                  <th>ΔV</th>
+                  <th>ΔV (mL)</th>
                   <th>2ª derivada</th>
                   <th>Status</th>
                 </tr>
@@ -3697,7 +3697,7 @@ const tabelaSegundaDerivadaMono =
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Volume mL</th>
+                    <th>Volume (mL)</th>
                     <th>pH</th>
                     <th>Região</th>
                   </tr>
@@ -5314,11 +5314,11 @@ const tabelaSegundaDerivada =
       <thead>
         <tr>
           <th>#</th>
-          <th>Vol(mL)</th>
+          <th>Volume (mL)</th>
           <th>pH</th>
-          <th>V médio</th>
+          <th>V médio (mL)</th>
           <th>ΔpH</th>
-          <th>ΔV</th>
+          <th>ΔV (mL)</th>
           <th>ΔpH/ΔV</th>
           <th>Status</th>
         </tr>
@@ -5373,11 +5373,11 @@ const tabelaSegundaDerivada =
       <thead>
         <tr>
           <th>#</th>
-          <th>V médio 1ª</th>
+          <th>V médio 1ª (mL)</th>
           <th>1ª derivada</th>
-          <th>V 2ª derivada</th>
+          <th>V 2ª derivada (mL)</th>
           <th>Δ(1ª derivada)</th>
-          <th>ΔV</th>
+          <th>ΔV (mL)</th>
           <th>2ª derivada</th>
           <th>Status</th>
         </tr>
@@ -6325,7 +6325,7 @@ pontoAtualTempoReal?.ph === undefined
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Volume mL</th>
+                    <th>Volume (mL)</th>
                     <th>pH</th>
                     <th>Região</th>
                   </tr>

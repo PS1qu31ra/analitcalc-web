@@ -1720,7 +1720,7 @@ function GraficoErroExperimentalRedox({
         y="24"
         className="erroGraficoRotulo"
       >
-        PE
+        PE teórico
       </text>
 
 

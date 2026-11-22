@@ -1221,7 +1221,7 @@
   font-weight: 900;
   letter-spacing: 0.03em;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -1527,7 +1527,7 @@
   font-size: 0.72rem;
   font-weight: 900;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -1884,7 +1884,7 @@
   font-size: 0.71rem;
   font-weight: 900;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -2257,7 +2257,7 @@
   font-size: 0.71rem;
   font-weight: 900;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -3519,7 +3519,7 @@
   font-size: 0.69rem;
   font-weight: 900;
   text-align: left;
-  text-transform: uppercase;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -7459,7 +7459,7 @@
   background: #f8fafc;
   color: #475569;
   font-size: 0.76rem;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.035em;
 }
 

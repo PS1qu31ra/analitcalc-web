@@ -971,11 +971,11 @@ export default function SimulacaoTempoRealRetorno({
                   </th>
 
                   <th>
-                    Incremento
+                    Incremento (mL)
                   </th>
 
                   <th>
-                    Volume acumulado
+                    Volume acumulado (mL)
                   </th>
 
                   <th>
@@ -987,15 +987,15 @@ export default function SimulacaoTempoRealRetorno({
                   </th>
 
                   <th>
-                    [Ag⁺] livre
+                    [Ag⁺] livre (mol/L)
                   </th>
 
                   <th>
-                    [SCN⁻] livre
+                    [SCN⁻] livre (mol/L)
                   </th>
 
                   <th>
-                    Ag⁺ consumido
+                    Ag⁺ consumido (%)
                   </th>
                 </tr>
               </thead>
@@ -1027,8 +1027,7 @@ export default function SimulacaoTempoRealRetorno({
                         {formatarNumeroBR(
                           item.incremento,
                           2
-                        )}{" "}
-                        mL
+                        )}
                       </td>
 
                       <td>
@@ -1036,8 +1035,7 @@ export default function SimulacaoTempoRealRetorno({
                           item.ponto
                             .volumeAdicionado,
                           2
-                        )}{" "}
-                        mL
+                        )}
                       </td>
 
                       <td>
@@ -1060,8 +1058,7 @@ export default function SimulacaoTempoRealRetorno({
                           item.ponto
                             .concentracaoPrecipitanteLivre,
                           3
-                        )}{" "}
-                        mol L⁻¹
+                        )}
                       </td>
 
                       <td>
@@ -1069,8 +1066,7 @@ export default function SimulacaoTempoRealRetorno({
                           item.ponto
                             .concentracaoTitulanteRetornoLivre,
                           3
-                        )}{" "}
-                        mol L⁻¹
+                        )}
                       </td>
 
                       <td>
@@ -1079,7 +1075,6 @@ export default function SimulacaoTempoRealRetorno({
                             .percentualRetorno,
                           2
                         )}
-                        %
                       </td>
                     </tr>
                   )

@@ -305,7 +305,7 @@ export default function AnalisesDiretasTabs({
                 <thead>
                   <tr>
                     <th>
-                      Volume adicionado
+                      Volume adicionado (mL)
                     </th>
 
                     <th>
@@ -317,15 +317,15 @@ export default function AnalisesDiretasTabs({
 </th>
 
 <th>
-  [{formulaTitulante}] livre
+  [{formulaTitulante}] livre (mol/L)
 </th>
 
                     <th>
-                      [{formulaAnalito}] livre
+                      [{formulaAnalito}] livre (mol/L)
                     </th>
 
                     <th>
-                      Analito precipitado
+                      Analito precipitado (%)
                     </th>
                   </tr>
                 </thead>
@@ -345,8 +345,7 @@ export default function AnalisesDiretasTabs({
                           {formatarNumeroBR(
                             ponto.volumeAdicionado,
                             2
-                          )}{" "}
-                          mL
+                          )}
                         </td>
 
                         <td>
@@ -374,16 +373,14 @@ export default function AnalisesDiretasTabs({
                           {formatarCientificoBR(
                             ponto.concentracaoTitulanteLivre,
                             3
-                          )}{" "}
-                          mol L⁻¹
+                          )}
                         </td>
 
                         <td>
                           {formatarCientificoBR(
                             ponto.concentracaoAnalitoLivre,
                             3
-                          )}{" "}
-                          mol L⁻¹
+                          )}
                         </td>
 
                         <td>
@@ -391,7 +388,6 @@ export default function AnalisesDiretasTabs({
                             ponto.percentualPrecipitado,
                             2
                           )}
-                          %
                         </td>
                       </tr>
                     )

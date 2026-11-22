@@ -3627,7 +3627,7 @@ section.container.calculatorSection + section.container.calculatorSection {
   text-align: left;
   padding: 18px 20px;
   font-size: 0.9rem;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.06em;
 }
 
@@ -3635,7 +3635,7 @@ section.container.calculatorSection + section.container.calculatorSection {
   padding: 16px 20px;
   border-top: 1px solid #f0e0e0;
   color: #1f2937;
-  font-weight: 800;
+  font-weight: 400;
 }
 
 .derivativeTable tbody tr:hover {

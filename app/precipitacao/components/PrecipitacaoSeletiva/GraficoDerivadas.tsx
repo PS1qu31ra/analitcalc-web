@@ -1248,7 +1248,7 @@ export default function GraficoDerivadas({
           <thead>
   <tr>
     <th>
-      Volume de titulante
+      Volume de titulante (mL)
     </th>
 
     <th>
@@ -1318,8 +1318,7 @@ export default function GraficoDerivadas({
                           {formatarNumeroBR(
                             ponto.volumeAdicionado,
                             2
-                          )}{" "}
-                          mL
+                          )}
                         </td>
 
                         <td>

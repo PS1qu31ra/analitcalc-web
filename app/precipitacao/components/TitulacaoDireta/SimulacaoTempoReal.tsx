@@ -933,11 +933,11 @@ export default function SimulacaoTempoReal({
     </th>
 
     <th>
-      Incremento
+      Incremento (mL)
     </th>
 
     <th>
-      Volume acumulado
+      Volume acumulado (mL)
     </th>
 
     <th>
@@ -949,15 +949,15 @@ export default function SimulacaoTempoReal({
     </th>
 
     <th>
-      [{formulaTitulante}] livre
+      [{formulaTitulante}] livre (mol/L)
     </th>
 
     <th>
-      [{formulaAnalito}] livre
+      [{formulaAnalito}] livre (mol/L)
     </th>
 
     <th>
-      Precipitado
+      Precipitado (%)
     </th>
   </tr>
 </thead>
@@ -987,8 +987,7 @@ export default function SimulacaoTempoReal({
                         {formatarNumeroBR(
                           item.incremento,
                           2
-                        )}{" "}
-                        mL
+                        )}
                       </td>
 
                       <td>
@@ -996,8 +995,7 @@ export default function SimulacaoTempoReal({
                           item.ponto
                             .volumeAdicionado,
                           2
-                        )}{" "}
-                        mL
+                        )}
                       </td>
 
                       <td>
@@ -1020,8 +1018,7 @@ export default function SimulacaoTempoReal({
                           item.ponto
                             .concentracaoTitulanteLivre,
                           3
-                        )}{" "}
-                        mol L⁻¹
+                        )}
                       </td>
 
                       <td>
@@ -1029,8 +1026,7 @@ export default function SimulacaoTempoReal({
                           item.ponto
                             .concentracaoAnalitoLivre,
                           3
-                        )}{" "}
-                        mol L⁻¹
+                        )}
                       </td>
 
                       <td>
@@ -1039,7 +1035,6 @@ export default function SimulacaoTempoReal({
                             .percentualPrecipitado,
                           2
                         )}
-                        %
                       </td>
                     </tr>
                   )

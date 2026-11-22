@@ -1007,11 +1007,11 @@ const avaliacaoPrincipal =
                       </th>
   
                       <th>
-                        Concentração inicial
+                        Concentração inicial (mol/L)
                       </th>
   
                       <th>
-  [{formulaTitulante}] crítica
+  [{formulaTitulante}] crítica (mol/L)
 </th>
 
 <th>
@@ -1063,8 +1063,7 @@ const avaliacaoPrincipal =
                               item
                                 .concentracaoAnalito,
                               3
-                            )}{" "}
-                            mol L⁻¹
+                            )}
                           </td>
   
                           <td>
@@ -1072,8 +1071,7 @@ const avaliacaoPrincipal =
                               item
                                 .concentracaoTitulanteInicioPrecipitacao,
                               3
-                            )}{" "}
-                            mol L⁻¹
+                            )}
                           </td>
   
                           <td>

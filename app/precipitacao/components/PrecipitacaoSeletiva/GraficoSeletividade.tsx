@@ -2473,15 +2473,15 @@ const larguraIntervalo =
                       </th>
 
                       <th>
-                        Precipitado
+                        Precipitado (%)
                       </th>
 
                       <th>
-                        Em solução
+                        Em solução (%)
                       </th>
 
                       <th>
-                        Concentração livre
+                        Concentração livre (mol/L)
                       </th>
                     </tr>
                   </thead>
@@ -2535,7 +2535,6 @@ const larguraIntervalo =
                                     .percentualPrecipitado,
                                   4
                                 )}
-                                %
                               </strong>
                             </td>
 
@@ -2545,7 +2544,6 @@ const larguraIntervalo =
                                   .percentualEmSolucao,
                                 4
                               )}
-                              %
                             </td>
 
                             <td>
@@ -2556,9 +2554,6 @@ const larguraIntervalo =
                                 )}
                               </strong>
 
-                              <small>
-                                mol L⁻¹
-                              </small>
                             </td>
                           </tr>
                         )

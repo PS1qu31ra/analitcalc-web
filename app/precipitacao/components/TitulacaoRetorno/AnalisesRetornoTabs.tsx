@@ -322,7 +322,7 @@ export default function AnalisesRetornoTabs({
                 <thead>
                   <tr>
                     <th>
-                      Volume de SCN⁻
+                      Volume de SCN⁻ (mL)
                     </th>
 
                     <th>
@@ -334,15 +334,15 @@ export default function AnalisesRetornoTabs({
                     </th>
 
                     <th>
-                      [Ag⁺] livre
+                      [Ag⁺] livre (mol/L)
                     </th>
 
                     <th>
-                      [SCN⁻] livre
+                      [SCN⁻] livre (mol/L)
                     </th>
 
                     <th>
-                      Ag⁺ consumido
+                      Ag⁺ consumido (%)
                     </th>
                   </tr>
                 </thead>
@@ -366,8 +366,7 @@ export default function AnalisesRetornoTabs({
                           {formatarNumeroBR(
                             ponto.volumeAdicionado,
                             2
-                          )}{" "}
-                          mL
+                          )}
                         </td>
 
                         <td>
@@ -400,8 +399,7 @@ export default function AnalisesRetornoTabs({
                             ponto
                               .concentracaoPrecipitanteLivre,
                             3
-                          )}{" "}
-                          mol L⁻¹
+                          )}
                         </td>
 
                         <td>
@@ -409,8 +407,7 @@ export default function AnalisesRetornoTabs({
                             ponto
                               .concentracaoTitulanteRetornoLivre,
                             3
-                          )}{" "}
-                          mol L⁻¹
+                          )}
                         </td>
 
                         <td>
@@ -418,7 +415,6 @@ export default function AnalisesRetornoTabs({
                             ponto.percentualRetorno,
                             2
                           )}
-                          %
                         </td>
                       </tr>
                     )

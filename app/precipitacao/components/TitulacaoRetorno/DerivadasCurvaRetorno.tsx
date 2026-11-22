@@ -556,7 +556,7 @@ export default function DerivadasCurvaRetorno({
             <thead>
               <tr>
                 <th>
-                  Volume de SCN⁻
+                  Volume de SCN⁻ (mL)
                 </th>
 
                 <th>
@@ -595,8 +595,7 @@ export default function DerivadasCurvaRetorno({
                       {formatarNumeroBR(
                         ponto.volume,
                         2
-                      )}{" "}
-                      mL
+                      )}
                     </td>
 
                     <td>

@@ -443,7 +443,7 @@ export default function DerivadasCurva({
           <table>
           <thead>
   <tr>
-    <th>Volume</th>
+    <th>Volume (mL)</th>
 
     <th>
       p{formulaPTitulante}
@@ -477,8 +477,7 @@ export default function DerivadasCurva({
                       {formatarNumeroBR(
                         ponto.volume,
                         2
-                      )}{" "}
-                      mL
+                      )}
                     </td>
 
                     <td>
