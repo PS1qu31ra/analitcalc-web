@@ -181,6 +181,11 @@ function VisaoGeralIodometria({
 }
 
 
+/** Exibe seta reversível em todas as equações da aba de semirreações. */
+function exibirEquilibrioIodometria(equacao: string) {
+  return equacao.replace(/→/g, "⇌");
+}
+
 function SemirreacoesIodometria({
   resultado,
 }: {
@@ -193,7 +198,7 @@ function SemirreacoesIodometria({
   const inverterSemirreacao = (equacao: string) => {
     const partes = equacao.split("⇌");
     if (partes.length !== 2) return equacao;
-    return `${partes[1].trim()} → ${partes[0].trim()}`;
+    return `${partes[1].trim()} ⇌ ${partes[0].trim()}`;
   };
 
   const mdc = (a: number, b: number): number => {
@@ -294,7 +299,7 @@ function SemirreacoesIodometria({
                   <small>E°red = +1,630 V · 1 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após multiplicar por 2 · sentido mantido</span>
-                    <strong>2 HClO + 2 H⁺ + 2 e⁻ → Cl₂ + 2 H₂O</strong>
+                    <strong>2 HClO + 2 H⁺ + 2 e⁻ ⇌ Cl₂ + 2 H₂O</strong>
                   </div>
                 </article>
 
@@ -307,22 +312,23 @@ function SemirreacoesIodometria({
                   <small>E°red = +1,359 V · 2 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após ajuste · sentido mantido</span>
-                    <strong>Cl₂ + 2 e⁻ → 2 Cl⁻</strong>
+                    <strong>Cl₂ + 2 e⁻ ⇌ 2 Cl⁻</strong>
                   </div>
                 </article>
               </div>
 
               <div className="redoxAlgebraPanel">
                 <span>Somatório das equações ajustadas</span>
-                <p>2 HClO + 2 H⁺ + 2 e⁻ + Cl₂ + 2 e⁻</p>
-                <p>→ Cl₂ + 2 H₂O + 2 Cl⁻</p>
+                <div className="redoxEquationOneLine" role="math" aria-label="Somatório das duas equações ajustadas">
+                  2 HClO + 2 H⁺ + 2 e⁻ + Cl₂ + 2 e⁻ ⇌ Cl₂ + 2 H₂O + 2 Cl⁻
+                </div>
                 <div className="redoxAlgebraRule" />
                 <small>Cancelamento do intermediário Cl₂ nos dois lados</small>
-                <strong>2 HClO + 2 H⁺ + 4 e⁻ → 2 Cl⁻ + 2 H₂O</strong>
+                <strong>2 HClO + 2 H⁺ + 4 e⁻ ⇌ 2 Cl⁻ + 2 H₂O</strong>
                 <span className="redoxOperationBadge redoxOperationBadge--neutral">Dividir todos os coeficientes por 2</span>
                 <div className="redoxDerivationResult">
                   <span>Semirreação global simplificada</span>
-                  <strong>HClO + H⁺ + 2 e⁻ → Cl⁻ + H₂O</strong>
+                  <strong>HClO + H⁺ + 2 e⁻ ⇌ Cl⁻ + H₂O</strong>
                 </div>
               </div>
 
@@ -352,7 +358,7 @@ function SemirreacoesIodometria({
                   <small>E°red = +1,196 V · 5 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após ajuste · sentido mantido</span>
-                    <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ → ½ I₂ + 3 H₂O</strong>
+                    <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ ⇌ ½ I₂ + 3 H₂O</strong>
                   </div>
                 </article>
 
@@ -365,20 +371,21 @@ function SemirreacoesIodometria({
                   <small>E°red = +0,5355 V · 2 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após multiplicar por ½ · sentido mantido</span>
-                    <strong>½ I₂ + e⁻ → I⁻</strong>
+                    <strong>½ I₂ + e⁻ ⇌ I⁻</strong>
                   </div>
                 </article>
               </div>
 
               <div className="redoxAlgebraPanel">
                 <span>Somatório das equações ajustadas</span>
-                <p>IO₃⁻ + 6 H⁺ + 5 e⁻ + ½ I₂ + e⁻</p>
-                <p>→ ½ I₂ + 3 H₂O + I⁻</p>
+                <div className="redoxEquationOneLine" role="math" aria-label="Somatório das duas equações ajustadas">
+                  IO₃⁻ + 6 H⁺ + 5 e⁻ + ½ I₂ + e⁻ ⇌ ½ I₂ + 3 H₂O + I⁻
+                </div>
                 <div className="redoxAlgebraRule" />
                 <small>Cancelamento do intermediário ½ I₂ nos dois lados</small>
                 <div className="redoxDerivationResult">
                   <span>Semirreação global simplificada</span>
-                  <strong>IO₃⁻ + 6 H⁺ + 6 e⁻ → I⁻ + 3 H₂O</strong>
+                  <strong>IO₃⁻ + 6 H⁺ + 6 e⁻ ⇌ I⁻ + 3 H₂O</strong>
                 </div>
               </div>
 
@@ -462,7 +469,7 @@ function SemirreacoesIodometria({
 
             <div className="redoxGlobalReactionCard">
               <span>3. Soma das semirreações — reação global</span>
-              <strong>{sistema.reacaoGlobalGeracaoIodo}</strong>
+              <strong>{exibirEquilibrioIodometria(sistema.reacaoGlobalGeracaoIodo)}</strong>
 
               {potencialGlobalGeracao !== null && (
                 <div className="redoxPotentialResult">
@@ -627,7 +634,7 @@ function SemirreacoesIodometria({
 
         <div className="redoxGlobalReactionCard">
           <span>3. Soma das semirreações — reação global</span>
-          <strong>{REACAO_TIOS}</strong>
+          <strong>{exibirEquilibrioIodometria(REACAO_TIOS)}</strong>
 
           <div className="redoxPotentialResult">
             <span>Potencial padrão da reação global</span>
@@ -841,7 +848,7 @@ function CurvaIodometria({
           </div>
 
           <div className="resultCard">
-            <span>Potencial no PE (média 2 e⁻ / 2 e⁻)</span>
+            <span>Potencial no PE</span>
             <strong>{formatarNumero(resultado.potencialEquivalenciaV, 3)} V</strong>
           </div>
         </div>
@@ -1094,12 +1101,12 @@ function TempoRealIodometria({
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Volume</th>
+                  <th>Volume (mL)</th>
                   <th>E (V)</th>
-                  <th>[I⁻]</th>
-                  <th>[I₃⁻]</th>
-                  <th>[S₂O₃²⁻]</th>
-                  <th>[S₄O₆²⁻]</th>
+                  <th>[I⁻] (mol/L)</th>
+                  <th>[I₃⁻] (mol/L)</th>
+                  <th>[S₂O₃²⁻] (mol/L)</th>
+                  <th>[S₄O₆²⁻] (mol/L)</th>
                   <th>Região</th>
                 </tr>
               </thead>
@@ -1107,7 +1114,7 @@ function TempoRealIodometria({
                 {pontos.map((ponto, index) => (
                   <tr key={`${ponto.volumeAdicionadoMl}-${index}`}>
                     <td>{index + 1}</td>
-                    <td>{formatarNumero(ponto.volumeAdicionadoMl, 3)} mL</td>
+                    <td>{formatarNumero(ponto.volumeAdicionadoMl, 3)}</td>
                     <td>{formatarNumero(ponto.potencialV, 3)}</td>
                     <td>{formatarCientifico(ponto.concentracaoIodetoMolL)}</td>
                     <td>{formatarCientifico(ponto.concentracaoI3MolL)}</td>
@@ -3179,13 +3186,8 @@ export default function Iodometria() {
               </div>
 
               <div className="resultCard">
-                <span>Potencial no PE (média 2 e⁻ / 2 e⁻)</span>
+                <span>Potencial no PE</span>
                 <strong>{formatarNumero(resultado.potencialEquivalenciaV, 3)} V</strong>
-              </div>
-
-              <div className="resultCard">
-                <span>PEpot refinado</span>
-                <strong>{formatarNumero(derivadas.volumePFPrimeiraDerivadaMl, 3)} mL</strong>
               </div>
 
             </div>

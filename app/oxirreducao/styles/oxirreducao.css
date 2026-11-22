@@ -4247,3 +4247,28 @@
 
 .oxirreducaoMarkerSwatch.pe { border-color: #b45309; }
 .oxirreducaoMarkerSwatch.pf { border-color: #2563eb; }
+
+/* =========================================================
+   PADRONIZAÇÃO QUÍMICA / UNIDADES — CORREÇÕES 01 (NOV/2026)
+   Impede text-transform: uppercase nas fórmulas Fe, MnO₄⁻ e mol/L.
+   Mantém símbolos científicos com caixa e índices corretos.
+========================================================= */
+.oxirreducaoPage .curve-table th,
+.oxirreducaoPage .second-derivative-table th {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-variant-caps: normal;
+}
+
+.oxirreducaoPage .resultCard > span {
+  text-transform: none;
+  letter-spacing: 0.012em;
+  font-variant-caps: normal;
+}
+
+.oxirreducaoPage .curveSpeciesValueWithUnit,
+.oxirreducaoPage .curveSpeciesValueWithUnit .curveSpeciesUnit {
+  text-transform: none;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+}

@@ -1233,7 +1233,7 @@ const nomeAnalito =
                     </th>
 
                     <th>
-                      Volume
+                      Volume (mL)
                     </th>
 
                     <th>
@@ -1243,55 +1243,55 @@ const nomeAnalito =
                     {ehOxalato ? (
   <>
     <th>
-      [H₂C₂O₄]
+      [H₂C₂O₄] (mol/L)
     </th>
 
     <th>
-      n(CO₂)
+      n(CO₂) (mol)
     </th>
 
     <th>
-      [MnO₄⁻]
+      [MnO₄⁻] (mol/L)
     </th>
 
     <th>
-      [Mn²⁺]
+      [Mn²⁺] (mol/L)
     </th>
   </>
 ) : ehPeroxido ? (
                       <>
                         <th>
-                          [H₂O₂]
+                          [H₂O₂] (mol/L)
                         </th>
 
                         <th>
-                          n(O₂)
+                          n(O₂) (mol)
                         </th>
 
                         <th>
-                          [MnO₄⁻]
+                          [MnO₄⁻] (mol/L)
                         </th>
 
                         <th>
-                          [Mn²⁺]
+                          [Mn²⁺] (mol/L)
                         </th>
                       </>
                     ) : (
                       <>
                         <th>
-                          [Fe²⁺]
+                          [Fe²⁺] (mol/L)
                         </th>
 
                         <th>
-                          [Fe³⁺]
+                          [Fe³⁺] (mol/L)
                         </th>
 
                         <th>
-                          [MnO₄⁻]
+                          [MnO₄⁻] (mol/L)
                         </th>
 
                         <th>
-                          [Mn²⁺]
+                          [Mn²⁺] (mol/L)
                         </th>
                       </>
                     )}
@@ -1331,8 +1331,7 @@ const nomeAnalito =
                                 pontoOxalatoTabela
                                   .volumeAdicionadoMl,
                                 2
-                              )}{" "}
-                              mL
+                              )}
                             </td>
                       
                       
@@ -1409,8 +1408,7 @@ const nomeAnalito =
                                 pontoPeroxidoTabela
                                   .volumeAdicionadoMl,
                                 2
-                              )}{" "}
-                              mL
+                              )}
                             </td>
 
                             <td>
@@ -1480,8 +1478,7 @@ const nomeAnalito =
                               pontoFerroTabela
                                 .volumeAdicionadoMl,
                               2
-                            )}{" "}
-                            mL
+                            )}
                           </td>
 
                           <td>
