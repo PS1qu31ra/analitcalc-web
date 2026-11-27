@@ -4272,3 +4272,57 @@
   font-variant-caps: normal;
   letter-spacing: normal;
 }
+
+/* Semirreações da permanganometria: reutiliza os cards da iodometria,
+   com pequenos ajustes locais de leitura e espaçamento das fórmulas. */
+.permanganometriaSemirreacoes {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.permanganometriaSemirreacoes > .resultsPanel {
+  min-width: 0;
+}
+.permanganometriaSemirreacoes .reactionWideCard > p {
+  margin: 12px 0 0;
+  color: #475467;
+  line-height: 1.65;
+}
+.permanganometriaSemirreacoes .reactionWideCard > small {
+  display: block;
+  margin-top: 10px;
+  color: #475467;
+  line-height: 1.5;
+}
+.permanganometriaSemirreacoes .redoxMathEquation span {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.permanganometriaSemirreacoes .redoxMathEquation .redoxMathFraction {
+  display: inline-grid;
+  font-size: .88em;
+}
+.permanganometriaSemirreacoes .redoxMathFraction > span {
+  overflow-wrap: anywhere;
+}
+.permanganometriaSemirreacoes .redoxDerivationNotice p:last-child {
+  margin-bottom: 0;
+}
+.permanganometriaSemirreacoes .redoxAdjustedReaction > span:last-child {
+  margin-top: 9px;
+  margin-bottom: 0;
+}
+@media (max-width: 700px) {
+  .permanganometriaSemirreacoes {
+    padding: 14px;
+    gap: 14px;
+  }
+  .permanganometriaSemirreacoes > .resultsPanel,
+  .permanganometriaSemirreacoes .reactionWideCard {
+    padding: 16px;
+  }
+}
