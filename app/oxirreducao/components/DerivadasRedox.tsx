@@ -1,3 +1,4 @@
+import GraficoRedoxExportavel from "./GraficoRedoxExportavel";
 import { formatarCientificoPtBr } from "@/lib/oxirreducao/formatacao";
 import {
     calcularDerivadasRedox,
@@ -116,6 +117,7 @@ import {
     volumeDestaque = null,
     valorDestaque = null,
     rotuloDestaque,
+    nomeArquivo,
   }: {
     pontos:
       PontoGrafico[];
@@ -137,6 +139,8 @@ import {
   
     rotuloDestaque?:
       string;
+
+    nomeArquivo: string;
   }) {
     const largura =
       1000;
@@ -456,7 +460,7 @@ import {
   
   
     return (
-      <div className="oxirreducaoDerivativeChart">
+      <GraficoRedoxExportavel className="oxirreducaoDerivativeChart" nomeArquivo={nomeArquivo}>
         <svg
           viewBox={`0 0 ${largura} ${altura}`}
           role="img"
@@ -812,7 +816,7 @@ import {
             <span>PEpot não localizado neste gráfico</span>
           )}
         </div>
-      </div>
+      </GraficoRedoxExportavel>
     );
   }
   
@@ -1113,6 +1117,7 @@ import {
       pontosPrimeira
     }
     tituloEixoY="ΔE/ΔV (V/mL)"
+    nomeArquivo={`primeira-derivada-permanganometria-${sistema}.png`}
     volumeEquivalenciaMl={
       volumeEquivalenciaMl
     }
@@ -1155,6 +1160,7 @@ import {
       pontosSegunda
     }
     tituloEixoY="Δ²E/ΔV² (V/mL²)"
+    nomeArquivo={`segunda-derivada-permanganometria-${sistema}.png`}
     volumeEquivalenciaMl={
       volumeEquivalenciaMl
     }

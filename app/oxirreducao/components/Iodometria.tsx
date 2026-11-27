@@ -3299,6 +3299,7 @@ export default function Iodometria() {
 
         {abaAtiva === "derivadas" && (
           <DerivadasIodometria
+            sistema={resultado.sistema.id}
             derivadas={derivadas}
             volumeEquivalenciaMl={
               resultado.volumeEquivalenciaMl

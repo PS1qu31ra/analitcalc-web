@@ -1,4 +1,5 @@
 "use client";
+import GraficoRedoxExportavel from "./GraficoRedoxExportavel";
 import { formatarCientificoPtBr } from "@/lib/oxirreducao/formatacao";
 import { calcularDerivadasRedox } from "@/lib/oxirreducao/derivadas";
 
@@ -246,6 +247,7 @@ function GraficoCurvaConsultavel({
   rotuloEixoX,
   modo,
   volumePFPrimeiraMl,
+  nomeArquivo,
 }: {
   resultado:
     ResultadoGrafico;
@@ -260,6 +262,7 @@ function GraficoCurvaConsultavel({
     Props["modo"];
 
   volumePFPrimeiraMl: number | null;
+  nomeArquivo: string;
 }) {
   const largura =
     1000;
@@ -506,7 +509,7 @@ function GraficoCurvaConsultavel({
 
 
   return (
-    <div className="oxirreducaoChartWrapper">
+    <GraficoRedoxExportavel className="oxirreducaoChartWrapper" nomeArquivo={nomeArquivo}>
       <svg
         viewBox={`0 0 ${largura} ${altura}`}
         role="img"
@@ -842,7 +845,7 @@ function GraficoCurvaConsultavel({
           {rotuloEixoX}
         </text>
       </svg>
-    </div>
+    </GraficoRedoxExportavel>
   );
 }
 
@@ -1400,6 +1403,7 @@ export default function ConsultaCurvaOxirreducao(
         consulta={consulta}
         rotuloEixoX={rotuloEixoX}
         modo={props.modo}
+        nomeArquivo={`curva-${props.modo === "iodometria" ? `iodometria-${props.resultado.sistema.id}` : `permanganometria-${props.modo === "ferro" ? "ferro-ii" : props.modo === "peroxido" ? "peroxido-hidrogenio" : "oxalato"}`}.png`}
         volumePFPrimeiraMl={volumePFPrimeiraMl}
       />
 

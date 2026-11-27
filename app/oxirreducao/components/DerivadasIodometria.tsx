@@ -1,9 +1,12 @@
+import GraficoRedoxExportavel from "./GraficoRedoxExportavel";
 import { formatarCientificoPtBr } from "@/lib/oxirreducao/formatacao";
 import type {
   ResultadoDerivadasIodometria,
+  SistemaIodometriaId,
 } from "@/lib/oxirreducao/iodometria";
 
 type Props = {
+  sistema: SistemaIodometriaId;
   derivadas: ResultadoDerivadasIodometria;
   volumeEquivalenciaMl: number;
 };
@@ -37,6 +40,7 @@ function GraficoDerivadaIodometria({
   volumeDestaque = null,
   valorDestaque = null,
   centralizarEmZero = false,
+  nomeArquivo,
 }: {
   pontos: PontoGrafico[];
   tituloEixoY: string;
@@ -44,6 +48,7 @@ function GraficoDerivadaIodometria({
   volumeDestaque?: number | null;
   valorDestaque?: number | null;
   centralizarEmZero?: boolean;
+  nomeArquivo: string;
 }) {
   const largura = 1000;
   const altura = 430;
@@ -147,7 +152,7 @@ function GraficoDerivadaIodometria({
     valorDestaque <= valorMaximo;
 
   return (
-    <div className="oxirreducaoDerivativeChart">
+    <GraficoRedoxExportavel className="oxirreducaoDerivativeChart" nomeArquivo={nomeArquivo}>
       <svg
         viewBox={`0 0 ${largura} ${altura}`}
         role="img"
@@ -268,11 +273,12 @@ function GraficoDerivadaIodometria({
           PEpot pela derivada
         </span>
       </div>
-    </div>
+    </GraficoRedoxExportavel>
   );
 }
 
 export default function DerivadasIodometria({
+  sistema,
   derivadas,
   volumeEquivalenciaMl,
 }: Props) {
@@ -356,6 +362,7 @@ export default function DerivadasIodometria({
         <GraficoDerivadaIodometria
           pontos={pontosPrimeira}
           tituloEixoY="ΔE/ΔV (V/mL)"
+          nomeArquivo={`primeira-derivada-iodometria-${sistema}.png`}
           volumeEquivalenciaMl={volumeEquivalenciaMl}
           volumeDestaque={derivadas.volumePFPrimeiraDerivadaMl}
           valorDestaque={derivadas.valorExtremoPrimeiraDerivada}
@@ -375,6 +382,7 @@ export default function DerivadasIodometria({
         <GraficoDerivadaIodometria
           pontos={pontosSegunda}
           tituloEixoY="Δ²E/ΔV² (V/mL²)"
+          nomeArquivo={`segunda-derivada-iodometria-${sistema}.png`}
           volumeEquivalenciaMl={volumeEquivalenciaMl}
           volumeDestaque={derivadas.volumePFSegundaDerivadaMl}
           valorDestaque={
