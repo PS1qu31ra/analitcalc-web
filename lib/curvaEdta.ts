@@ -40,6 +40,44 @@ export type CurvaEDTA = {
   passo: number;
 };
 
+export type ErroExperimentalEDTA = {
+  erroAbsoluto: number;
+  erroAbsolutoModulo: number;
+  erroRelativo: number;
+  erroRelativoModulo: number;
+  dentroTolerancia: boolean;
+};
+
+/** Calcula o desvio do volume experimental em relação ao volume estequiométrico. */
+export function calcularErroExperimentalEDTA(
+  volumeTeorico: number,
+  volumeExperimental: number,
+  toleranciaPercentual: number
+): ErroExperimentalEDTA {
+  if (!Number.isFinite(volumeTeorico) || volumeTeorico <= 0) {
+    throw new Error("O volume teórico deve ser um número positivo.");
+  }
+
+  if (!Number.isFinite(volumeExperimental) || volumeExperimental < 0) {
+    throw new Error("O volume experimental deve ser um número válido e não negativo.");
+  }
+
+  if (!Number.isFinite(toleranciaPercentual) || toleranciaPercentual < 0) {
+    throw new Error("A tolerância deve ser um percentual válido e não negativo.");
+  }
+
+  const erroAbsoluto = volumeExperimental - volumeTeorico;
+  const erroRelativo = (erroAbsoluto / volumeTeorico) * 100;
+
+  return {
+    erroAbsoluto,
+    erroAbsolutoModulo: Math.abs(erroAbsoluto),
+    erroRelativo,
+    erroRelativoModulo: Math.abs(erroRelativo),
+    dentroTolerancia: Math.abs(erroRelativo) <= toleranciaPercentual,
+  };
+}
+
 export type PontoPrimeiraDerivadaEDTA = {
   volume: number;
   volumeInicial: number;
@@ -111,7 +149,7 @@ export function gerarCurvaEDTA(
   const cMetal = numero(resultado.entradas.concMetal);
   const cEDTA = numero(resultado.entradas.concEDTA);
   const vAmostra = numero(resultado.entradas.volAmostra);
-  const vBureta = numero(resultado.entradas.volBureta) || 50;
+  const vBureta = numero(resultado.entradas.volBureta) ?? 50;
 
   if (!cMetal || !cEDTA || !vAmostra) {
     return {
@@ -135,6 +173,14 @@ export function gerarCurvaEDTA(
 
     if (ponto && ponto.pM !== null && Number.isFinite(ponto.pM)) {
       pontos.push(ponto);
+    }
+  }
+
+  const ultimoVolumeGerado = pontos[pontos.length - 1]?.volume ?? -1;
+  if (volumeMaximo - ultimoVolumeGerado > 0.000001) {
+    const pontoFinal = calcularPontoCurvaEDTA(resultado, volumeMaximo);
+    if (pontoFinal && pontoFinal.pM !== null && Number.isFinite(pontoFinal.pM)) {
+      pontos.push(pontoFinal);
     }
   }
 

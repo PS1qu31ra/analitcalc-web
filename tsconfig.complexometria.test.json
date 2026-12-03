@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": ".complexometria-build",
+    "skipLibCheck": true,
+    "strict": true,
+    "types": [],
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "lib/complexometria.ts",
+    "lib/curvaEdta.ts",
+    "lib/validacaoComplexometria.ts",
+    "lib/data/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".complexometria-build"]
+}

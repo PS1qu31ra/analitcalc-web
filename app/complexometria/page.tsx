@@ -38,7 +38,9 @@ import {
 import { CurvaEdtaChart } from "../../components/CurvaEdtaChart";
 import { DerivadaEdtaChart } from "../../components/DerivadaEdtaChart";
 import { SimulacaoTempoRealEdtaChart } from "../../components/SimulacaoTempoRealEdtaChart";
+import ErroExperimentalEDTA from "../../components/ErroExperimentalEDTA";
 import { useAnalitBot } from "../contexts/AnalitBotContext";
+import { validarEntradasEDTA } from "../../lib/validacaoComplexometria";
 
 import "../precipitacao/styles/precipitacao.css";
 
@@ -50,6 +52,7 @@ type AbaAtiva =
   | "interferentes"
   | "derivadas"
   | "efeitoConcentracao"
+  | "erroExperimental"
   | "tempoReal";
 
   export default function ComplexometriaPage() {
@@ -62,7 +65,7 @@ type AbaAtiva =
   const [concMetal, setConcMetal] = useState("");
   const [volAmostra, setVolAmostra] = useState("");
   const [concEDTA, setConcEDTA] = useState("");
-  const [volBureta, setVolBureta] = useState("");
+  const [volBureta, setVolBureta] = useState("50");
 
   const [metalComplexado, setMetalComplexado] = useState<"nao" | "sim">("nao");
   const [complexanteAuxiliar, setComplexanteAuxiliar] = useState("");
@@ -85,6 +88,7 @@ type AbaAtiva =
   >([]);
 
   const [erro, setErro] = useState("");
+  const [precisaReavaliar, setPrecisaReavaliar] = useState(false);
 
   const [
     volumeAtualTempoReal,
@@ -145,13 +149,50 @@ type AbaAtiva =
   }, [metalPrincipal]);
 
   function alternarInterferente(idMetal: string) {
-    setInterferentes((atual) => {
-      if (atual.includes(idMetal)) {
-        return atual.filter((id) => id !== idMetal);
-      }
+    const novosInterferentes = interferentes.includes(idMetal)
+      ? interferentes.filter((id) => id !== idMetal)
+      : [...interferentes, idMetal];
 
-      return [...atual, idMetal];
-    });
+    setInterferentes(novosInterferentes);
+    avaliar("interferentes", novosInterferentes);
+  }
+
+  function invalidarResultados() {
+    if (resultado) {
+      setPrecisaReavaliar(true);
+      atualizarDados({
+        moduloAtual: "Complexometria com EDTA",
+        tipoSistema: "Titulação complexométrica com EDTA",
+        resumoCalculo: "Os dados de entrada foram alterados. É necessário avaliar novamente o sistema.",
+        contextoTexto: "Os resultados anteriores da complexometria foram invalidados porque os dados de entrada foram alterados.",
+      });
+    }
+
+    setResultado(null);
+    setCurva(null);
+    setPontoConsulta(null);
+    setVolumeConsulta("");
+    setRankingIndicadores([]);
+    setErro("");
+    setAbaAtiva("visao");
+
+    setVolumeAtualTempoReal(0);
+    setVolumeManualTempoReal("");
+    setPontosTempoReal([]);
+
+    setConcMetalEfeito("");
+    setConcEDTAEfeito("");
+    setResultadoEfeitoConcentracao(null);
+    setCurvaEfeitoConcentracao(null);
+    setMensagemEfeitoConcentracao("");
+  }
+
+  function atualizarEntradaPrincipal(
+    atualizar: (valor: string) => void,
+    valor: string
+  ) {
+    atualizar(valor);
+    invalidarResultados();
   }
 
   function limpar() {
@@ -166,66 +207,46 @@ type AbaAtiva =
     setComplexanteAuxiliar("");
     setConcComplexanteAuxiliar("");
 
+    invalidarResultados();
     setInterferentes([]);
-
-    setResultado(null);
-    setCurva(null);
-    setPontoConsulta(null);
-    setVolumeConsulta("");
-
-    setRankingIndicadores([]);
-    setErro("");
-    setAbaAtiva("visao");
-
-    setVolumeAtualTempoReal(0);
-setVolumeManualTempoReal("");
-setPontosTempoReal([]);
-
-setConcMetalEfeito("");
-setConcEDTAEfeito("");
-
-setResultadoEfeitoConcentracao(
-  null
-);
-
-setCurvaEfeitoConcentracao(
-  null
-);
-
-setMensagemEfeitoConcentracao(
-  ""
-);
-atualizarDados({
-  moduloAtual: "Complexometria com EDTA",
-  tipoSistema: "Titulação complexométrica com EDTA",
-  resumoCalculo: "Nenhum sistema complexométrico foi avaliado ainda.",
-  contextoTexto: "Nenhum sistema complexométrico foi avaliado ainda.",
-});
+    setPrecisaReavaliar(false);
+    atualizarDados({
+      moduloAtual: "Complexometria com EDTA",
+      tipoSistema: "Titulação complexométrica com EDTA",
+      resumoCalculo: "Nenhum sistema complexométrico foi avaliado ainda.",
+      contextoTexto: "Nenhum sistema complexométrico foi avaliado ainda.",
+    });
   }
 
-  function avaliar(abaDepois?: AbaAtiva) {
+  function avaliar(
+    abaDepois?: AbaAtiva,
+    interferentesSelecionados: string[] = interferentes
+  ) {
     try {
       setErro("");
-  
-      if (!metalPrincipal || !pH) {
-        setErro("Selecione o metal principal e o pH antes de avaliar.");
+
+      const validacao = validarEntradasEDTA(
+        {
+          metalPrincipal,
+          pH,
+          concMetal,
+          volAmostra,
+          concEDTA,
+          volBureta,
+          metalComplexado,
+          complexanteAuxiliar,
+          concComplexanteAuxiliar,
+        },
+        interferentesSelecionados
+      );
+
+      if (validacao.valido === false) {
+        invalidarResultados();
+        setErro(validacao.mensagem);
         return;
       }
-  
-      const avaliacao = avaliarSistemaEDTA({
-        metalPrincipal,
-        pH: Number(pH),
-        concMetal: Number(concMetal.replace(",", ".")),
-        volAmostra: Number(volAmostra.replace(",", ".")),
-        concEDTA: Number(concEDTA.replace(",", ".")),
-        volBureta: Number(volBureta.replace(",", ".")),
-        metalComplexado,
-        complexanteAuxiliar,
-        concComplexanteAuxiliar: Number(
-          concComplexanteAuxiliar.replace(",", ".")
-        ),
-        interferentes,
-      });
+
+      const avaliacao = avaliarSistemaEDTA(validacao.payload);
   
       const curvaGerada = gerarCurvaEDTA(avaliacao, {
         passo: 0.25,
@@ -282,6 +303,7 @@ atualizarDados({
       });
       
       setResultado(avaliacao);
+setPrecisaReavaliar(false);
 setCurva(curvaGerada);
 setRankingIndicadores(ranking);
 
@@ -316,6 +338,7 @@ if (abaDepois) {
   setAbaAtiva(abaDepois);
 }
     } catch (error) {
+      invalidarResultados();
       setErro(
         error instanceof Error
           ? error.message
@@ -922,7 +945,14 @@ const percentualComplexadoSimuladoEfeito =
         )}
 
 <div className="calculatorStack">
-  <form className="calcForm inputWideForm">
+  <form
+    className="calcForm inputWideForm"
+    noValidate
+    onSubmit={(event) => {
+      event.preventDefault();
+      avaliar("visao");
+    }}
+  >
             <h2>Dados de entrada</h2>
 
             <div className="inputFieldsGrid">
@@ -932,9 +962,16 @@ const percentualComplexadoSimuladoEfeito =
               <select
                 value={metalPrincipal}
                 onChange={(event) => {
-                  setMetalPrincipal(event.target.value);
+                  const novoMetal = event.target.value;
+                  setMetalPrincipal(novoMetal);
                   setComplexanteAuxiliar("");
+                  setConcComplexanteAuxiliar("");
+                  setInterferentes((atuais) =>
+                    atuais.filter((id) => id !== novoMetal)
+                  );
+                  invalidarResultados();
                 }}
+                required
               >
                 <option value="">Selecione o metal...</option>
                 {metaisEdta.map((metal) => (
@@ -947,7 +984,13 @@ const percentualComplexadoSimuladoEfeito =
 
             <label>
               pH
-              <select value={pH} onChange={(event) => setPH(event.target.value)}>
+              <select
+                value={pH}
+                onChange={(event) =>
+                  atualizarEntradaPrincipal(setPH, event.target.value)
+                }
+                required
+              >
                 <option value="">Selecione o pH...</option>
                 {alphaEdtaPh.map((item) => (
   <option key={item.ph} value={item.ph}>
@@ -960,9 +1003,14 @@ const percentualComplexadoSimuladoEfeito =
             <label>
               Concentração do metal
               <input
+                type="text"
+                inputMode="decimal"
                 value={concMetal}
-                onChange={(event) => setConcMetal(event.target.value)}
+                onChange={(event) =>
+                  atualizarEntradaPrincipal(setConcMetal, event.target.value)
+                }
                 placeholder="Ex: 0,010"
+                required
               />
               <small>mol L⁻¹</small>
             </label>
@@ -970,9 +1018,14 @@ const percentualComplexadoSimuladoEfeito =
             <label>
               Volume da amostra
               <input
+                type="text"
+                inputMode="decimal"
                 value={volAmostra}
-                onChange={(event) => setVolAmostra(event.target.value)}
+                onChange={(event) =>
+                  atualizarEntradaPrincipal(setVolAmostra, event.target.value)
+                }
                 placeholder="Ex: 25,00"
+                required
               />
               <small>mL</small>
             </label>
@@ -980,9 +1033,14 @@ const percentualComplexadoSimuladoEfeito =
             <label>
               Concentração do EDTA
               <input
+                type="text"
+                inputMode="decimal"
                 value={concEDTA}
-                onChange={(event) => setConcEDTA(event.target.value)}
+                onChange={(event) =>
+                  atualizarEntradaPrincipal(setConcEDTA, event.target.value)
+                }
                 placeholder="Ex: 0,010"
+                required
               />
               <small>mol L⁻¹</small>
             </label>
@@ -990,9 +1048,14 @@ const percentualComplexadoSimuladoEfeito =
             <label>
               Volume máximo da bureta
               <input
+                type="text"
+                inputMode="decimal"
                 value={volBureta}
-                onChange={(event) => setVolBureta(event.target.value)}
+                onChange={(event) =>
+                  atualizarEntradaPrincipal(setVolBureta, event.target.value)
+                }
                 placeholder="Ex: 50,00"
+                required
               />
               <small>mL</small>
             </label>
@@ -1001,9 +1064,15 @@ const percentualComplexadoSimuladoEfeito =
               Metal previamente complexado?
               <select
                 value={metalComplexado}
-                onChange={(event) =>
-                  setMetalComplexado(event.target.value as "nao" | "sim")
-                }
+                onChange={(event) => {
+                  const valor = event.target.value as "nao" | "sim";
+                  setMetalComplexado(valor);
+                  if (valor === "nao") {
+                    setComplexanteAuxiliar("");
+                    setConcComplexanteAuxiliar("");
+                  }
+                  invalidarResultados();
+                }}
               >
                 <option value="nao">Não</option>
                 <option value="sim">Sim</option>
@@ -1017,8 +1086,12 @@ const percentualComplexadoSimuladoEfeito =
                   <select
                     value={complexanteAuxiliar}
                     onChange={(event) =>
-                      setComplexanteAuxiliar(event.target.value)
+                      atualizarEntradaPrincipal(
+                        setComplexanteAuxiliar,
+                        event.target.value
+                      )
                     }
+                    required
                   >
                     <option value="">Selecione o complexante...</option>
                     {complexantesPermitidos.map((complexante) => (
@@ -1035,11 +1108,17 @@ const percentualComplexadoSimuladoEfeito =
                 <label>
   Concentração do complexante auxiliar
   <input
+                    type="text"
+                    inputMode="decimal"
     value={concComplexanteAuxiliar}
     onChange={(event) =>
-      setConcComplexanteAuxiliar(event.target.value)
+                      atualizarEntradaPrincipal(
+                        setConcComplexanteAuxiliar,
+                        event.target.value
+                      )
     }
     placeholder="Ex: 0,10"
+                    required
   />
   <small>mol L⁻¹</small>
 </label>
@@ -1050,9 +1129,8 @@ const percentualComplexadoSimuladoEfeito =
           <div className="inputActions">
 
   <button
-    type="button"
+    type="submit"
     className="primaryButton"
-    onClick={() => avaliar("visao")}
   >
     Avaliar sistema
   </button>
@@ -1068,10 +1146,15 @@ const percentualComplexadoSimuladoEfeito =
 
             {!resultado ? (
               <div className="explanationBox">
-                <h3>Sistema aguardando avaliação</h3>
+                <h3>
+                  {precisaReavaliar
+                    ? "Os dados de entrada foram alterados"
+                    : "Sistema aguardando avaliação"}
+                </h3>
                 <p>
-                  Selecione o metal, o pH e os dados da titulação para gerar a
-                  análise.
+                  {precisaReavaliar
+                    ? "Os resultados anteriores foram invalidados para evitar a exibição de cálculos desatualizados. Clique em Avaliar sistema para gerar novos resultados."
+                    : "Selecione o metal, o pH e os dados da titulação para gerar a análise."}
                 </p>
               </div>
             ) : (
@@ -1253,6 +1336,20 @@ const percentualComplexadoSimuladoEfeito =
   }
 >
   Efeito da concentração
+</button>
+
+<button
+  type="button"
+  className={
+    abaAtiva === "erroExperimental"
+      ? "active"
+      : ""
+  }
+  onClick={() => setAbaAtiva("erroExperimental")}
+  role="tab"
+  aria-selected={abaAtiva === "erroExperimental"}
+>
+  Erro experimental
 </button>
 
 <button
@@ -2911,6 +3008,14 @@ const percentualComplexadoSimuladoEfeito =
         )}
     </section>
   )}
+
+{resultado && curva && abaAtiva === "erroExperimental" && (
+  <section className="container calculatorSection">
+    <div className="resultsPanel">
+      <ErroExperimentalEDTA resultado={resultado} curva={curva} />
+    </div>
+  </section>
+)}
 
 {resultado && curva && abaAtiva === "tempoReal" && (
   <section className="container calculatorSection">

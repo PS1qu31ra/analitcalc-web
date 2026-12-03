@@ -1,0 +1,22 @@
+ETAPA 1 — ARQUIVOS ALTERADOS
+
+Este pacote contém somente os arquivos modificados ou adicionados na Etapa 1 da calculadora.
+
+COMO APLICAR
+1. Faça uma cópia de segurança do seu projeto atual.
+2. Extraia o conteúdo deste ZIP na pasta raiz do projeto (a mesma pasta que contém package.json).
+3. Quando solicitado, permita substituir os arquivos existentes. Os arquivos novos serão adicionados nas pastas indicadas.
+4. No terminal, execute npm ci (se necessário) e depois: npm run test:complexometria; npm run test:redox; npm run build.
+
+ARQUIVOS INCLUÍDOS
+- .gitignore (alterado)
+- app/complexometria/page.tsx (alterado)
+- components/CurvaEdtaChart.tsx (alterado)
+- components/ErroExperimentalEDTA.tsx (novo)
+- lib/curvaEdta.ts (alterado)
+- lib/validacaoComplexometria.ts (novo)
+- package.json (alterado)
+- scripts/testar-complexometria.js (novo)
+- tsconfig.complexometria.test.json (novo)
+
+Observação: mantenha a estrutura de pastas exatamente como está no ZIP. Não extraia os arquivos individualmente em locais diferentes.

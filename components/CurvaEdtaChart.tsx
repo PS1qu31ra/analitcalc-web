@@ -16,6 +16,8 @@ type Props = {
   titulo?: string;
   descricao?: string;
   metalPrincipalLabel?: string;
+  pontoConsultaLabel?: string;
+  destacarIntervaloPEConsulta?: boolean;
 };
 
 const CORES_INTERFERENTES = [
@@ -36,6 +38,8 @@ export function CurvaEdtaChart({
   titulo = "Curva pM × Volume de EDTA",
   descricao = "Relação entre pM e volume de titulante adicionado",
   metalPrincipalLabel = "Metal principal",
+  pontoConsultaLabel = "Ponto consultado",
+  destacarIntervaloPEConsulta = false,
 }: Props) {
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -45,7 +49,11 @@ export function CurvaEdtaChart({
     curvaItem.pontos.filter((ponto) => ponto.pM !== null)
   );
 
-  const todosPontos = [...pontosPrincipal, ...pontosInterferentes];
+  const todosPontos = [
+    ...pontosPrincipal,
+    ...pontosInterferentes,
+    ...(pontoConsulta && pontoConsulta.pM !== null ? [pontoConsulta] : []),
+  ];
 
   if (!todosPontos.length) {
     return (
@@ -99,7 +107,16 @@ export function CurvaEdtaChart({
 
   const pontoPE = curva.pontoPE;
   const volumePE = curva.volumePE;
-  const xPE = volumePE ? xScale(volumePE) : null;
+  const xPE = volumePE !== null && volumePE !== undefined ? xScale(volumePE) : null;
+  const xConsulta =
+    pontoConsulta && pontoConsulta.pM !== null
+      ? xScale(pontoConsulta.volume)
+      : null;
+  const mostrarIntervaloDiferenca =
+    destacarIntervaloPEConsulta &&
+    xPE !== null &&
+    xConsulta !== null &&
+    Math.abs(xConsulta - xPE) > 0.5;
 
   const ticksX = gerarTicks(xMin, xMax, 6);
   const ticksY = gerarTicks(yMin, yMax, 6);
@@ -204,6 +221,17 @@ export function CurvaEdtaChart({
           stroke="#f1d4d4"
           strokeWidth="1"
         />
+
+        {mostrarIntervaloDiferenca && xPE !== null && xConsulta !== null && (
+          <rect
+            x={Math.min(xPE, xConsulta)}
+            y={margem.top + 24}
+            width={Math.abs(xConsulta - xPE)}
+            height={plotHeight - 24}
+            fill="#b45309"
+            fillOpacity="0.14"
+          />
+        )}
 
         {ticksY.map((tick) => {
           const y = yScale(tick);
@@ -320,6 +348,18 @@ export function CurvaEdtaChart({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+
+        {mostrarIntervaloDiferenca && xConsulta !== null && (
+          <line
+            x1={xConsulta}
+            x2={xConsulta}
+            y1={margem.top + 24}
+            y2={altura - margem.bottom}
+            stroke="#991b1b"
+            strokeWidth="2"
+            strokeDasharray="4 5"
+          />
+        )}
 
         {ultimoPontoPrincipal && (
           <text
@@ -455,13 +495,30 @@ export function CurvaEdtaChart({
           );
         })}
 
+        {destacarIntervaloPEConsulta && (
+          <span>
+            <i
+              aria-hidden="true"
+              style={{
+                display: "inline-block",
+                width: 22,
+                height: 10,
+                borderRadius: 3,
+                backgroundColor: "rgba(180, 83, 9, 0.14)",
+                border: "1px solid rgba(180, 83, 9, 0.35)",
+              }}
+            />
+            Diferença volumétrica
+          </span>
+        )}
+
         <span>
           <i className="legendLine pe" /> Ponto de equivalência
         </span>
 
         {pontoConsulta && (
           <span>
-            <i className="legendLine consult" /> Ponto consultado
+            <i className="legendLine consult" /> {pontoConsultaLabel}
           </span>
         )}
       </div>
