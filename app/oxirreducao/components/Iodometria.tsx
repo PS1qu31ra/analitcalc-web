@@ -1940,15 +1940,15 @@ function ErroExperimentalIodometria({
           </span>
 
           <strong>
-            {formatarComSinalIodometria(
-              erroExperimentalAbsoluto,
+            {formatarNumero(
+              Math.abs(erroExperimentalAbsoluto),
               3
             )}{" "}
             mL
           </strong>
 
           <small>
-            V(PF observado) − V(PE teórico)
+            Desvio assinado (ΔV): {formatarComSinalIodometria(erroExperimentalAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -1959,15 +1959,15 @@ function ErroExperimentalIodometria({
           </span>
 
           <strong>
-            {formatarComSinalIodometria(
-              erroExperimentalRelativo,
+            {formatarNumero(
+              erroExperimentalRelativoModulo,
               4
             )}
             %
           </strong>
 
           <small>
-            ((V(PF observado) − V(PE teórico)) / V(PE teórico)) × 100
+            Desvio relativo assinado: {formatarComSinalIodometria(erroExperimentalRelativo, 4)}%
           </small>
         </article>
 

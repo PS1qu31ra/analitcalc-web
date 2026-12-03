@@ -70,10 +70,8 @@ export default function TitulacaoDireta() {
     valor: string
   ) {
     setter(sanitizarEntradaNumerica(valor));
-
-    if (erro) {
-      setErro("");
-    }
+    setResultado(null);
+    setErro("");
   }
 
   function alterarAnalito(
@@ -85,6 +83,7 @@ export default function TitulacaoDireta() {
       );
 
     if (!novoAnalito) {
+      setResultado(null);
       setErro(
         "O analito selecionado não foi encontrado na configuração da titulação direta."
       );
@@ -106,6 +105,7 @@ export default function TitulacaoDireta() {
       );
 
     if (!metodoCompativel) {
+      setResultado(null);
       setErro(
         "O método selecionado não é compatível com o analito atual."
       );

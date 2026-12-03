@@ -830,15 +830,15 @@ export default function ErroExperimentalMono({
           <span>Erro absoluto</span>
 
           <strong>
-            {formatarComSinal(
-              erroAbsoluto,
+            {formatarNumeroBR(
+              erroAbsolutoModulo,
               3
             )}{" "}
             mL
           </strong>
 
           <small>
-            Vexp − VPE
+            Desvio assinado (ΔV): {formatarComSinal(erroAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -846,15 +846,15 @@ export default function ErroExperimentalMono({
           <span>Erro relativo</span>
 
           <strong>
-            {formatarComSinal(
-              erroRelativo,
-              3
+            {formatarNumeroBR(
+              erroRelativoModulo,
+              4
             )}
             %
           </strong>
 
           <small>
-            ΔV ÷ VPE × 100
+            Desvio relativo assinado: {formatarComSinal(erroRelativo, 4)}%
           </small>
         </article>
 

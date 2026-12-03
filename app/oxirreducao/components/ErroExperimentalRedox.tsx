@@ -914,15 +914,15 @@ const rotuloAnalito =
           </span>
 
           <strong>
-            {formatarComSinal(
-              erroExperimentalAbsoluto,
+            {formatarNumero(
+              Math.abs(erroExperimentalAbsoluto),
               3
             )}{" "}
             mL
           </strong>
 
           <small>
-            V(PF observado) − V(PE teórico)
+            Desvio assinado (ΔV): {formatarComSinal(erroExperimentalAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -933,15 +933,15 @@ const rotuloAnalito =
           </span>
 
           <strong>
-            {formatarComSinal(
-              erroExperimentalRelativo,
+            {formatarNumero(
+              erroExperimentalRelativoModulo,
               4
             )}
             %
           </strong>
 
           <small>
-            ((V(PF observado) − V(PE teórico)) / V(PE teórico)) × 100
+            Desvio relativo assinado: {formatarComSinal(erroExperimentalRelativo, 4)}%
           </small>
         </article>
 

@@ -838,37 +838,31 @@ export default function ErroTitulacao({
           <span>Erro absoluto</span>
 
           <strong>
-            {analiseErro.erroAbsoluto >
-            0
-              ? "+"
-              : ""}
             {formatarNumeroBR(
-              analiseErro.erroAbsoluto,
+              analiseErro.erroAbsolutoModulo,
               3
             )}{" "}
             mL
           </strong>
 
-          <small>VPF − VPE</small>
+          <small>
+            Desvio assinado (ΔV): {analiseErro.erroAbsoluto > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroAbsoluto, 3)} mL
+          </small>
         </article>
 
         <article>
           <span>Erro relativo</span>
 
           <strong>
-            {analiseErro.erroRelativo >
-            0
-              ? "+"
-              : ""}
             {formatarNumeroBR(
-              analiseErro.erroRelativo,
-              3
+              analiseErro.erroRelativoModulo,
+              4
             )}
             %
           </strong>
 
           <small>
-            Erro relativo ao PE
+            Desvio relativo assinado: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
           </small>
         </article>
 

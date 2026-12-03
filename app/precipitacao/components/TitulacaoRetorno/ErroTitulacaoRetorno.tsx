@@ -985,24 +985,19 @@ export default function ErroTitulacaoRetorno({
 
         <article>
           <span>
-            Erro de volume
+            Erro absoluto
           </span>
 
           <strong>
-            {analiseErro.erroVolume >
-            0
-              ? "+"
-              : ""}
-
             {formatarNumeroBR(
-              analiseErro.erroVolume,
+              analiseErro.erroVolumeModulo,
               3
             )}{" "}
             mL
           </strong>
 
           <small>
-            Vobservado − Vteórico
+            Desvio assinado (ΔV): {analiseErro.erroVolume > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroVolume, 3)} mL
           </small>
         </article>
 
@@ -1012,20 +1007,15 @@ export default function ErroTitulacaoRetorno({
           </span>
 
           <strong>
-            {analiseErro.erroRelativo >
-            0
-              ? "+"
-              : ""}
-
             {formatarNumeroBR(
-              analiseErro.erroRelativo,
-              3
+              analiseErro.erroRelativoModulo,
+              4
             )}
             %
           </strong>
 
           <small>
-            Relativo ao PF teórico
+            Desvio relativo assinado: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
           </small>
         </article>
 

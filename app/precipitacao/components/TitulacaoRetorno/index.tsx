@@ -125,6 +125,15 @@ export default function TitulacaoRetorno() {
       analito.salId,
     ]);
 
+  function atualizarEntrada(
+    setter: (valor: string) => void,
+    valor: string
+  ) {
+    setter(valor);
+    setResultado(null);
+    setErro("");
+  }
+
   function alterarAnalito(
     novoAnalitoId:
       AnalitoArgentometricoDireto
@@ -262,23 +271,23 @@ export default function TitulacaoRetorno() {
         onAnalitoChange={
           alterarAnalito
         }
-        onConcentracaoAnalitoChange={
-          setConcentracaoAnalito
+        onConcentracaoAnalitoChange={(valor) =>
+          atualizarEntrada(setConcentracaoAnalito, valor)
         }
-        onVolumeAmostraChange={
-          setVolumeAmostra
+        onVolumeAmostraChange={(valor) =>
+          atualizarEntrada(setVolumeAmostra, valor)
         }
-        onConcentracaoAgNO3Change={
-          setConcentracaoAgNO3
+        onConcentracaoAgNO3Change={(valor) =>
+          atualizarEntrada(setConcentracaoAgNO3, valor)
         }
-        onVolumeAgNO3Change={
-          setVolumeAgNO3
+        onVolumeAgNO3Change={(valor) =>
+          atualizarEntrada(setVolumeAgNO3, valor)
         }
-        onConcentracaoSCNChange={
-          setConcentracaoSCN
+        onConcentracaoSCNChange={(valor) =>
+          atualizarEntrada(setConcentracaoSCN, valor)
         }
-        onVolumeMaximoBuretaChange={
-          setVolumeMaximoBureta
+        onVolumeMaximoBuretaChange={(valor) =>
+          atualizarEntrada(setVolumeMaximoBureta, valor)
         }
         onSubmit={calcular}
       />
