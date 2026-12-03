@@ -11,7 +11,7 @@ const estequiometria_1 = require("./estequiometria");
  * Reação global em meio ácido:
  *
  * MnO₄⁻ + 5 Fe²⁺ + 8 H⁺
- * →
+ * ⇌
  * Mn²⁺ + 5 Fe³⁺ + 4 H₂O
  */
 exports.REACAO_PERMANGANATO_FERRO = "MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ ⇌ Mn²⁺ + 5 Fe³⁺ + 4 H₂O";

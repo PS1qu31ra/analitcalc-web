@@ -4,17 +4,20 @@ const {
   calcularSistemaPermanganometriaFerro,
   calcularPontoPermanganometriaFerro,
   calcularPotencialEquivalenciaPermanganometria,
+  REACAO_PERMANGANATO_FERRO,
 } = require('../.redox-build/permanganometria.js');
 const { resolverEquilibrioPermanganometriaFerro } = require('../.redox-build/equilibrioPermanganometriaFerro.js');
 const {
   calcularSistemaPermanganometriaPeroxido,
   calcularPontoPermanganometriaPeroxido,
   calcularPotencialEquivalenciaPeroxido,
+  REACAO_PERMANGANATO_PEROXIDO,
 } = require('../.redox-build/permanganometriaPeroxido.js');
 const {
   calcularSistemaPermanganometriaOxalato,
   calcularPontoPermanganometriaOxalato,
   calcularPotencialEquivalenciaOxalato,
+  REACAO_PERMANGANATO_OXALATO,
 } = require('../.redox-build/permanganometriaOxalato.js');
 const {
   resolverEquilibrioPermanganometriaPeroxido,
@@ -44,6 +47,7 @@ const {
   E0_HCLO_CL_25C,
   E0_IO3_I_25C,
   EXCESSO_KI_PERCENTUAL,
+  REACAO_TIOS,
   sistemasIodometria: sistemasIodometriaCore,
 } = require('../.redox-build/iodometria.js');
 const { buscarSistemaIodometria } = require('../.redox-build/sistemasIodometria.js');
@@ -95,6 +99,21 @@ teste('Semirreações e potenciais padrão dos sistemas de permanganometria', ()
   proximoDe(PAR_PERMANGANATO_MANGANES.potencialPadraoReducao, 1.510, 1e-15, 'E° MnO₄⁻/Mn²⁺');
   proximoDe(PAR_FERRO_III_FERRO_II.potencialPadraoReducao, 0.771, 1e-15, 'E° Fe³⁺/Fe²⁺');
   proximoDe(PAR_OXIGENIO_PEROXIDO.potencialPadraoReducao, 0.682, 1e-15, 'E° O₂/H₂O₂');
+});
+
+teste('Equações globais de equilíbrio são exibidas com seta dupla', () => {
+  const equacoes = [
+    REACAO_PERMANGANATO_FERRO,
+    REACAO_PERMANGANATO_PEROXIDO,
+    REACAO_PERMANGANATO_OXALATO,
+    REACAO_TIOS,
+    ...sistemasIodometriaCore.map((sistema) => sistema.reacaoGlobalGeracaoIodo),
+  ];
+
+  assert.ok(
+    equacoes.every((equacao) => equacao.includes('⇌') && !equacao.includes('→')),
+    'Todas as reações globais de equilíbrio devem usar ⇌.'
+  );
 });
 
 // 1 — Balanços estequiométricos de referência.

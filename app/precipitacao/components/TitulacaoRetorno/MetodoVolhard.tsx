@@ -159,7 +159,7 @@ import EquacaoQuimica from "../TitulacaoDireta/EquacaoQuimica";
             com SCN⁻ segundo a reação{" "}
             <strong>
   <EquacaoQuimica
-    equacao="Ag⁺ + SCN⁻ → AgSCN(s)"
+    equacao="Ag⁺ + SCN⁻ ⇌ AgSCN(s)"
   />
 </strong>
             . A relação estequiométrica dessa etapa é{" "}

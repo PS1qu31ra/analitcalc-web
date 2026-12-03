@@ -141,7 +141,7 @@ function calcularDistribuicao({ potencialV, molFeTotal, molMnTotal, concentracao
  * Pela reação:
  *
  * MnO₄⁻ + 5 Fe²⁺
- * →
+ * ⇌
  * Mn²⁺ + 5 Fe³⁺
  *
  * cada 1 mol de Mn²⁺ formado

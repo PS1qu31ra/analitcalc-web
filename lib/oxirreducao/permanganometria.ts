@@ -24,7 +24,7 @@ import {
    * Reação global em meio ácido:
    *
    * MnO₄⁻ + 5 Fe²⁺ + 8 H⁺
-   * →
+   * ⇌
    * Mn²⁺ + 5 Fe³⁺ + 4 H₂O
    */
   

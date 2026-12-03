@@ -141,7 +141,7 @@ export function calcularTitulacaoRetornoPrecipitacao(
   /*
    * No método de Volhard:
    *
-   * Ag⁺ + SCN⁻ → AgSCN(s)
+   * Ag⁺ + SCN⁻ ⇌ AgSCN(s)
    *
    * A relação é sempre 1:1.
    */
@@ -334,7 +334,7 @@ export function calcularTitulacaoRetornoPrecipitacao(
   /*
    * Retorno de Volhard:
    *
-   * Ag⁺ + SCN⁻ → AgSCN(s)
+   * Ag⁺ + SCN⁻ ⇌ AgSCN(s)
    *
    * n(SCN⁻) = n(Ag⁺ em excesso)
    */

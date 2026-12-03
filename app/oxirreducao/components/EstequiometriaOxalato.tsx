@@ -56,7 +56,7 @@ import type {
             </span>
   
             <strong>
-              H₂C₂O₄ → 2 CO₂ + 2 H⁺ + 2 e⁻
+              H₂C₂O₄ ⇌ 2 CO₂ + 2 H⁺ + 2 e⁻
             </strong>
           </article>
   
@@ -70,7 +70,7 @@ import type {
             </span>
   
             <strong>
-              5 H₂C₂O₄ → 10 CO₂ + 10 H⁺ + 10 e⁻
+              5 H₂C₂O₄ ⇌ 10 CO₂ + 10 H⁺ + 10 e⁻
             </strong>
           </article>
         </div>
@@ -83,7 +83,7 @@ import type {
             </span>
   
             <strong>
-              2 MnO₄⁻ + 16 H⁺ + 10 e⁻ →
+              2 MnO₄⁻ + 16 H⁺ + 10 e⁻ ⇌
               2 Mn²⁺ + 8 H₂O
             </strong>
           </article>

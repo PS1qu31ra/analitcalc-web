@@ -42,7 +42,7 @@ exports.FATOR_NERNST_25C = 0.0592;
 /** Excesso de iodeto adotado para o preparo da mistura iodimétrica. */
 exports.EXCESSO_KI_PERCENTUAL = 100;
 const FATOR_KI_COM_EXCESSO = 1 + exports.EXCESSO_KI_PERCENTUAL / 100;
-exports.REACAO_TIOS = "I₃⁻ + 2 S₂O₃²⁻ → 3 I⁻ + S₄O₆²⁻";
+exports.REACAO_TIOS = "I₃⁻ + 2 S₂O₃²⁻ ⇌ 3 I⁻ + S₄O₆²⁻";
 exports.EQUILIBRIO_TRIIODeto = "I₂ + I⁻ ⇌ I₃⁻";
 exports.SEMIRREACAO_IODO = "I₃⁻ + 2 e⁻ ⇌ 3 I⁻";
 exports.SEMIRREACAO_TIOS = "S₄O₆²⁻ + 2 e⁻ ⇌ 2 S₂O₃²⁻";
@@ -73,9 +73,9 @@ exports.sistemasIodometria = [
             },
         ],
         etapasPreTitulacao: [
-            "Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻",
+            "Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
         ],
-        reacaoGlobalGeracaoIodo: "Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻",
+        reacaoGlobalGeracaoIodo: "Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
         eletronsGeracaoIodo: 2,
         molI3PorMolAnalito: 1,
         molTiossulfatoPorMolAnalito: 2,
@@ -116,9 +116,9 @@ exports.sistemasIodometria = [
             },
         ],
         etapasPreTitulacao: [
-            "H₂O₂ + 3 I⁻ + 2 H⁺ → I₃⁻ + 2 H₂O",
+            "H₂O₂ + 3 I⁻ + 2 H⁺ ⇌ I₃⁻ + 2 H₂O",
         ],
-        reacaoGlobalGeracaoIodo: "H₂O₂ + 3 I⁻ + 2 H⁺ → I₃⁻ + 2 H₂O",
+        reacaoGlobalGeracaoIodo: "H₂O₂ + 3 I⁻ + 2 H⁺ ⇌ I₃⁻ + 2 H₂O",
         eletronsGeracaoIodo: 2,
         molI3PorMolAnalito: 1,
         molTiossulfatoPorMolAnalito: 2,
@@ -160,9 +160,9 @@ exports.sistemasIodometria = [
             },
         ],
         etapasPreTitulacao: [
-            "ClO⁻ + 3 I⁻ + 2 H⁺ → Cl⁻ + I₃⁻ + H₂O",
+            "ClO⁻ + 3 I⁻ + 2 H⁺ ⇌ Cl⁻ + I₃⁻ + H₂O",
         ],
-        reacaoGlobalGeracaoIodo: "ClO⁻ + 3 I⁻ + 2 H⁺ → Cl⁻ + I₃⁻ + H₂O",
+        reacaoGlobalGeracaoIodo: "ClO⁻ + 3 I⁻ + 2 H⁺ ⇌ Cl⁻ + I₃⁻ + H₂O",
         eletronsGeracaoIodo: 2,
         molI3PorMolAnalito: 1,
         molTiossulfatoPorMolAnalito: 2,
@@ -204,9 +204,9 @@ exports.sistemasIodometria = [
             },
         ],
         etapasPreTitulacao: [
-            "IO₃⁻ + 8 I⁻ + 6 H⁺ → 3 I₃⁻ + 3 H₂O",
+            "IO₃⁻ + 8 I⁻ + 6 H⁺ ⇌ 3 I₃⁻ + 3 H₂O",
         ],
-        reacaoGlobalGeracaoIodo: "IO₃⁻ + 8 I⁻ + 6 H⁺ → 3 I₃⁻ + 3 H₂O",
+        reacaoGlobalGeracaoIodo: "IO₃⁻ + 8 I⁻ + 6 H⁺ ⇌ 3 I₃⁻ + 3 H₂O",
         eletronsGeracaoIodo: 6,
         molI3PorMolAnalito: 3,
         molTiossulfatoPorMolAnalito: 6,
@@ -265,7 +265,7 @@ function calcularResumoEstequiometricoIodometria(entrada) {
     const molAnalitoInicial = entrada.concentracaoAnalitoMolL * volumeAmostraL;
     const molI3Gerado = molAnalitoInicial * sistema.molI3PorMolAnalito;
     // Consumo global de I⁻ inclui o iodeto oxidado e o incorporado ao I₃⁻.
-    // Ex.: Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻.
+    // Ex.: Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻.
     const molKIEstequiometrico = molAnalitoInicial * sistema.molIodetoConsumidoPorMolAnalito;
     // Aplica 100% de excesso sobre a quantidade estequiométrica TOTAL.
     const molKIComExcesso = molKIEstequiometrico * FATOR_KI_COM_EXCESSO;

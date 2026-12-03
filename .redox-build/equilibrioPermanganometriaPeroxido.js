@@ -8,7 +8,7 @@ const nernst_1 = require("./nernst");
  * ======================================================= */
 /**
  * 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺
- * →
+ * ⇌
  * 2 Mn²⁺ + 5 O₂ + 8 H₂O
  *
  * Cada 1 mol de MnO₄⁻ reduzido

@@ -255,7 +255,7 @@ export function calcularPontoCurvaTitulacaoRetorno(
   /*
    * Pela estequiometria:
    *
-   * Ag⁺ + SCN⁻ → AgSCN(s)
+   * Ag⁺ + SCN⁻ ⇌ AgSCN(s)
    *
    * A quantidade precipitada pode ser calculada
    * por qualquer um dos dois balanços.

@@ -81,7 +81,7 @@ import type {
             </span>
   
             <strong>
-              Fe²⁺ → Fe³⁺ + e⁻
+              Fe²⁺ ⇌ Fe³⁺ + e⁻
             </strong>
           </article>
   
@@ -95,7 +95,7 @@ import type {
             </span>
   
             <strong>
-              5 Fe²⁺ → 5 Fe³⁺ + 5 e⁻
+              5 Fe²⁺ ⇌ 5 Fe³⁺ + 5 e⁻
             </strong>
           </article>
         </div>
@@ -108,7 +108,7 @@ import type {
             </span>
   
             <strong>
-              MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O
+              MnO₄⁻ + 8 H⁺ + 5 e⁻ ⇌ Mn²⁺ + 4 H₂O
             </strong>
           </article>
         </div>

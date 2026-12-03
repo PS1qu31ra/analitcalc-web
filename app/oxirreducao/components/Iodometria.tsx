@@ -181,11 +181,6 @@ function VisaoGeralIodometria({
 }
 
 
-/** Exibe seta reversível em todas as equações da aba de semirreações. */
-function exibirEquilibrioIodometria(equacao: string) {
-  return equacao.replace(/→/g, "⇌");
-}
-
 function SemirreacoesIodometria({
   resultado,
 }: {
@@ -469,7 +464,7 @@ function SemirreacoesIodometria({
 
             <div className="redoxGlobalReactionCard">
               <span>3. Soma das semirreações — reação global</span>
-              <strong>{exibirEquilibrioIodometria(sistema.reacaoGlobalGeracaoIodo)}</strong>
+              <strong>{sistema.reacaoGlobalGeracaoIodo}</strong>
 
               {potencialGlobalGeracao !== null && (
                 <div className="redoxPotentialResult">
@@ -634,7 +629,7 @@ function SemirreacoesIodometria({
 
         <div className="redoxGlobalReactionCard">
           <span>3. Soma das semirreações — reação global</span>
-          <strong>{exibirEquilibrioIodometria(REACAO_TIOS)}</strong>
+          <strong>{REACAO_TIOS}</strong>
 
           <div className="redoxPotentialResult">
             <span>Potencial padrão da reação global</span>

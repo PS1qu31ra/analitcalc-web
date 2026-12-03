@@ -319,7 +319,7 @@ export const PAR_FERRO_III_FERRO_II:
  * contrário:
  *
  * H₂O₂
- * →
+ * ⇌
  * O₂ + 2 H⁺ + 2 e⁻
  *
  *
@@ -412,7 +412,7 @@ export const PAR_OXIGENIO_PEROXIDO:
  * contrário:
  *
  * H₂C₂O₄
- * →
+ * ⇌
  * 2 CO₂ + 2 H⁺ + 2 e⁻
  *
  *

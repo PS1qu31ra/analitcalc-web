@@ -92,7 +92,7 @@ export default function VisaoGeralIodometria() {
           </span>
   
           <strong>
-            Cl₂ + 3 I⁻ → 2 Cl⁻ + I₃⁻
+            Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻
           </strong>
         </div>
   
@@ -103,7 +103,7 @@ export default function VisaoGeralIodometria() {
           </span>
   
           <strong>
-            I₃⁻ + 2 S₂O₃²⁻ → 3 I⁻ + S₄O₆²⁻
+            I₃⁻ + 2 S₂O₃²⁻ ⇌ 3 I⁻ + S₄O₆²⁻
           </strong>
         </div>
   

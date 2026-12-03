@@ -15,7 +15,7 @@ const permanganometria_1 = require("./permanganometria");
  * 5 H₂O₂ +
  * 6 H⁺
  *
- * →
+ * ⇌
  *
  * 2 Mn²⁺ +
  * 5 O₂ +
