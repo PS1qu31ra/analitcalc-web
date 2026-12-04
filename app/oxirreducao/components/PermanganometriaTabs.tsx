@@ -1,3 +1,5 @@
+import AnalysisTabs from "@/components/AnalysisTabs";
+
 import type {
   SistemaPermanganometriaId,
 } from "@/lib/oxirreducao/sistemasPermanganometria";
@@ -81,18 +83,18 @@ const abas: {
 
   {
     id:
-      "tempo-real",
-
-    titulo:
-      "Tempo real",
-  },
-
-  {
-    id:
       "erro-experimental",
 
     titulo:
       "Erro experimental",
+  },
+
+  {
+    id:
+      "tempo-real",
+
+    titulo:
+      "Tempo real",
   },
 ];
 
@@ -165,86 +167,12 @@ export default function PermanganometriaTabs({
   onChange,
 }: PermanganometriaTabsProps) {
   return (
-    <nav
-      className="oxirreducaoInternalTabs"
-      aria-label="Seções da permanganometria"
-    >
-      <div
-        className="oxirreducaoInternalTabsTrack"
-        role="tablist"
-      >
-        {abas.map(
-          (aba) => {
-            const ativa =
-              aba.id ===
-              abaAtiva;
-
-
-            const disponivel =
-              abaDisponivel({
-                aba:
-                  aba.id,
-
-                sistemaAtivo,
-              });
-
-
-            return (
-              <button
-                key={
-                  aba.id
-                }
-                type="button"
-                role="tab"
-                aria-selected={
-                  ativa
-                }
-                disabled={
-                  !disponivel
-                }
-                className={[
-                  "oxirreducaoInternalTab",
-
-                  ativa
-                    ? "oxirreducaoInternalTabActive"
-                    : "",
-
-                  !disponivel
-                    ? "oxirreducaoInternalTabDisabled"
-                    : "",
-                ]
-                  .filter(
-                    Boolean
-                  )
-                  .join(
-                    " "
-                  )}
-                onClick={() => {
-                  if (
-                    disponivel
-                  ) {
-                    onChange(
-                      aba.id
-                    );
-                  }
-                }}
-              >
-                <span>
-                  {
-                    aba.titulo
-                  }
-                </span>
-
-                {!disponivel && (
-                  <small>
-                    Em breve
-                  </small>
-                )}
-              </button>
-            );
-          }
-        )}
-      </div>
-    </nav>
+    <AnalysisTabs
+      id="permanganometria"
+      label="Análises da permanganometria"
+      abas={abas.map((aba) => ({ ...aba, disabled: !abaDisponivel({ aba: aba.id, sistemaAtivo }) }))}
+      abaAtiva={abaAtiva}
+      onChange={onChange}
+    />
   );
 }

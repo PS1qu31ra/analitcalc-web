@@ -192,7 +192,7 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
         </p>
         <div className="reactionDetailsStack">
           <NernstCard par={analito} rotulo={dados.rotuloPar} numerador={dados.numerador} denominador={dados.denominador} nota={dados.notaNernst} />
-          <NernstCard par={mn} rotulo="MnO₄⁻/Mn²⁺" numerador="[Mn²⁺]" denominador="[MnO₄⁻] × [H⁺]⁸" nota="O expoente 8 vem do coeficiente de H⁺ na semirreação de redução. Neste módulo, [H⁺] é fixada em 1 mol/L; a expressão completa evidencia a dependência do potencial com a acidez." />
+          <NernstCard par={mn} rotulo="MnO₄⁻/Mn²⁺" numerador="[Mn²⁺]" denominador="[MnO₄⁻] × [H⁺]⁸" nota="O expoente 8 vem do coeficiente de H⁺ na semirreação de redução. Neste módulo, [H⁺] é fixada em 1 mol L⁻¹; a expressão completa evidencia a dependência do potencial com a acidez." />
         </div>
         <div className="redoxDerivationNotice">
           <strong>Qual par controla o potencial?</strong>

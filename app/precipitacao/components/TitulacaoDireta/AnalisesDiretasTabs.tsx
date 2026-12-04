@@ -1,5 +1,7 @@
 "use client";
 
+import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
+
 import {
   useMemo,
   useState,
@@ -87,16 +89,16 @@ const abas: ConfiguracaoAba[] = [
       "Avalie como alterações nas concentrações afetam a titulação.",
   },
   {
-    id: "tempo-real",
-    titulo: "Tempo real",
-    descricao:
-      "Registre dados experimentais durante a titulação.",
-  },
-  {
     id: "erro",
     titulo: "Erro experimental",
     descricao:
       "Compare o volume experimental com o ponto de equivalência teórico.",
+  },
+  {
+    id: "tempo-real",
+    titulo: "Tempo real",
+    descricao:
+      "Registre dados experimentais durante a titulação.",
   },
 ];
 
@@ -172,37 +174,9 @@ export default function AnalisesDiretasTabs({
         </div>
       </header>
 
-      <nav
-        className="precipitacaoDirectTabs"
-        aria-label="Análises da titulação direta"
-      >
-        {abas.map((aba) => {
-          const ativa =
-            aba.id === abaAtiva;
+      <AnalysisTabs id="precipitacao-direta" label="Análises da titulação direta" abas={abas} abaAtiva={abaAtiva} onChange={setAbaAtiva} />
 
-          return (
-            <button
-              key={aba.id}
-              type="button"
-              className={[
-                "precipitacaoDirectTabButton",
-                ativa
-                  ? "precipitacaoDirectTabButtonActive"
-                  : "",
-              ].join(" ")}
-              onClick={() =>
-                setAbaAtiva(aba.id)
-              }
-              aria-selected={ativa}
-              role="tab"
-            >
-              {aba.titulo}
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="precipitacaoDirectTabPanel">
+      <div className="precipitacaoDirectTabPanel" {...analysisPanelProps("precipitacao-direta", abaAtiva)}>
         <header className="precipitacaoDirectTabPanelHeader">
           <div>
             <span className="precipitacaoSectionLabel">
@@ -317,11 +291,11 @@ export default function AnalisesDiretasTabs({
 </th>
 
 <th>
-  [{formulaTitulante}] livre (mol/L)
+  [{formulaTitulante}] livre (mol L⁻¹)
 </th>
 
                     <th>
-                      [{formulaAnalito}] livre (mol/L)
+                      [{formulaAnalito}] livre (mol L⁻¹)
                     </th>
 
                     <th>

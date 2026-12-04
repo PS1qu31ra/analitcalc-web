@@ -2481,7 +2481,7 @@ const larguraIntervalo =
                       </th>
 
                       <th>
-                        Concentração livre (mol/L)
+                        Concentração livre (mol L⁻¹)
                       </th>
                     </tr>
                   </thead>

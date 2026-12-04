@@ -949,11 +949,11 @@ export default function SimulacaoTempoReal({
     </th>
 
     <th>
-      [{formulaTitulante}] livre (mol/L)
+      [{formulaTitulante}] livre (mol L⁻¹)
     </th>
 
     <th>
-      [{formulaAnalito}] livre (mol/L)
+      [{formulaAnalito}] livre (mol L⁻¹)
     </th>
 
     <th>

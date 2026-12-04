@@ -1,3 +1,5 @@
+import AnalysisTabs from "@/components/AnalysisTabs";
+
 export type AbaIodometria =
   | "visao-geral"
   | "semirreacoes"
@@ -71,17 +73,17 @@ const abas: {
   },
   {
     id:
-      "tempo-real",
-
-    titulo:
-      "Tempo real",
-  },
-  {
-    id:
       "erro-experimental",
 
     titulo:
       "Erro experimental",
+  },
+  {
+    id:
+      "tempo-real",
+
+    titulo:
+      "Tempo real",
   },
 ];
 
@@ -91,52 +93,12 @@ export default function IodometriaTabs({
   onChange,
 }: IodometriaTabsProps) {
   return (
-    <nav
-      className="oxirreducaoInternalTabs"
-      aria-label="Seções da iodometria"
-    >
-      <div
-        className="oxirreducaoInternalTabsTrack"
-        role="tablist"
-      >
-        {abas.map(
-          (aba) => {
-            const ativa =
-              aba.id ===
-              abaAtiva;
-
-            return (
-              <button
-                key={aba.id}
-                type="button"
-                role="tab"
-                aria-selected={
-                  ativa
-                }
-                className={[
-                  "oxirreducaoInternalTab",
-
-                  ativa
-                    ? "oxirreducaoInternalTabActive"
-                    : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                onClick={() =>
-                  onChange(
-                    aba.id
-                  )
-                }
-              >
-                <span>
-                  {aba.titulo}
-                </span>
-              </button>
-            );
-          }
-        )}
-      </div>
-    </nav>
+    <AnalysisTabs
+      id="iodometria"
+      label="Análises da iodometria"
+      abas={abas}
+      abaAtiva={abaAtiva}
+      onChange={onChange}
+    />
   );
 }
-

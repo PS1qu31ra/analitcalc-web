@@ -1,5 +1,7 @@
 "use client";
 
+import { analysisPanelProps } from "@/components/AnalysisTabs";
+
 import {
   useMemo,
   useState,
@@ -563,7 +565,7 @@ export default function Permanganometria() {
               />
 
               <span>
-                mol/L
+                mol L⁻¹
               </span>
             </div>
           </label>
@@ -619,7 +621,7 @@ export default function Permanganometria() {
               />
 
               <span>
-                mol/L
+                mol L⁻¹
               </span>
             </div>
           </label>
@@ -631,7 +633,7 @@ export default function Permanganometria() {
           >
             <div className="oxirreducaoFixedCondition">
               <span>Concentração de H⁺</span>
-              <strong>1,00 mol/L</strong>
+              <strong>1,00 mol L⁻¹</strong>
             </div>
 
             <div className="oxirreducaoFixedCondition">
@@ -798,6 +800,7 @@ export default function Permanganometria() {
       />
 
 
+      <div {...analysisPanelProps("permanganometria", abaAtiva)}>
       {ehFerro && resultadoFerro &&
         abaAtiva === "visao-geral" && (
           <VisaoGeral
@@ -1051,6 +1054,7 @@ export default function Permanganometria() {
       }
     />
   )}
+      </div>
       </>
       )}
     </section>

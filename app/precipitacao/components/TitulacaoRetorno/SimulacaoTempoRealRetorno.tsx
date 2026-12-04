@@ -987,11 +987,11 @@ export default function SimulacaoTempoRealRetorno({
                   </th>
 
                   <th>
-                    [Ag⁺] livre (mol/L)
+                    [Ag⁺] livre (mol L⁻¹)
                   </th>
 
                   <th>
-                    [SCN⁻] livre (mol/L)
+                    [SCN⁻] livre (mol L⁻¹)
                   </th>
 
                   <th>

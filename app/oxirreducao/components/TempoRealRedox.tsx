@@ -827,7 +827,7 @@ const nomeAnalito =
 
       {pontoOxalato && (
         <small>
-          mol/L
+          mol L⁻¹
         </small>
       )}
     </div>
@@ -871,7 +871,7 @@ const nomeAnalito =
 
       {pontoOxalato && (
         <small>
-          mol/L
+          mol L⁻¹
         </small>
       )}
     </div>
@@ -893,7 +893,7 @@ const nomeAnalito =
 
       {pontoOxalato && (
         <small>
-          mol/L
+          mol L⁻¹
         </small>
       )}
     </div>
@@ -930,7 +930,7 @@ const nomeAnalito =
 
                   {pontoPeroxido && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -974,7 +974,7 @@ const nomeAnalito =
 
                   {pontoPeroxido && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -996,7 +996,7 @@ const nomeAnalito =
 
                   {pontoPeroxido && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1017,7 +1017,7 @@ const nomeAnalito =
 
                   {pontoPeroxido && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1040,7 +1040,7 @@ const nomeAnalito =
 
                   {pontoFerro && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1062,7 +1062,7 @@ const nomeAnalito =
 
                   {pontoFerro && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1084,7 +1084,7 @@ const nomeAnalito =
 
                   {pontoFerro && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1106,7 +1106,7 @@ const nomeAnalito =
 
                   {pontoFerro && (
                     <small>
-                      mol/L
+                      mol L⁻¹
                     </small>
                   )}
                 </div>
@@ -1243,7 +1243,7 @@ const nomeAnalito =
                     {ehOxalato ? (
   <>
     <th>
-      [H₂C₂O₄] (mol/L)
+      [H₂C₂O₄] (mol L⁻¹)
     </th>
 
     <th>
@@ -1251,17 +1251,17 @@ const nomeAnalito =
     </th>
 
     <th>
-      [MnO₄⁻] (mol/L)
+      [MnO₄⁻] (mol L⁻¹)
     </th>
 
     <th>
-      [Mn²⁺] (mol/L)
+      [Mn²⁺] (mol L⁻¹)
     </th>
   </>
 ) : ehPeroxido ? (
                       <>
                         <th>
-                          [H₂O₂] (mol/L)
+                          [H₂O₂] (mol L⁻¹)
                         </th>
 
                         <th>
@@ -1269,29 +1269,29 @@ const nomeAnalito =
                         </th>
 
                         <th>
-                          [MnO₄⁻] (mol/L)
+                          [MnO₄⁻] (mol L⁻¹)
                         </th>
 
                         <th>
-                          [Mn²⁺] (mol/L)
+                          [Mn²⁺] (mol L⁻¹)
                         </th>
                       </>
                     ) : (
                       <>
                         <th>
-                          [Fe²⁺] (mol/L)
+                          [Fe²⁺] (mol L⁻¹)
                         </th>
 
                         <th>
-                          [Fe³⁺] (mol/L)
+                          [Fe³⁺] (mol L⁻¹)
                         </th>
 
                         <th>
-                          [MnO₄⁻] (mol/L)
+                          [MnO₄⁻] (mol L⁻¹)
                         </th>
 
                         <th>
-                          [Mn²⁺] (mol/L)
+                          [Mn²⁺] (mol L⁻¹)
                         </th>
                       </>
                     )}

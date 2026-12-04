@@ -183,9 +183,9 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
                 value={concentracaoAnalito}
                 onChange={(event) => setConcentracaoAnalito(event.target.value)}
               />
-              <span>mol/L</span>
+              <span>mol L⁻¹</span>
             </div>
-            <small>Original: {formatarConcentracao(entradaBase.concentracaoAnalitoMolL)} mol/L</small>
+            <small>Original: {formatarConcentracao(entradaBase.concentracaoAnalitoMolL)} mol L⁻¹</small>
           </label>
 
           <label>
@@ -197,9 +197,9 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
                 value={concentracaoTios}
                 onChange={(event) => setConcentracaoTios(event.target.value)}
               />
-              <span>mol/L</span>
+              <span>mol L⁻¹</span>
             </div>
-            <small>Original: {formatarConcentracao(entradaBase.concentracaoTiossulfatoMolL)} mol/L</small>
+            <small>Original: {formatarConcentracao(entradaBase.concentracaoTiossulfatoMolL)} mol L⁻¹</small>
           </label>
 
           {erro && <div className="oxirreducaoError" role="alert">{erro}</div>}
@@ -215,29 +215,29 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
         <div className="oxirreducaoConcentracaoComparison">
           <article>
             <span>{rotuloAnalito} original</span>
-            <strong>{formatarConcentracao(entradaBase.concentracaoAnalitoMolL)} mol/L</strong>
+            <strong>{formatarConcentracao(entradaBase.concentracaoAnalitoMolL)} mol L⁻¹</strong>
           </article>
           <article>
             <span>{rotuloAnalito} simulado</span>
-            <strong>{formatarConcentracao(entradaSimulada.concentracaoAnalitoMolL)} mol/L</strong>
-            <small>Δ = {formatarConcentracao(deltaAnalito)} mol/L</small>
+            <strong>{formatarConcentracao(entradaSimulada.concentracaoAnalitoMolL)} mol L⁻¹</strong>
+            <small>Δ = {formatarConcentracao(deltaAnalito)} mol L⁻¹</small>
           </article>
           <article>
             <span>{titulante} original</span>
-            <strong>{formatarConcentracao(entradaBase.concentracaoTiossulfatoMolL)} mol/L</strong>
+            <strong>{formatarConcentracao(entradaBase.concentracaoTiossulfatoMolL)} mol L⁻¹</strong>
           </article>
           <article>
             <span>{titulante} simulado</span>
-            <strong>{formatarConcentracao(entradaSimulada.concentracaoTiossulfatoMolL)} mol/L</strong>
-            <small>Δ = {formatarConcentracao(deltaTios)} mol/L</small>
+            <strong>{formatarConcentracao(entradaSimulada.concentracaoTiossulfatoMolL)} mol L⁻¹</strong>
+            <small>Δ = {formatarConcentracao(deltaTios)} mol L⁻¹</small>
           </article>
           <article>
             <span>KI ({EXCESSO_KI_PERCENTUAL}% de excesso) — original</span>
-            <strong>{formatarConcentracao(resultadoBase.concentracaoKIComExcessoMolL)} mol/L</strong>
+            <strong>{formatarConcentracao(resultadoBase.concentracaoKIComExcessoMolL)} mol L⁻¹</strong>
           </article>
           <article>
             <span>KI ({EXCESSO_KI_PERCENTUAL}% de excesso) — simulado</span>
-            <strong>{formatarConcentracao(resultadoSimulado.concentracaoKIComExcessoMolL)} mol/L</strong>
+            <strong>{formatarConcentracao(resultadoSimulado.concentracaoKIComExcessoMolL)} mol L⁻¹</strong>
             <small>Recalculado com {EXCESSO_KI_PERCENTUAL}% de excesso</small>
           </article>
 
@@ -256,7 +256,7 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
                 <button type="button" onClick={() => aplicarFatorAnalito(0.5)}>÷2</button>
                 <button type="button" onClick={() => aplicarFatorAnalito(0.2)}>÷5</button>
               </div>
-              <p>Valor atual no campo: <strong>{concentracaoAnalito} mol/L</strong></p>
+              <p>Valor atual no campo: <strong>{concentracaoAnalito} mol L⁻¹</strong></p>
             </section>
 
             <section>
@@ -273,7 +273,7 @@ export default function EfeitoConcentracaoIodometria({ resultadoBase }: Props) {
                 <button type="button" onClick={() => aplicarFatorTios(0.5)}>÷2</button>
                 <button type="button" onClick={() => aplicarFatorTios(0.2)}>÷5</button>
               </div>
-              <p>Valor atual no campo: <strong>{concentracaoTios} mol/L</strong></p>
+              <p>Valor atual no campo: <strong>{concentracaoTios} mol L⁻¹</strong></p>
             </section>
           </div>
         </div>

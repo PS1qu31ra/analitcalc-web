@@ -1,5 +1,7 @@
 "use client";
 
+import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
+
 import {
   useMemo,
   useState,
@@ -81,16 +83,16 @@ type ConfiguracaoAbaRetorno = {
         "Avalie como alterações nas concentrações afetam a retrotitulação.",
     },
     {
-      id: "tempo-real",
-      titulo: "Tempo real",
-      descricao:
-        "Registre dados experimentais durante a retrotitulação.",
-    },
-    {
       id: "erro",
       titulo: "Erro experimental",
       descricao:
         "Compare o volume experimental com o ponto final teórico da retrotitulação.",
+    },
+    {
+      id: "tempo-real",
+      titulo: "Tempo real",
+      descricao:
+        "Registre dados experimentais durante a retrotitulação.",
     },
   ];
 
@@ -164,39 +166,9 @@ export default function AnalisesRetornoTabs({
         </div>
       </header>
 
-      <nav
-        className="precipitacaoDirectTabs"
-        aria-label="Análises da titulação por retorno"
-      >
-        {abas.map((aba) => {
-          const ativa =
-            aba.id === abaAtiva;
+      <AnalysisTabs id="precipitacao-retorno" label="Análises da titulação por retorno" abas={abas} abaAtiva={abaAtiva} onChange={setAbaAtiva} />
 
-          return (
-            <button
-              key={aba.id}
-              type="button"
-              role="tab"
-              aria-selected={ativa}
-              className={[
-                "precipitacaoDirectTabButton",
-                ativa
-                  ? "precipitacaoDirectTabButtonActive"
-                  : "",
-              ].join(" ")}
-              onClick={() =>
-                setAbaAtiva(
-                  aba.id
-                )
-              }
-            >
-              {aba.titulo}
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="precipitacaoDirectTabPanel">
+      <div className="precipitacaoDirectTabPanel" {...analysisPanelProps("precipitacao-retorno", abaAtiva)}>
         <header className="precipitacaoDirectTabPanelHeader">
           <div>
             <span className="precipitacaoSectionLabel">
@@ -334,11 +306,11 @@ export default function AnalisesRetornoTabs({
                     </th>
 
                     <th>
-                      [Ag⁺] livre (mol/L)
+                      [Ag⁺] livre (mol L⁻¹)
                     </th>
 
                     <th>
-                      [SCN⁻] livre (mol/L)
+                      [SCN⁻] livre (mol L⁻¹)
                     </th>
 
                     <th>

@@ -172,7 +172,7 @@ import type {
                   .concentracaoHPlusMolL,
                 3
               )}{" "}
-              mol/L
+              mol L⁻¹
             </strong>
           </div>
   

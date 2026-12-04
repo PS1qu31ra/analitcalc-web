@@ -1,5 +1,7 @@
 "use client";
 
+import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
+
 import { useState } from "react";
 
 import ErroExperimentalMono from "./components/ErroExperimentalMono";
@@ -1109,193 +1111,32 @@ export default function AcidoBasePage() {
       </section>
 
       {tipoSistema === "mono" && (
-        <>
-          <section className="container tabsSection">
-            <div className="moduleTabs">
-              <button
-                type="button"
-                className={abaMono === "visao" ? "active" : ""}
-                onClick={() => setAbaMono("visao")}
-              >
-                Visão geral
-              </button>
-
-              <button
-                type="button"
-                className={abaMono === "baseCalculo" ? "active" : ""}
-                onClick={() => setAbaMono("baseCalculo")}
-              >
-                Base do cálculo
-              </button>
-
-              <button
-                type="button"
-                className={abaMono === "curva" ? "active" : ""}
-                onClick={() => setAbaMono("curva")}
-              >
-                Curva
-              </button>
-
-              <button
-                type="button"
-                className={abaMono === "indicadores" ? "active" : ""}
-                onClick={() => setAbaMono("indicadores")}
-              >
-                Indicadores
-              </button>
-
-              <button
-  type="button"
-  className={abaMono === "derivadas" ? "active" : ""}
-  onClick={() => setAbaMono("derivadas")}
->
-  Derivadas
-</button>
-
-<button
-  type="button"
-  className={
-    abaMono === "efeitoConcentracao"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaMono("efeitoConcentracao")
-  }
->
-  Efeito da concentração
-</button>
-
-<button
-  type="button"
-  className={
-    abaMono === "erroExperimental"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaMono("erroExperimental")
-  }
->
-  Erro experimental
-</button>
-
-<button
-  type="button"
-  className={
-    abaMono === "tempoReal"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaMono("tempoReal")
-  }
->
-  Tempo real
-</button>
-            </div>
-          </section>
-
-          <ModuloMonoprotico abaAtiva={abaMono} />
-        </>
+        <ModuloMonoprotico abaAtiva={abaMono} onChange={setAbaMono} />
       )}
-
       {tipoSistema === "poli" && (
-        <>
-          <section className="container tabsSection">
-            <div className="moduleTabs">
-              <button
-                type="button"
-                className={abaPoli === "visao" ? "active" : ""}
-                onClick={() => setAbaPoli("visao")}
-              >
-                Visão geral
-              </button>
-
-              <button
-                type="button"
-                className={abaPoli === "baseCalculo" ? "active" : ""}
-                onClick={() => setAbaPoli("baseCalculo")}
-              >
-                Base do cálculo
-              </button>
-
-              <button
-                type="button"
-                className={abaPoli === "curva" ? "active" : ""}
-                onClick={() => setAbaPoli("curva")}
-              >
-                Curva
-              </button>
-
-              <button
-                type="button"
-                className={abaPoli === "indicadores" ? "active" : ""}
-                onClick={() => setAbaPoli("indicadores")}
-              >
-                Indicadores
-              </button>
-
-              <button
-  type="button"
-  className={abaPoli === "derivadas" ? "active" : ""}
-  onClick={() => setAbaPoli("derivadas")}
->
-  Derivadas
-</button>
-
-<button
-  type="button"
-  className={
-    abaPoli === "efeitoConcentracao"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaPoli("efeitoConcentracao")
-  }
->
-  Efeito da concentração
-</button>
-
-<button
-  type="button"
-  className={
-    abaPoli === "erroExperimental"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaPoli("erroExperimental")
-  }
->
-  Erro experimental
-</button>
-
-<button
-  type="button"
-  className={
-    abaPoli === "tempoReal"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaPoli("tempoReal")
-  }
->
-  Tempo real
-</button>
-            </div>
-          </section>
-
-          <ModuloPoliprotico abaAtiva={abaPoli} />
-        </>
+        <ModuloPoliprotico abaAtiva={abaPoli} onChange={setAbaPoli} />
       )}
     </main>
   );
 }
 
-function ModuloMonoprotico({ abaAtiva }: { abaAtiva: AbaAcidoBase }) {
+const abasAcidoBase: { id: AbaAcidoBase; titulo: string }[] = [
+  { id: "visao", titulo: "Visão geral" },
+  { id: "baseCalculo", titulo: "Base do cálculo" },
+  { id: "curva", titulo: "Curva" },
+  { id: "derivadas", titulo: "Derivadas" },
+  { id: "indicadores", titulo: "Indicadores" },
+  { id: "efeitoConcentracao", titulo: "Efeito da concentração" },
+  { id: "erroExperimental", titulo: "Erro experimental" },
+  { id: "tempoReal", titulo: "Tempo real" },
+];
+
+type ModuloAcidoBaseProps = {
+  abaAtiva: AbaAcidoBase;
+  onChange: (aba: AbaAcidoBase) => void;
+};
+
+function ModuloMonoprotico({ abaAtiva, onChange }: ModuloAcidoBaseProps) {
   const { atualizarDados } = useAnalitBot();
 
   const [titulanteMono, setTitulanteMono] = useState("");
@@ -1392,6 +1233,7 @@ const tituladosDisponiveisMono =
   }
 
   function limparResultadoMono() {
+    onChange("visao");
     setResultadoMono(null);
     setCurvaMono(null);
     setPontoConsultaMono(null);
@@ -1401,6 +1243,11 @@ const tituladosDisponiveisMono =
     setVolumeAtualTempoRealMono(0);
     setVolumeManualTempoRealMono("");
     setPontosTempoRealMono([]);
+    setConcTituladoEfeitoMono("");
+    setConcTitulanteEfeitoMono("");
+    setResultadoEfeitoMono(null);
+    setCurvaEfeitoMono(null);
+    setMensagemEfeitoMono("");
   
     atualizarDados({
       moduloAtual: "Titulações ácido-base",
@@ -1550,6 +1397,12 @@ Observação da reação: ${avaliacao.reacao?.obs ?? "Sem observação cadastrad
 `,
 });
 
+onChange("visao");
+setConcTituladoEfeitoMono("");
+setConcTitulanteEfeitoMono("");
+setResultadoEfeitoMono(null);
+setCurvaEfeitoMono(null);
+setMensagemEfeitoMono("");
 setResultadoMono(avaliacao);
 setCurvaMono(curvaGerada);
 setPontoConsultaMono(null);
@@ -1560,6 +1413,7 @@ setVolumeManualTempoRealMono("");
 setPontosTempoRealMono([]);
 setMensagemMono("Sistema monoprótico avaliado com sucesso.");
     } catch (erro) {
+      onChange("visao");
       setResultadoMono(null);
       setCurvaMono(null);
       setPontoConsultaMono(null);
@@ -1819,10 +1673,8 @@ const tabelaSegundaDerivadaMono =
     : null;
 
   return (
-    <section className="container calculatorSection">
-      <div className="curveDashboard">
-        {abaAtiva === "visao" && (
-          <div className="resultsPanel">
+    <section className="container calculatorSection analysisWorkspace">
+      <div className="resultsPanel">
             <span className="eyebrow">Monopróticos / monobásicas</span>
             <h2>Sistema monoprótico / monobásico</h2>
 
@@ -1956,8 +1808,14 @@ const tabelaSegundaDerivadaMono =
               </div>
             )}
 
-            {resultadoMono && (
-              <>
+      </div>
+      {resultadoMono && (
+        <>
+          <AnalysisTabs id="acido-base-mono" label="Análises monopróticas / monobásicas" abas={abasAcidoBase} abaAtiva={abaAtiva} onChange={onChange} />
+          <div className="curveDashboard" {...analysisPanelProps("acido-base-mono", abaAtiva)}>
+            {abaAtiva === "visao" && (
+              <div className="resultsPanel">
+                <h2>Visão geral</h2>
                 <div className="resultGrid">
                   <div className="resultCard">
                     <span>Titulante</span>
@@ -2023,10 +1881,8 @@ const tabelaSegundaDerivadaMono =
                     </div>
                   </div>
                 )}
-              </>
+              </div>
             )}
-          </div>
-        )}
 
         {abaAtiva === "baseCalculo" && (
           <div className="resultsPanel">
@@ -3726,12 +3582,14 @@ const tabelaSegundaDerivadaMono =
   </div>
 )}
               </div>
+      </>
+      )}
     </section>
   );
 }
 
 
-function ModuloPoliprotico({ abaAtiva }: { abaAtiva: AbaAcidoBase }) {
+function ModuloPoliprotico({ abaAtiva, onChange }: ModuloAcidoBaseProps) {
   const { atualizarDados } = useAnalitBot();
   const [titulante, setTitulante] = useState("");
   const [titulado, setTitulado] = useState("");
@@ -3900,6 +3758,7 @@ const [indicadorSelecionado, setIndicadorSelecionado] =
   }
 
   function limparResultadoParcial() {
+    onChange("visao");
     setResultadoPoli(null);
     setCurvaPoli(null);
     setPontoConsulta(null);
@@ -3983,6 +3842,12 @@ Produto final: ${avaliacao.reacao.produtoFinal}.
 `,
 });
 
+onChange("visao");
+setConcTituladoEfeitoPoli("");
+setConcTitulanteEfeitoPoli("");
+setResultadoEfeitoPoli(null);
+setCurvaEfeitoPoli(null);
+setMensagemEfeitoPoli("");
 setResultadoPoli(avaliacao);
 setCurvaPoli(curvaGerada);
 setPontoConsulta(null);
@@ -3994,6 +3859,7 @@ setVolumeManualTempoReal("");
 setPontosTempoReal([]);
 setMensagemPoli("Sistema avaliado com sucesso.");
     } catch (erro) {
+      onChange("visao");
       setResultadoPoli(null);
       setCurvaPoli(null);
       setPontoConsulta(null);
@@ -4291,10 +4157,8 @@ const tabelaSegundaDerivada =
     : null;
 
   return (
-    <section className="container calculatorSection">
-      <div className="curveDashboard">
-        {abaAtiva === "visao" && (
-          <div className="resultsPanel">
+    <section className="container calculatorSection analysisWorkspace">
+      <div className="resultsPanel">
             <span className="eyebrow">Polipróticos / polibásicas</span>
 
             <h2>Sistema poliprótico / polibásico</h2>
@@ -4457,8 +4321,14 @@ const tabelaSegundaDerivada =
               </div>
             )}
 
-{resultadoPoli && (
-  <>
+      </div>
+      {resultadoPoli && (
+        <>
+          <AnalysisTabs id="acido-base-poli" label="Análises polipróticas / polibásicas" abas={abasAcidoBase} abaAtiva={abaAtiva} onChange={onChange} />
+          <div className="curveDashboard" {...analysisPanelProps("acido-base-poli", abaAtiva)}>
+            {abaAtiva === "visao" && (
+              <div className="resultsPanel">
+                <h2>Visão geral</h2>
     <div className="resultGrid">
       <div className="resultCard">
         <span>Titulante</span>
@@ -4532,10 +4402,8 @@ const tabelaSegundaDerivada =
         </div>
       </div>
     </div>
-  </>
-)}
-          </div>
-        )}
+              </div>
+            )}
 
         {abaAtiva === "baseCalculo" && (
           <div className="resultsPanel">
@@ -6354,6 +6222,8 @@ pontoAtualTempoReal?.ph === undefined
   </div>
 )}
             </div>
+      </>
+      )}
     </section>
   );
 }

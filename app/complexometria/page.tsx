@@ -1,5 +1,7 @@
 "use client";
 
+import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
+
 import { useMemo, useState } from "react";
 
 import {
@@ -1269,106 +1271,28 @@ const percentualComplexadoSimuladoEfeito =
 
       {resultado && (
   <section className="container tabsSection">
-    <div className="moduleTabs">
-      <button
-        type="button"
-        className={abaAtiva === "visao" ? "active" : ""}
-        onClick={() => setAbaAtiva("visao")}
-      >
-        Visão geral
-      </button>
-
-      <button
-        type="button"
-        className={abaAtiva === "interferentes" ? "active" : ""}
-        onClick={() => setAbaAtiva("interferentes")}
-      >
-        Interferentes
-      </button>
-
-      <button
-        type="button"
-        className={abaAtiva === "baseCalculo" ? "active" : ""}
-        onClick={() => setAbaAtiva("baseCalculo")}
-      >
-        Base do cálculo
-      </button>
-
-      <button
-        type="button"
-        className={abaAtiva === "curva" ? "active" : ""}
-        onClick={() => setAbaAtiva("curva")}
-      >
-        Curva
-      </button>
-
-      <button
-        type="button"
-        className={abaAtiva === "indicadores" ? "active" : ""}
-        onClick={() => setAbaAtiva("indicadores")}
-      >
-        Indicadores
-      </button>
-
-      <button
-  type="button"
-  className={
-    abaAtiva === "derivadas"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaAtiva("derivadas")
-  }
->
-  Derivadas
-</button>
-
-<button
-  type="button"
-  className={
-    abaAtiva === "efeitoConcentracao"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaAtiva("efeitoConcentracao")
-  }
->
-  Efeito da concentração
-</button>
-
-<button
-  type="button"
-  className={
-    abaAtiva === "erroExperimental"
-      ? "active"
-      : ""
-  }
-  onClick={() => setAbaAtiva("erroExperimental")}
-  role="tab"
-  aria-selected={abaAtiva === "erroExperimental"}
->
-  Erro experimental
-</button>
-
-<button
-  type="button"
-  className={
-    abaAtiva === "tempoReal"
-      ? "active"
-      : ""
-  }
-  onClick={() =>
-    setAbaAtiva("tempoReal")
-  }
->
-  Tempo real
-</button>
-    </div>
+    <AnalysisTabs
+      id="complexometria"
+      label="Análises da complexometria"
+      abas={[
+        { id: "visao", titulo: "Visão geral" },
+        { id: "baseCalculo", titulo: "Base do cálculo" },
+        { id: "curva", titulo: "Curva" },
+        { id: "derivadas", titulo: "Derivadas" },
+        { id: "indicadores", titulo: "Indicadores" },
+        { id: "interferentes", titulo: "Interferentes" },
+        { id: "efeitoConcentracao", titulo: "Efeito da concentração" },
+        { id: "erroExperimental", titulo: "Erro experimental" },
+        { id: "tempoReal", titulo: "Tempo real" },
+      ] satisfies { id: AbaAtiva; titulo: string }[]}
+      abaAtiva={abaAtiva}
+      onChange={setAbaAtiva}
+    />
   </section>
 )}
 
+      {resultado && (
+      <div {...analysisPanelProps("complexometria", abaAtiva)}>
       {resultado && abaAtiva === "visao" && (
         <section className="container calculatorSection">
           <div className="calculatorGrid">
@@ -3430,6 +3354,8 @@ const percentualComplexadoSimuladoEfeito =
             </div>
           </div>
         </section>
+      )}
+      </div>
       )}
     </main>
   );
