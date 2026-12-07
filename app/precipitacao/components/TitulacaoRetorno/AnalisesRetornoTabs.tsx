@@ -306,11 +306,11 @@ export default function AnalisesRetornoTabs({
                     </th>
 
                     <th>
-                      [Ag⁺] livre (mol L⁻¹)
+                      [Ag⁺] livre (mol L⁻¹)
                     </th>
 
                     <th>
-                      [SCN⁻] livre (mol L⁻¹)
+                      [SCN⁻] livre (mol L⁻¹)
                     </th>
 
                     <th>

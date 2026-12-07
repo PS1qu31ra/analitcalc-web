@@ -1111,7 +1111,7 @@ export default function ErroTitulacaoRetorno({
                       .concentracaoPrecipitanteLivre,
                     3
                   )}{" "}
-                  mol L⁻¹
+                  mol L⁻¹
                 </strong>
               </article>
 
@@ -1126,7 +1126,7 @@ export default function ErroTitulacaoRetorno({
                       .concentracaoTitulanteRetornoLivre,
                     3
                   )}{" "}
-                  mol L⁻¹
+                  mol L⁻¹
                 </strong>
               </article>
 
@@ -1194,7 +1194,7 @@ export default function ErroTitulacaoRetorno({
             </strong>
 
             <small>
-              mol L⁻¹
+              mol L⁻¹
             </small>
           </div>
 

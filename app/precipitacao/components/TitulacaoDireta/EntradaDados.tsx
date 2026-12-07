@@ -226,6 +226,7 @@ export default function EntradaDados({
               Informe os dados da amostra e da solução padrão de
               AgNO₃.
             </p>
+            <p>Os valores iniciais são exemplos editáveis.</p>
           </div>
         </header>
 
@@ -246,7 +247,7 @@ export default function EntradaDados({
                 placeholder="Ex.: 0,0100"
               />
 
-              <span>mol L⁻¹</span>
+              <span>mol L⁻¹</span>
             </div>
 
             <small>
@@ -289,7 +290,7 @@ export default function EntradaDados({
                 placeholder="Ex.: 0,0100"
               />
 
-              <span>mol L⁻¹</span>
+              <span>mol L⁻¹</span>
             </div>
 
             <small>

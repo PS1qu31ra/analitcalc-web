@@ -1029,7 +1029,7 @@ export default function ErroExperimentalPoli({
           </strong>
 
           <small>
-            Desvio assinado (ΔV): {formatarComSinal(erroAbsoluto, 3)} mL
+            Desvio (ΔV): {formatarComSinal(erroAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -1047,7 +1047,7 @@ export default function ErroExperimentalPoli({
           </strong>
 
           <small>
-            Desvio relativo assinado: {formatarComSinal(erroRelativo, 4)}%
+            Desvio relativo: {formatarComSinal(erroRelativo, 4)}%
           </small>
         </article>
 

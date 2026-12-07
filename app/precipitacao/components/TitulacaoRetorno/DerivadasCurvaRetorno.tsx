@@ -1,5 +1,7 @@
 "use client";
 
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
+
 import {
   useMemo,
   useRef,
@@ -534,99 +536,11 @@ export default function DerivadasCurvaRetorno({
         />
       </div>
 
-      <section className="precipitacaoDerivativeTableSection">
-        <header>
-          <div>
-            <span className="precipitacaoSectionLabel">
-              Valores calculados
-            </span>
-
-            <h5>
-              Tabela das derivadas
-            </h5>
-          </div>
-
-          <span>
-            Passo: 0,25 mL
-          </span>
-        </header>
-
-        <div className="precipitacaoDerivativeTableWrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>
-                  Volume de SCN⁻ (mL)
-                </th>
-
-                <th>
-                  pAg
-                </th>
-
-                <th>
-                  ΔpAg/ΔV
-                </th>
-
-                <th>
-                  Δ²pAg/ΔV²
-                </th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {dadosDerivadas.pontos.map(
-                (
-                  ponto,
-                  indice
-                ) => (
-                  <tr
-                    key={`${ponto.volume}-${indice}`}
-                    className={
-                      Math.abs(
-                        ponto.volume -
-                          dadosDerivadas
-                            .volumePontoFinalTeorico
-                      ) <= 0.125
-                        ? "precipitacaoDerivativePERow"
-                        : undefined
-                    }
-                  >
-                    <td>
-                      {formatarNumeroBR(
-                        ponto.volume,
-                        2
-                      )}
-                    </td>
-
-                    <td>
-                      {formatarNumeroBR(
-                        ponto.valorP,
-                        4
-                      )}
-                    </td>
-
-                    <td>
-                      {formatarNumeroBR(
-                        ponto
-                          .primeiraDerivada,
-                        5
-                      )}
-                    </td>
-
-                    <td>
-                      {formatarNumeroBR(
-                        ponto
-                          .segundaDerivada,
-                        5
-                      )}
-                    </td>
-                  </tr>
-                )
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ConsultaDerivadas
+        primeira={dadosDerivadas.pontos.map((ponto) => ({ volume: ponto.volume, valor: ponto.primeiraDerivada }))}
+        segunda={dadosDerivadas.pontos.map((ponto) => ({ volume: ponto.volume, valor: ponto.segundaDerivada }))}
+        casas={5}
+      />
     </section>
   );
 }

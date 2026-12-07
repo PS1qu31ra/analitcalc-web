@@ -135,7 +135,7 @@ function VisaoGeralIodometria({
 
         <article>
           <span>Concentração de KI ({EXCESSO_KI_PERCENTUAL}% de excesso)</span>
-          <strong>{formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol L⁻¹</strong>
+          <strong>{formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol L⁻¹</strong>
           <p>
             Concentração de referência calculada para a reação completa do analito, com excesso de iodeto para favorecer a formação de I₃⁻.
           </p>
@@ -1100,10 +1100,10 @@ function TempoRealIodometria({
                   <th>#</th>
                   <th>Volume (mL)</th>
                   <th>E (V)</th>
-                  <th>[I⁻] (mol L⁻¹)</th>
-                  <th>[I₃⁻] (mol L⁻¹)</th>
-                  <th>[S₂O₃²⁻] (mol L⁻¹)</th>
-                  <th>[S₄O₆²⁻] (mol L⁻¹)</th>
+                  <th>[I⁻] (mol L⁻¹)</th>
+                  <th>[I₃⁻] (mol L⁻¹)</th>
+                  <th>[S₂O₃²⁻] (mol L⁻¹)</th>
+                  <th>[S₄O₆²⁻] (mol L⁻¹)</th>
                   <th>Região</th>
                 </tr>
               </thead>
@@ -3059,7 +3059,7 @@ export default function Iodometria() {
                     setErro("");
                   }}
                 />
-                <span>mol L⁻¹</span>
+                <span>mol L⁻¹</span>
               </div>
             </label>
 
@@ -3103,7 +3103,7 @@ export default function Iodometria() {
                     setErro("");
                   }}
                 />
-                <span>mol L⁻¹</span>
+                <span>mol L⁻¹</span>
               </div>
             </label>
 
@@ -3216,7 +3216,7 @@ export default function Iodometria() {
       <span>Concentração de KI ({EXCESSO_KI_PERCENTUAL}% de excesso)</span>
 
       <strong>
-        {formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol L⁻¹
+        {formatarNumero(resultado.concentracaoKIComExcessoMolL, 4)} mol L⁻¹
       </strong>
 
       <small>

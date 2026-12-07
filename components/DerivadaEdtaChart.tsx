@@ -194,31 +194,11 @@ export function DerivadaEdtaChart(props: Props) {
       >
         <rect width={largura} height={altura} fill="#ffffff" />
 
-        <text
-          x={margem.left}
-          y={28}
-          fill="#111111"
-          fontSize="22"
-          fontWeight="900"
-        >
-          {props.titulo}
-        </text>
-
-        <text
-          x={margem.left}
-          y={54}
-          fill="#667085"
-          fontSize="15"
-          fontWeight="600"
-        >
-          {props.descricao}
-        </text>
-
         <rect
           x={margem.left}
-          y={margem.top + 28}
+          y={margem.top}
           width={plotWidth}
-          height={plotHeight - 28}
+          height={plotHeight}
           rx="16"
           fill="#fffafa"
           stroke="#f1d4d4"
@@ -261,7 +241,7 @@ export function DerivadaEdtaChart(props: Props) {
               <line
                 x1={x}
                 x2={x}
-                y1={margem.top + 28}
+                y1={margem.top}
                 y2={altura - margem.bottom}
                 stroke="#eeeeee"
                 strokeWidth="1"
@@ -306,7 +286,7 @@ export function DerivadaEdtaChart(props: Props) {
         <line
           x1={margem.left}
           x2={margem.left}
-          y1={margem.top + 28}
+          y1={margem.top}
           y2={altura - margem.bottom}
           stroke="#d0d5dd"
           strokeWidth="2"
@@ -325,7 +305,7 @@ export function DerivadaEdtaChart(props: Props) {
           <line
             x1={xPE}
             x2={xPE}
-            y1={margem.top + 28}
+            y1={margem.top}
             y2={altura - margem.bottom}
             stroke="#111111"
             strokeWidth="2.5"

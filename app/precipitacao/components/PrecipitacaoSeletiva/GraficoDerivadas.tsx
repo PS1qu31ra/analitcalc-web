@@ -1,5 +1,7 @@
 "use client";
 
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
+
 import {
   useMemo,
   useRef,
@@ -1221,140 +1223,10 @@ export default function GraficoDerivadas({
   />
 </div>
 
-      <section className="precipitacaoDerivativeTableSection">
-        <header>
-          <div>
-            <span className="precipitacaoSectionLabel">
-              Valores calculados
-            </span>
-
-            <h5>
-              Tabela das derivadas
-            </h5>
-          </div>
-
-          <span>
-            Passo:{" "}
-            {formatarNumeroBR(
-              curva.passo,
-              2
-            )}{" "}
-            mL
-          </span>
-        </header>
-
-        <div className="precipitacaoDerivativeTableWrapper">
-          <table>
-          <thead>
-  <tr>
-    <th>
-      Volume de titulante (mL)
-    </th>
-
-    <th>
-      p{formulaPTitulante}
-    </th>
-
-    <th>
-      dp{formulaPTitulante}/dV
-    </th>
-
-    <th>
-      d²p{formulaPTitulante}/dV²
-    </th>
-  </tr>
-</thead>
-
-            <tbody>
-              {curva
-                .serieMistura
-                .pontos
-                .filter(
-                  (ponto) =>
-                    Number.isFinite(
-                      ponto.pTitulante
-                    )
-                )
-                .map(
-                  (ponto) => {
-                    const chave =
-                      ponto
-                        .volumeAdicionado
-                        .toFixed(10);
-
-                    const primeiraDerivada =
-                      mapaPrimeiraDerivada.get(
-                        chave
-                      );
-
-                    const segundaDerivada =
-                      mapaSegundaDerivada.get(
-                        chave
-                      );
-
-                    const eventoProximo =
-                      volumesEventos.some(
-                        (volume) =>
-                          Math.abs(
-                            volume -
-                              ponto.volumeAdicionado
-                          ) <=
-                          curva.passo /
-                            2
-                      );
-
-                    return (
-                      <tr
-                        key={
-                          chave
-                        }
-                        className={
-                          eventoProximo
-                            ? "precipitacaoDerivativePERow"
-                            : undefined
-                        }
-                      >
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.volumeAdicionado,
-                            2
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.pTitulante,
-                            4
-                          )}
-                        </td>
-
-                        <td>
-                          {primeiraDerivada ===
-                          undefined
-                            ? "—"
-                            : formatarNumeroBR(
-                                primeiraDerivada,
-                                6
-                              )}
-                        </td>
-
-                        <td>
-                          {segundaDerivada ===
-                          undefined
-                            ? "—"
-                            : formatarNumeroBR(
-                                segundaDerivada,
-                                6
-                              )}
-                        </td>
-                      </tr>
-                    );
-                  }
-                )}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <ConsultaDerivadas
+        primeira={pontosPrimeira.map((ponto) => ({ volume: ponto.volumeAdicionado, valor: ponto.valor }))}
+        segunda={pontosSegunda.map((ponto) => ({ volume: ponto.volumeAdicionado, valor: ponto.valor }))}
+      />
 
       <div className="precipitacaoResultScientificNote">
         <strong>

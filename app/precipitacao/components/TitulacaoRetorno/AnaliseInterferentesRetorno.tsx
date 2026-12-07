@@ -994,7 +994,7 @@ const percentualReferenciaRemanescente =
               .concentracaoInterferenteAdotada,
             4
           )}{" "}
-          mol L⁻¹
+          mol L⁻¹
         </strong>
         .
       </p>

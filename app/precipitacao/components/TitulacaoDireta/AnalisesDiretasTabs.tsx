@@ -291,11 +291,11 @@ export default function AnalisesDiretasTabs({
 </th>
 
 <th>
-  [{formulaTitulante}] livre (mol L⁻¹)
+  [{formulaTitulante}] livre (mol L⁻¹)
 </th>
 
                     <th>
-                      [{formulaAnalito}] livre (mol L⁻¹)
+                      [{formulaAnalito}] livre (mol L⁻¹)
                     </th>
 
                     <th>

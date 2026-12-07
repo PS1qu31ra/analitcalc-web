@@ -1,5 +1,8 @@
 "use client";
 
+import { formatarFormulaQuimica } from "@/components/formatarFormulaQuimica";
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
+
 import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
 
 import { useMemo, useState } from "react";
@@ -474,19 +477,6 @@ if (abaDepois) {
     setPontoConsulta(ponto);
   }
 
-  function formatarFormulaQuimica(valor: string) {
-    return valor
-      .replace(/4-/g, "⁴⁻")
-      .replace(/3-/g, "³⁻")
-      .replace(/2-/g, "²⁻")
-      .replace(/1-/g, "⁻")
-      .replace(/4\+/g, "⁴⁺")
-      .replace(/3\+/g, "³⁺")
-      .replace(/2\+/g, "²⁺")
-      .replace(/1\+/g, "⁺")
-      .replace(/([A-Z][a-z]?)\+/g, "$1⁺");
-  }
-
   function formatarTextoQuimico(texto: string) {
     const textoComNumerosBR = texto.replace(/(\d)\.(\d)/g, "$1,$2");
   
@@ -915,12 +905,12 @@ const percentualComplexadoSimuladoEfeito =
     }
 
   return (
-    <main className="modulePage">
+    <main className="modulePage complexometriaPage">
       <section className="moduleHero">
         <div className="container moduleHeroContent">
           <div>
             <span className="eyebrow">Módulo disponível</span>
-            <h1>Complexometria com EDTA</h1>
+            <h1>Titulação por complexação</h1>
             <p>
               Avalie a viabilidade da titulação, o efeito do pH, a presença de
               interferentes, a formação de complexos auxiliares, a curva pM ×
@@ -1014,7 +1004,7 @@ const percentualComplexadoSimuladoEfeito =
                 placeholder="Ex: 0,010"
                 required
               />
-              <small>mol L⁻¹</small>
+              <small>mol L⁻¹</small>
             </label>
 
             <label>
@@ -1044,7 +1034,7 @@ const percentualComplexadoSimuladoEfeito =
                 placeholder="Ex: 0,010"
                 required
               />
-              <small>mol L⁻¹</small>
+              <small>mol L⁻¹</small>
             </label>
 
             <label>
@@ -1122,7 +1112,7 @@ const percentualComplexadoSimuladoEfeito =
     placeholder="Ex: 0,10"
                     required
   />
-  <small>mol L⁻¹</small>
+  <small>mol L⁻¹</small>
 </label>
               </>
             )}
@@ -1359,7 +1349,7 @@ const percentualComplexadoSimuladoEfeito =
       </div>
 
       <div className="resultCard">
-        <span>pM no PE</span>
+        <span className="preservarNotacaoQuimica">pM no PE</span>
         <strong>
           {equilibrioNoPE.pM !== null
             ? formatarDecimal(equilibrioNoPE.pM, 2)
@@ -1528,7 +1518,7 @@ const percentualComplexadoSimuladoEfeito =
         {concentracaoAuxiliarNumero !== null
           ? `${formatarCientificoBR(
               concentracaoAuxiliarNumero
-            )} mol L⁻¹`
+            )} mol L⁻¹`
           : "-"}
       </strong>
     </div>
@@ -1717,7 +1707,7 @@ const percentualComplexadoSimuladoEfeito =
                 </div>
 
                 <div className="resultCard">
-                  <span>pM no PE</span>
+                  <span className="preservarNotacaoQuimica">pM no PE</span>
                   <strong>
                     {curva.pontoPE?.pM !== null &&
                     curva.pontoPE?.pM !== undefined
@@ -1767,7 +1757,7 @@ const percentualComplexadoSimuladoEfeito =
                   </div>
 
                   <div className="resultCard">
-                    <span>pM</span>
+                    <span className="preservarNotacaoQuimica">pM</span>
                     <strong>{formatarNumeroBR(pontoConsulta.pM, 4)}</strong>
                   </div>
 
@@ -1810,7 +1800,7 @@ const percentualComplexadoSimuladoEfeito =
                   <thead>
                     <tr>
                       <th>V EDTA</th>
-                      <th>pM</th>
+                      <th className="preservarNotacaoQuimica">pM</th>
                       <th>% complexado</th>
                       <th>Região</th>
                     </tr>
@@ -1885,7 +1875,7 @@ const percentualComplexadoSimuladoEfeito =
                 </div>
 
                 <div className="resultCard">
-                  <span>pH informado</span>
+                  <span className="preservarNotacaoQuimica">pH informado</span>
                   <strong>{formatarDecimal(resultado.entradas.pH, 2)}</strong>
                 </div>
 
@@ -1930,7 +1920,7 @@ const percentualComplexadoSimuladoEfeito =
     </div>
 
     <div className="indicatorMetaItem">
-      <span>pH útil</span>
+      <span className="preservarNotacaoQuimica">pH útil</span>
       <strong>
         {formatarNumeroBR(indicador.pHMin, 1)} –{" "}
         {formatarNumeroBR(indicador.pHMax, 1)}
@@ -2272,7 +2262,7 @@ const percentualComplexadoSimuladoEfeito =
                 ),
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -2304,7 +2294,7 @@ const percentualComplexadoSimuladoEfeito =
                 ),
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -2325,7 +2315,7 @@ const percentualComplexadoSimuladoEfeito =
           </article>
 
           <article>
-            <span>
+            <span className="preservarNotacaoQuimica">
               pH
             </span>
 
@@ -2502,7 +2492,7 @@ const percentualComplexadoSimuladoEfeito =
                 />
 
                 <span>
-                  mol L⁻¹
+                  mol L⁻¹
                 </span>
               </div>
             </label>
@@ -2529,7 +2519,7 @@ const percentualComplexadoSimuladoEfeito =
                 />
 
                 <span>
-                  mol L⁻¹
+                  mol L⁻¹
                 </span>
               </div>
             </label>
@@ -2746,7 +2736,7 @@ const percentualComplexadoSimuladoEfeito =
                         </strong>
 
                         <span>
-                          mol L⁻¹
+                          mol L⁻¹
                         </span>
                       </div>
 
@@ -2770,7 +2760,7 @@ const percentualComplexadoSimuladoEfeito =
                         </strong>
 
                         <span>
-                          mol L⁻¹
+                          mol L⁻¹
                         </span>
                       </div>
                     </div>
@@ -2798,7 +2788,7 @@ const percentualComplexadoSimuladoEfeito =
                         </strong>
 
                         <span>
-                          mol L⁻¹
+                          mol L⁻¹
                         </span>
                       </div>
 
@@ -2822,7 +2812,7 @@ const percentualComplexadoSimuladoEfeito =
                         </strong>
 
                         <span>
-                          mol L⁻¹
+                          mol L⁻¹
                         </span>
                       </div>
                     </div>
@@ -3059,7 +3049,7 @@ const percentualComplexadoSimuladoEfeito =
             </div>
 
             <div className="resultCard">
-              <span>pM</span>
+              <span className="preservarNotacaoQuimica">pM</span>
               <strong>-</strong>
             </div>
 
@@ -3098,7 +3088,7 @@ const percentualComplexadoSimuladoEfeito =
                   </div>
 
                   <div className="resultCard">
-                    <span>pM</span>
+                    <span className="preservarNotacaoQuimica">pM</span>
                     <strong>{formatarNumeroBR(pontoAtual.pM, 2)}</strong>
                   </div>
 
@@ -3150,7 +3140,7 @@ const percentualComplexadoSimuladoEfeito =
                 <tr>
                   <th>#</th>
                   <th>Volume</th>
-                  <th>pM</th>
+                  <th className="preservarNotacaoQuimica">pM</th>
                   <th>[M] livre</th>
                   <th>[MY]</th>
                   <th>% complexado</th>
@@ -3281,77 +3271,12 @@ const percentualComplexadoSimuladoEfeito =
               </div>
             </div>
 
-            <div className="resultsPanel">
-              <h2>Tabela da 1ª derivada</h2>
+            <ConsultaDerivadas
+              primeira={primeiraDerivada.map((ponto) => ({ volume: ponto.volume, valor: ponto.derivada }))}
+              segunda={segundaDerivada.map((ponto) => ({ volume: ponto.volume, valor: ponto.segundaDerivada }))}
+            />
 
-              <div className="curveTableScroll">
-                <table className="curve-table">
-                  <thead>
-                    <tr>
-                      <th>Volume médio</th>
-                      <th>V inicial</th>
-                      <th>V final</th>
-                      <th>ΔpM/ΔV</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {primeiraDerivada.slice(0, 120).map((ponto) => (
-                      <tr key={`${ponto.volumeInicial}-${ponto.volumeFinal}`}>
-                        <td>{formatarNumeroBR(ponto.volume, 2)} mL</td>
-<td>{formatarNumeroBR(ponto.volumeInicial, 2)} mL</td>
-<td>{formatarNumeroBR(ponto.volumeFinal, 2)} mL</td>
-                        <td>
-                          <strong>{formatarNumeroBR(ponto.derivada, 6)}</strong>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <small>
-                Exibindo até 120 pontos para manter a tela leve no navegador.
-              </small>
-            </div>
-
-            <div className="resultsPanel">
-              <h2>Tabela da 2ª derivada</h2>
-
-              <div className="curveTableScroll">
-                <table className="curve-table">
-                  <thead>
-                    <tr>
-                      <th>Volume médio</th>
-                      <th>Derivada anterior</th>
-                      <th>Derivada atual</th>
-                      <th>Δ²pM/ΔV²</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {segundaDerivada.slice(0, 120).map((ponto) => (
-                      <tr key={`${ponto.volumeInicial}-${ponto.volumeFinal}`}>
-                        <td>{formatarNumeroBR(ponto.volume, 2)} mL</td>
-                        <td>
-                          {formatarNumeroBR(ponto.derivadaAnterior, 6)}
-                        </td>
-                        <td>{formatarNumeroBR(ponto.derivadaAtual, 6)}</td>
-                        <td>
-                          <strong>
-                            {formatarNumeroBR(ponto.segundaDerivada, 6)}
-                          </strong>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <small>
-                Exibindo até 120 pontos para manter a tela leve no navegador.
-              </small>
-            </div>
+            
           </div>
         </section>
       )}

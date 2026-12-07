@@ -1069,7 +1069,7 @@ export default function AnaliseInterferentes({
                 }}
               />
 
-              <span>mol L⁻¹</span>
+              <span>mol L⁻¹</span>
             </div>
 
             {erroEntrada && (
@@ -1201,7 +1201,7 @@ export default function AnaliseInterferentes({
           .concentracaoTitulanteInicioPrecipitacao,
         3
       )}{" "}
-      mol L⁻¹
+      mol L⁻¹
     </strong>
 
     <small>
@@ -1221,7 +1221,7 @@ export default function AnaliseInterferentes({
           .concentracaoTitulanteInicioPrecipitacao,
         3
       )}{" "}
-      mol L⁻¹
+      mol L⁻¹
     </strong>
 
     <small>
@@ -1355,7 +1355,7 @@ export default function AnaliseInterferentes({
                                 .concentracaoTitulanteInicioPrecipitacao,
                               3
                             )}{" "}
-                            mol L⁻¹
+                            mol L⁻¹
                           </small>
                         </div>
                       </article>
@@ -1489,7 +1489,7 @@ export default function AnaliseInterferentes({
                   <thead>
                     <tr>
                       <th>
-                        Primeiro já precipitado
+                        Primeiro já precipitado (X)
                       </th>
 
                       <th>
@@ -1505,7 +1505,7 @@ export default function AnaliseInterferentes({
                   <tbody>
                     <tr>
                       <td>
-                        Menor que 90%
+                        X &lt; 90%
                       </td>
 
                       <td>
@@ -1521,7 +1521,7 @@ export default function AnaliseInterferentes({
 
                     <tr>
                       <td>
-                        90% a menor que 99%
+                        90% ≤ X &lt; 99%
                       </td>
 
                       <td>
@@ -1537,7 +1537,7 @@ export default function AnaliseInterferentes({
 
                     <tr>
                       <td>
-                        99% a menor que 99,9%
+                        99% ≤ X &lt; 99,9%
                       </td>
 
                       <td>
@@ -1553,7 +1553,7 @@ export default function AnaliseInterferentes({
 
                     <tr>
                       <td>
-                        99,9% a menor que 99,99%
+                        99,9% ≤ X &lt; 99,99%
                       </td>
 
                       <td>
@@ -1569,7 +1569,7 @@ export default function AnaliseInterferentes({
 
                     <tr>
                       <td>
-                        99,99% ou mais
+                        X ≥ 99,99%
                       </td>
 
                       <td>

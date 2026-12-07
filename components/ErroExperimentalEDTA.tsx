@@ -13,6 +13,7 @@ import type {
   ResultadoAvaliacaoEDTA,
 } from "../lib/curvaEdta";
 import { converterEntradaDecimalEDTA } from "../lib/validacaoComplexometria";
+import { formatarFormulaQuimica } from "./formatarFormulaQuimica";
 import { CurvaEdtaChart } from "./CurvaEdtaChart";
 
 type ErroExperimentalEDTAProps = {
@@ -178,14 +179,14 @@ export default function ErroExperimentalEDTA({
         <div className="precipitacaoErrorContextGrid">
           <article>
             <span>Metal analisado</span>
-            <strong>{resultado.metalPrincipal.metal}</strong>
+            <strong>{formatarFormulaQuimica(resultado.metalPrincipal.metal)}</strong>
           </article>
           <article>
             <span>Complexo formado</span>
-            <strong>{resultado.metalPrincipal.complexo}</strong>
+            <strong>{formatarFormulaQuimica(resultado.metalPrincipal.complexo)}</strong>
           </article>
           <article>
-            <span>pH</span>
+            <span className="preservarNotacaoQuimica">pH</span>
             <strong>{formatarNumeroBR(resultado.entradas.pH, 2)}</strong>
           </article>
           <article>
@@ -292,7 +293,7 @@ export default function ErroExperimentalEDTA({
             pontoConsultaLabel="Ponto experimental"
             titulo="Curva pM × volume de EDTA"
             descricao="Comparação entre o ponto teórico e o volume observado"
-            metalPrincipalLabel={resultado.metalPrincipal.metal}
+            metalPrincipalLabel={formatarFormulaQuimica(resultado.metalPrincipal.metal)}
             destacarIntervaloPEConsulta
           />
 
@@ -356,7 +357,7 @@ export default function ErroExperimentalEDTA({
           <h6>{classificacao}</h6>
           <div className="precipitacaoErrorChemicalValues">
             <article>
-              <span>pM no volume experimental</span>
+              <span className="preservarNotacaoQuimica">pM no volume experimental</span>
               <strong>
                 {pontoExperimental?.pM !== null && pontoExperimental?.pM !== undefined
                   ? formatarNumeroBR(pontoExperimental.pM, 4)
@@ -375,7 +376,7 @@ export default function ErroExperimentalEDTA({
               <span>Metal livre</span>
               <strong>
                 {pontoExperimental
-                  ? `${formatarNumeroBR(pontoExperimental.metalLivre, 6)} mol L⁻¹`
+                  ? `${formatarNumeroBR(pontoExperimental.metalLivre, 6)} mol L⁻¹`
                   : "Não calculado"}
               </strong>
             </article>
@@ -383,7 +384,7 @@ export default function ErroExperimentalEDTA({
               <span>EDTA livre</span>
               <strong>
                 {pontoExperimental
-                  ? `${formatarNumeroBR(pontoExperimental.edtaLivre, 6)} mol L⁻¹`
+                  ? `${formatarNumeroBR(pontoExperimental.edtaLivre, 6)} mol L⁻¹`
                   : "Não calculado"}
               </strong>
             </article>

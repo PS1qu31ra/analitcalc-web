@@ -365,7 +365,7 @@ export default function EntradaDados({
                       />
 
                       <span>
-                        mol L⁻¹
+                        mol L⁻¹
                       </span>
                     </div>
 
@@ -456,6 +456,7 @@ export default function EntradaDados({
               para calcular os volumes de início
               da precipitação.
             </p>
+            <p>Os valores iniciais são exemplos editáveis.</p>
           </div>
         </header>
 
@@ -511,7 +512,7 @@ export default function EntradaDados({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 

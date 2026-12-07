@@ -949,7 +949,7 @@ export default function ErroTitulacao({
                       .concentracaoTitulanteLivre,
                     3
                   )}{" "}
-                  mol L⁻¹
+                  mol L⁻¹
                 </strong>
               </article>
 
@@ -964,7 +964,7 @@ export default function ErroTitulacao({
                       .concentracaoAnalitoLivre,
                     3
                   )}{" "}
-                  mol L⁻¹
+                  mol L⁻¹
                 </strong>
               </article>
 

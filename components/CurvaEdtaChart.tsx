@@ -166,12 +166,7 @@ export function CurvaEdtaChart({
 
   return (
     <div className="chartBox">
-      <div className="chartHeader">
-        <div>
-          <strong>{titulo}</strong>
-          <span>{descricao}</span>
-        </div>
-
+      <div className="chartHeader chartHeaderDownloadOnly">
         <button
           type="button"
           className="downloadChartButton"
@@ -185,37 +180,17 @@ export function CurvaEdtaChart({
         ref={svgRef}
         viewBox={`0 0 ${largura} ${altura}`}
         role="img"
-        aria-label={titulo}
+        aria-label={`${titulo}. ${descricao}`}
         className="curveSvg"
         xmlns="http://www.w3.org/2000/svg"
       >
         <rect width={largura} height={altura} fill="#ffffff" />
 
-        <text
-          x={margem.left}
-          y={24}
-          fill="#111111"
-          fontSize="22"
-          fontWeight="900"
-        >
-          {titulo}
-        </text>
-
-        <text
-          x={margem.left}
-          y={50}
-          fill="#667085"
-          fontSize="15"
-          fontWeight="600"
-        >
-          {descricao}
-        </text>
-
         <rect
           x={margem.left}
-          y={margem.top + 24}
+          y={margem.top}
           width={plotWidth}
-          height={plotHeight - 24}
+          height={plotHeight}
           rx="16"
           fill="#fffafa"
           stroke="#f1d4d4"
@@ -225,9 +200,9 @@ export function CurvaEdtaChart({
         {mostrarIntervaloDiferenca && xPE !== null && xConsulta !== null && (
           <rect
             x={Math.min(xPE, xConsulta)}
-            y={margem.top + 24}
+            y={margem.top}
             width={Math.abs(xConsulta - xPE)}
-            height={plotHeight - 24}
+            height={plotHeight}
             fill="#b45309"
             fillOpacity="0.14"
           />
@@ -269,7 +244,7 @@ export function CurvaEdtaChart({
               <line
                 x1={x}
                 x2={x}
-                y1={margem.top + 24}
+                y1={margem.top}
                 y2={altura - margem.bottom}
                 stroke="#eeeeee"
                 strokeWidth="1"
@@ -301,7 +276,7 @@ export function CurvaEdtaChart({
         <line
           x1={margem.left}
           x2={margem.left}
-          y1={margem.top + 24}
+          y1={margem.top}
           y2={altura - margem.bottom}
           stroke="#d0d5dd"
           strokeWidth="2"
@@ -353,7 +328,7 @@ export function CurvaEdtaChart({
           <line
             x1={xConsulta}
             x2={xConsulta}
-            y1={margem.top + 24}
+            y1={margem.top}
             y2={altura - margem.bottom}
             stroke="#991b1b"
             strokeWidth="2"
@@ -378,7 +353,7 @@ export function CurvaEdtaChart({
     <line
       x1={xPE}
       x2={xPE}
-      y1={margem.top + 24}
+      y1={margem.top}
       y2={altura - margem.bottom}
       stroke="#111111"
       strokeWidth="2.5"

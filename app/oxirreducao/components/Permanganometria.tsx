@@ -565,7 +565,7 @@ export default function Permanganometria() {
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
           </label>
@@ -621,7 +621,7 @@ export default function Permanganometria() {
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
           </label>
@@ -633,7 +633,7 @@ export default function Permanganometria() {
           >
             <div className="oxirreducaoFixedCondition">
               <span>Concentração de H⁺</span>
-              <strong>1,00 mol L⁻¹</strong>
+              <strong>1,00 mol L⁻¹</strong>
             </div>
 
             <div className="oxirreducaoFixedCondition">

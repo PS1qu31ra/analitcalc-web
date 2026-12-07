@@ -145,7 +145,7 @@ import type {
                     .concentracaoAnalitoMolL,
                   4
                 )}{" "}
-                mol L⁻¹ ×{" "}
+                mol L⁻¹ ×{" "}
                 {formatarNumero(
                   entrada
                     .volumeAnalitoMl /
@@ -222,7 +222,7 @@ import type {
                     .concentracaoTitulanteMolL,
                   4
                 )}{" "}
-                mol L⁻¹
+                mol L⁻¹
               </p>
   
               <b>

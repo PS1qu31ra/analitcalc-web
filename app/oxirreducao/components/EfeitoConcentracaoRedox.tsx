@@ -658,7 +658,7 @@ export default function EfeitoConcentracaoRedox({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 
@@ -669,7 +669,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoAnalitoMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </small>
           </label>
 
@@ -696,7 +696,7 @@ export default function EfeitoConcentracaoRedox({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 
@@ -707,7 +707,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoTitulanteMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </small>
           </label>
 
@@ -756,7 +756,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoAnalitoMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -772,7 +772,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoAnalitoMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
 
             <small>
@@ -781,7 +781,7 @@ export default function EfeitoConcentracaoRedox({
                 deltaFe2,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </small>
           </article>
 
@@ -797,7 +797,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoTitulanteMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -813,7 +813,7 @@ export default function EfeitoConcentracaoRedox({
                   .concentracaoTitulanteMolL,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
 
             <small>
@@ -822,7 +822,7 @@ export default function EfeitoConcentracaoRedox({
                 deltaKMnO4,
                 4
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </small>
           </article>
 
@@ -899,7 +899,7 @@ export default function EfeitoConcentracaoRedox({
         {
           concentracaoFe2
         }{" "}
-        mol L⁻¹
+        mol L⁻¹
       </strong>
     </p>
   </section>
@@ -977,7 +977,7 @@ export default function EfeitoConcentracaoRedox({
         {
           concentracaoKMnO4
         }{" "}
-        mol L⁻¹
+        mol L⁻¹
       </strong>
     </p>
   </section>

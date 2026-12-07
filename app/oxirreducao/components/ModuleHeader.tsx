@@ -7,7 +7,7 @@ export default function ModuleHeader() {
           </span>
   
           <h1>
-            Volumetria de Oxirredução
+            Titulação por oxirredução
           </h1>
   
           <p>

@@ -6961,3 +6961,38 @@ div.precipitacaoDirectTabSummary > article,
   outline: 2px solid #991b1b;
   outline-offset: 3px;
 }
+
+/* Revisão pontual: preservar a capitalização química e impedir sobreposição. */
+.complexometriaPage .interferenceResultCard {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 16px;
+}
+.complexometriaPage .interferenceResultCard > * {
+  min-width: 0;
+}
+.complexometriaPage .interferenceRatioCard {
+  min-width: 0;
+  padding: 14px;
+}
+.complexometriaPage .interferenceRatioCard span,
+.complexometriaPage .interferenceRatioCard strong,
+.complexometriaPage .interferenceMiniCard strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1050px) {
+  .complexometriaPage .interferenceResultCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.complexometriaPage .preservarNotacaoQuimica {
+  text-transform: none !important;
+  font-variant-caps: normal;
+}
+.chartHeader.chartHeaderDownloadOnly { justify-content: flex-end; }
+.consultaDerivadasPanel { min-width: 0; }
+.consultaDerivadasForm { display: grid; gap: 8px; margin: 16px 0; }
+.consultaDerivadasForm > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.consultaDerivadasForm input { flex: 1 1 160px; min-width: 0; padding: 12px; border: 1px solid #d0d5dd; border-radius: 10px; background: #fff; }
+.consultaDerivadasResultados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
+.consultaDerivadasResultados .resultCard { min-width: 0; overflow-wrap: anywhere; }

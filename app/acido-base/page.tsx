@@ -1,5 +1,7 @@
 "use client";
 
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
+
 import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
 
 import { useState } from "react";
@@ -1046,7 +1048,7 @@ export default function AcidoBasePage() {
         <div className="container moduleHeroContent">
           <div>
           <span className="eyebrow">Módulo disponível</span>
-            <h1>Titulações ácido-base</h1>
+            <h1>Titulação ácido-base</h1>
             <p>
   Simule e interprete titulações envolvendo ácidos monopróticos,
   bases monobásicas, ácidos polipróticos e bases polibásicas. O
@@ -1390,7 +1392,7 @@ Volume de equivalência: ${formatarNumeroBR(avaliacao.volumePE, 2)} mL.
 Concentração no ponto de equivalência: ${formatarNumeroBR(
     avaliacao.concentracaoNoPE,
     5
-  )} mol L⁻¹.
+  )} mol L⁻¹.
 Resumo calculado: ${avaliacao.resumo}
 Equação global: ${avaliacao.reacao?.equacaoExibicao ?? "Não cadastrada"}.
 Observação da reação: ${avaliacao.reacao?.obs ?? "Sem observação cadastrada"}.
@@ -1744,7 +1746,7 @@ const tabelaSegundaDerivadaMono =
               </label>
 
               <label>
-              Concentração do titulante mol L⁻¹
+              Concentração do titulante mol L⁻¹
                 <input
                   value={concTitulanteMono}
                   onChange={(event) => {
@@ -1756,7 +1758,7 @@ const tabelaSegundaDerivadaMono =
               </label>
 
               <label>
-                Concentração do titulado mol L⁻¹
+                Concentração do titulado mol L⁻¹
                 <input
                   value={concTituladoMono}
                   onChange={(event) => {
@@ -2662,123 +2664,13 @@ const tabelaSegundaDerivadaMono =
           />
         </div>
 
-        <div className="resultsPanel derivativeTablePanel">
-          <span className="eyebrow">Tabela numérica</span>
-          <h2>Tabela completa usada no cálculo</h2>
-          <p>
-            Esta tabela mostra os volumes, pH, variações de pH, variações de
-            volume e a primeira derivada calculada ponto a ponto.
-          </p>
+        <ConsultaDerivadas
+            primeira={tabelaPrimeiraDerivadaMono.map((ponto) => ({ volume: ponto.volumeMedio, valor: ponto.primeiraDerivada }))}
+            segunda={tabelaSegundaDerivadaMono.map((ponto) => ({ volume: ponto.volumeMedioSegunda, valor: ponto.segundaDerivada }))}
+            casas={8}
+          />
 
-          <div className="derivativeTableWrapper">
-            <table className="derivativeTable">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Volume (mL)</th>
-                  <th>pH</th>
-                  <th>V médio (mL)</th>
-                  <th>ΔpH</th>
-                  <th>ΔV (mL)</th>
-                  <th>ΔpH/ΔV</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {tabelaPrimeiraDerivadaMono.map((linha) => (
-                  <tr key={`mono-tabela-d1-${linha.indice}`}>
-                    <td>{linha.indice}</td>
-                    <td>{formatarNumeroBR(linha.volume, 2)}</td>
-                    <td>
-                      {linha.ph === null
-                        ? "-"
-                        : formatarNumeroBR(linha.ph, 8)}
-                    </td>
-                    <td>
-                      {linha.volumeMedio === null
-                        ? "-"
-                        : formatarNumeroBR(linha.volumeMedio, 3)}
-                    </td>
-                    <td>
-                      {linha.deltaPH === null
-                        ? "-"
-                        : formatarNumeroBR(linha.deltaPH, 8)}
-                    </td>
-                    <td>
-                      {linha.deltaV === null
-                        ? "-"
-                        : formatarNumeroBR(linha.deltaV, 3)}
-                    </td>
-                    <td>
-                      {linha.primeiraDerivada === null
-                        ? "-"
-                        : formatarNumeroBR(linha.primeiraDerivada, 8)}
-                    </td>
-                    <td>{linha.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="resultsPanel derivativeTablePanel">
-          <span className="eyebrow">Segunda derivada</span>
-          <h2>Tabela completa da segunda derivada</h2>
-          <p>
-            Esta tabela usa os valores da primeira derivada para calcular a
-            segunda derivada da curva monoprótica.
-          </p>
-
-          <div className="derivativeTableWrapper">
-            <table className="derivativeTable">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>V médio 1ª (mL)</th>
-                  <th>1ª derivada</th>
-                  <th>V 2ª derivada (mL)</th>
-                  <th>Δ(1ª derivada)</th>
-                  <th>ΔV (mL)</th>
-                  <th>2ª derivada</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {tabelaSegundaDerivadaMono.map((linha) => (
-                  <tr key={`mono-tabela-d2-${linha.indice}`}>
-                    <td>{linha.indice}</td>
-                    <td>{formatarNumeroBR(linha.volumeMedioPrimeira, 3)}</td>
-                    <td>{formatarNumeroBR(linha.primeiraDerivada, 8)}</td>
-                    <td>
-                      {linha.volumeMedioSegunda === null
-                        ? "-"
-                        : formatarNumeroBR(linha.volumeMedioSegunda, 3)}
-                    </td>
-                    <td>
-                      {linha.deltaPrimeiraDerivada === null
-                        ? "-"
-                        : formatarNumeroBR(linha.deltaPrimeiraDerivada, 8)}
-                    </td>
-                    <td>
-                      {linha.deltaV === null
-                        ? "-"
-                        : formatarNumeroBR(linha.deltaV, 3)}
-                    </td>
-                    <td>
-                      {linha.segundaDerivada === null
-                        ? "-"
-                        : formatarNumeroBR(linha.segundaDerivada, 8)}
-                    </td>
-                    <td>{linha.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        
       </>
     )}
   </div>
@@ -2847,7 +2739,7 @@ const tabelaSegundaDerivadaMono =
                   resultadoMono.entradas.concTitulado,
                   4
                 )}{" "}
-                mol L⁻¹
+                mol L⁻¹
               </strong>
             </article>
 
@@ -2875,7 +2767,7 @@ const tabelaSegundaDerivadaMono =
                   resultadoMono.entradas.concTitulante,
                   4
                 )}{" "}
-                mol L⁻¹
+                mol L⁻¹
               </strong>
             </article>
 
@@ -3047,7 +2939,7 @@ const tabelaSegundaDerivadaMono =
                     )}
                   />
 
-                  <span>mol L⁻¹</span>
+                  <span>mol L⁻¹</span>
                 </div>
               </label>
 
@@ -3070,7 +2962,7 @@ const tabelaSegundaDerivadaMono =
                     )}
                   />
 
-                  <span>mol L⁻¹</span>
+                  <span>mol L⁻¹</span>
                 </div>
               </label>
 
@@ -3244,7 +3136,7 @@ const tabelaSegundaDerivadaMono =
           )}
         </strong>
 
-        <span>mol L⁻¹</span>
+        <span>mol L⁻¹</span>
       </div>
 
       <div className="efeitoConcentracaoSeta">
@@ -3261,7 +3153,7 @@ const tabelaSegundaDerivadaMono =
           )}
         </strong>
 
-        <span>mol L⁻¹</span>
+        <span>mol L⁻¹</span>
       </div>
     </div>
   </article>
@@ -3282,7 +3174,7 @@ const tabelaSegundaDerivadaMono =
           )}
         </strong>
 
-        <span>mol L⁻¹</span>
+        <span>mol L⁻¹</span>
       </div>
 
       <div className="efeitoConcentracaoSeta">
@@ -3299,7 +3191,7 @@ const tabelaSegundaDerivadaMono =
           )}
         </strong>
 
-        <span>mol L⁻¹</span>
+        <span>mol L⁻¹</span>
       </div>
     </div>
   </article>
@@ -4230,7 +4122,7 @@ const tabelaSegundaDerivada =
               </label>
 
               <label>
-                Concentração do titulante mol L⁻¹
+                Concentração do titulante mol L⁻¹
                 <input
                   value={concTitulante}
                   onChange={(event) => {
@@ -4242,7 +4134,7 @@ const tabelaSegundaDerivada =
               </label>
 
               <label>
-                Concentração do titulado mol L⁻¹
+                Concentração do titulado mol L⁻¹
                 <input
                   value={concTitulado}
                   onChange={(event) => {
@@ -4301,7 +4193,7 @@ const tabelaSegundaDerivada =
                 <span>Dica de entrada</span>
                 <strong>Use valores positivos</strong>
                 <p>
-                  As concentrações devem estar em mol L⁻¹ e os volumes em mL. Você
+                  As concentrações devem estar em mol L⁻¹ e os volumes em mL. Você
                   pode usar vírgula ou ponto decimal.
                 </p>
               </div>
@@ -5169,121 +5061,13 @@ const tabelaSegundaDerivada =
 />
 </div>
 
-<div className="resultsPanel derivativeTablePanel">
-  <span className="eyebrow">Tabela numérica</span>
-  <h2>Tabela completa usada no cálculo</h2>
-  <p>
-    Esta tabela mostra os volumes, pH, variações de pH, variações de volume e
-    a primeira derivada calculada ponto a ponto.
-  </p>
+<ConsultaDerivadas
+            primeira={tabelaPrimeiraDerivada.map((ponto) => ({ volume: ponto.volumeMedio, valor: ponto.primeiraDerivada }))}
+            segunda={tabelaSegundaDerivada.map((ponto) => ({ volume: ponto.volumeMedioSegunda, valor: ponto.segundaDerivada }))}
+            casas={8}
+          />
 
-  <div className="derivativeTableWrapper">
-    <table className="derivativeTable">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Volume (mL)</th>
-          <th>pH</th>
-          <th>V médio (mL)</th>
-          <th>ΔpH</th>
-          <th>ΔV (mL)</th>
-          <th>ΔpH/ΔV</th>
-          <th>Status</th>
-        </tr>
-      </thead>
 
-      <tbody>
-        {tabelaPrimeiraDerivada.map((linha) => (
-          <tr key={`tabela-d1-${linha.indice}`}>
-            <td>{linha.indice}</td>
-            <td>{formatarNumeroBR(linha.volume, 2)}</td>
-            <td>
-              {linha.ph === null ? "-" : formatarNumeroBR(linha.ph, 8)}
-            </td>
-            <td>
-              {linha.volumeMedio === null
-                ? "-"
-                : formatarNumeroBR(linha.volumeMedio, 3)}
-            </td>
-            <td>
-              {linha.deltaPH === null
-                ? "-"
-                : formatarNumeroBR(linha.deltaPH, 8)}
-            </td>
-            <td>
-              {linha.deltaV === null
-                ? "-"
-                : formatarNumeroBR(linha.deltaV, 3)}
-            </td>
-            <td>
-              {linha.primeiraDerivada === null
-                ? "-"
-                : formatarNumeroBR(linha.primeiraDerivada, 8)}
-            </td>
-            <td>{linha.status}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div className="resultsPanel derivativeTablePanel">
-  <span className="eyebrow">Segunda derivada</span>
-  <h2>Tabela completa da segunda derivada</h2>
-  <p>
-    Esta tabela usa os valores da primeira derivada para calcular a segunda
-    derivada da curva.
-  </p>
-
-  <div className="derivativeTableWrapper">
-    <table className="derivativeTable">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>V médio 1ª (mL)</th>
-          <th>1ª derivada</th>
-          <th>V 2ª derivada (mL)</th>
-          <th>Δ(1ª derivada)</th>
-          <th>ΔV (mL)</th>
-          <th>2ª derivada</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {tabelaSegundaDerivada.map((linha) => (
-          <tr key={`tabela-d2-${linha.indice}`}>
-            <td>{linha.indice}</td>
-            <td>{formatarNumeroBR(linha.volumeMedioPrimeira, 3)}</td>
-            <td>{formatarNumeroBR(linha.primeiraDerivada, 8)}</td>
-            <td>
-              {linha.volumeMedioSegunda === null
-                ? "-"
-                : formatarNumeroBR(linha.volumeMedioSegunda, 3)}
-            </td>
-            <td>
-              {linha.deltaPrimeiraDerivada === null
-                ? "-"
-                : formatarNumeroBR(linha.deltaPrimeiraDerivada, 8)}
-            </td>
-            <td>
-              {linha.deltaV === null
-                ? "-"
-                : formatarNumeroBR(linha.deltaV, 3)}
-            </td>
-            <td>
-              {linha.segundaDerivada === null
-                ? "-"
-                : formatarNumeroBR(linha.segundaDerivada, 8)}
-            </td>
-            <td>{linha.status}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-</div>
       </>
     )}
   </div>
@@ -5352,7 +5136,7 @@ const tabelaSegundaDerivada =
                     .concTitulado,
                   4
                 )}{" "}
-                mol L⁻¹
+                mol L⁻¹
               </strong>
             </article>
 
@@ -5382,7 +5166,7 @@ const tabelaSegundaDerivada =
                     .concTitulante,
                   4
                 )}{" "}
-                mol L⁻¹
+                mol L⁻¹
               </strong>
             </article>
 
@@ -5566,7 +5350,7 @@ const tabelaSegundaDerivada =
                   />
 
                   <span>
-                    mol L⁻¹
+                    mol L⁻¹
                   </span>
                 </div>
               </label>
@@ -5594,7 +5378,7 @@ const tabelaSegundaDerivada =
                   />
 
                   <span>
-                    mol L⁻¹
+                    mol L⁻¹
                   </span>
                 </div>
               </label>
@@ -5845,7 +5629,7 @@ const tabelaSegundaDerivada =
                           </strong>
 
                           <span>
-                            mol L⁻¹
+                            mol L⁻¹
                           </span>
                         </div>
 
@@ -5868,7 +5652,7 @@ const tabelaSegundaDerivada =
                           </strong>
 
                           <span>
-                            mol L⁻¹
+                            mol L⁻¹
                           </span>
                         </div>
                       </div>
@@ -5895,7 +5679,7 @@ const tabelaSegundaDerivada =
                           </strong>
 
                           <span>
-                            mol L⁻¹
+                            mol L⁻¹
                           </span>
                         </div>
 
@@ -5918,7 +5702,7 @@ const tabelaSegundaDerivada =
                           </strong>
 
                           <span>
-                            mol L⁻¹
+                            mol L⁻¹
                           </span>
                         </div>
                       </div>

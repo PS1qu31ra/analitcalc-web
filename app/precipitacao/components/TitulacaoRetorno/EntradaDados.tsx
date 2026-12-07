@@ -334,6 +334,7 @@ export default function EntradaDados({
               Informe a concentração inicial do
               analito e o volume utilizado na análise.
             </p>
+            <p>Os valores iniciais são exemplos editáveis.</p>
           </div>
         </header>
 
@@ -359,7 +360,7 @@ export default function EntradaDados({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 
@@ -445,7 +446,7 @@ export default function EntradaDados({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 
@@ -531,7 +532,7 @@ export default function EntradaDados({
               />
 
               <span>
-                mol L⁻¹
+                mol L⁻¹
               </span>
             </div>
 

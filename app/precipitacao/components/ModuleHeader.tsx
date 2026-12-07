@@ -6,7 +6,7 @@ export default function ModuleHeader() {
             Química Analítica Quantitativa
           </span>
   
-          <h1>Volumetria de Precipitação</h1>
+          <h1>Titulação por precipitação</h1>
   
           <p>
             Estude sistemas analíticos baseados na formação de precipitados

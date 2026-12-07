@@ -904,7 +904,7 @@ export default function SimulacaoTempoRealRetorno({
                   .concentracaoPrecipitanteLivre,
                 3
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -919,7 +919,7 @@ export default function SimulacaoTempoRealRetorno({
                   .concentracaoTitulanteRetornoLivre,
                 3
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
         </div>
@@ -987,11 +987,11 @@ export default function SimulacaoTempoRealRetorno({
                   </th>
 
                   <th>
-                    [Ag⁺] livre (mol L⁻¹)
+                    [Ag⁺] livre (mol L⁻¹)
                   </th>
 
                   <th>
-                    [SCN⁻] livre (mol L⁻¹)
+                    [SCN⁻] livre (mol L⁻¹)
                   </th>
 
                   <th>

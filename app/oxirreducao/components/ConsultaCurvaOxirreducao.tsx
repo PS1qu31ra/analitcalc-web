@@ -133,7 +133,7 @@ function formatarCientifico(valor: number) {
 }
 
 function renderizarValorComUnidade(valor: string) {
-  const partes = valor.match(/^(.*)\s+(mol\/L|mol|atm)$/);
+  const partes = valor.match(/^(.*)\s+(mol[\s\u00a0]L⁻¹|mol\/L|mol|atm)$/);
 
   if (!partes) {
     return valor;
@@ -1062,7 +1062,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoFe2MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1073,7 +1073,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoFe3MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1084,7 +1084,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoMnO4MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1095,7 +1095,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoMn2MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
           ],
         });
@@ -1148,7 +1148,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoH2O2MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1169,7 +1169,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoMnO4MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1180,7 +1180,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoMn2MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
           ],
         });
@@ -1227,15 +1227,15 @@ export default function ConsultaCurvaOxirreducao(
           especies: [
             {
               rotulo: "[H₂C₂O₄]",
-              valor: `${formatarCientifico(ponto.concentracaoH2C2O4MolL)} mol L⁻¹`,
+              valor: `${formatarCientifico(ponto.concentracaoH2C2O4MolL)} mol L⁻¹`,
             },
             {
               rotulo: "[MnO₄⁻]",
-              valor: `${formatarCientifico(ponto.concentracaoMnO4MolL)} mol L⁻¹`,
+              valor: `${formatarCientifico(ponto.concentracaoMnO4MolL)} mol L⁻¹`,
             },
             {
               rotulo: "[Mn²⁺]",
-              valor: `${formatarCientifico(ponto.concentracaoMn2MolL)} mol L⁻¹`,
+              valor: `${formatarCientifico(ponto.concentracaoMn2MolL)} mol L⁻¹`,
             },
             {
               rotulo: "P(CO₂)",
@@ -1307,7 +1307,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoI3MolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1318,7 +1318,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoIodetoMolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1329,7 +1329,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoTiossulfatoMolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
 
             {
@@ -1340,7 +1340,7 @@ export default function ConsultaCurvaOxirreducao(
                 `${formatarCientifico(
                   ponto
                     .concentracaoTetrationatoMolL
-                )} mol L⁻¹`,
+                )} mol L⁻¹`,
             },
           ],
         });

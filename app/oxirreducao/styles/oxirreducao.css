@@ -4326,3 +4326,12 @@
     padding: 16px;
   }
 }
+
+.oxirreducaoPage .curveSpeciesValueWithUnit {
+  display: inline;
+  white-space: normal;
+}
+.oxirreducaoPage .curveSpeciesUnit {
+  display: inline-block;
+  white-space: nowrap;
+}

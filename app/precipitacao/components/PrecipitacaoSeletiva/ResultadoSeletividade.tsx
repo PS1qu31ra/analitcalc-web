@@ -406,7 +406,7 @@ const avaliacaoPrincipal =
                                   .concentracaoTitulanteInicioPrecipitacao,
                                 3
                               )}{" "}
-                              mol L⁻¹
+                              mol L⁻¹
                             </strong>
                           </div>
   
@@ -466,7 +466,7 @@ const avaliacaoPrincipal =
   
                   <small>
                     {" "}
-                    mol L⁻¹
+                    mol L⁻¹
                   </small>
                 </strong>
   
@@ -566,7 +566,7 @@ const avaliacaoPrincipal =
                             .concentracaoTitulanteInicioPrecipitacao,
                           3
                         )}{" "}
-                        mol L⁻¹
+                        mol L⁻¹
                       </small>
                     </article>
   
@@ -589,7 +589,7 @@ const avaliacaoPrincipal =
                             .concentracaoTitulanteInicioPrecipitacao,
                           3
                         )}{" "}
-                        mol L⁻¹
+                        mol L⁻¹
                       </small>
                     </article>
   
@@ -1007,11 +1007,11 @@ const avaliacaoPrincipal =
                       </th>
   
                       <th>
-                        Concentração inicial (mol L⁻¹)
+                        Concentração inicial (mol L⁻¹)
                       </th>
   
                       <th>
-  [{formulaTitulante}] crítica (mol L⁻¹)
+  [{formulaTitulante}] crítica (mol L⁻¹)
 </th>
 
 <th>

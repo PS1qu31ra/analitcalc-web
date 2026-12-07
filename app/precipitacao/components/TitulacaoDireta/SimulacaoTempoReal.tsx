@@ -866,7 +866,7 @@ export default function SimulacaoTempoReal({
                   .concentracaoTitulanteLivre,
                 3
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
 
@@ -881,7 +881,7 @@ export default function SimulacaoTempoReal({
                   .concentracaoAnalitoLivre,
                 3
               )}{" "}
-              mol L⁻¹
+              mol L⁻¹
             </strong>
           </article>
         </div>
@@ -949,11 +949,11 @@ export default function SimulacaoTempoReal({
     </th>
 
     <th>
-      [{formulaTitulante}] livre (mol L⁻¹)
+      [{formulaTitulante}] livre (mol L⁻¹)
     </th>
 
     <th>
-      [{formulaAnalito}] livre (mol L⁻¹)
+      [{formulaAnalito}] livre (mol L⁻¹)
     </th>
 
     <th>
