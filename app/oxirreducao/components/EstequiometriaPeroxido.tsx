@@ -80,7 +80,7 @@ import type {
             </span>
   
             <strong>
-              H₂O₂ ⇌ O₂ + 2 H⁺ + 2 e⁻
+              H₂O₂ ⇌ O₂(g) + 2 H⁺ + 2 e⁻
             </strong>
           </article>
   
@@ -94,7 +94,7 @@ import type {
             </span>
   
             <strong>
-              5 H₂O₂ ⇌ 5 O₂ + 10 H⁺ + 10 e⁻
+              5 H₂O₂ ⇌ 5 O₂(g) + 10 H⁺ + 10 e⁻
             </strong>
           </article>
         </div>
@@ -119,7 +119,7 @@ import type {
           </span>
   
           <strong>
-            2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂ + 8 H₂O
+            2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O
           </strong>
         </div>
   

@@ -185,7 +185,7 @@ exports.PAR_FERRO_III_FERRO_II = {
  * Semirreação escrita no sentido
  * de redução:
  *
- * O₂ + 2 H⁺ + 2 e⁻
+ * O₂(g) + 2 H⁺ + 2 e⁻
  * ⇌
  * H₂O₂
  *
@@ -197,7 +197,7 @@ exports.PAR_FERRO_III_FERRO_II = {
  *
  * H₂O₂
  * ⇌
- * O₂ + 2 H⁺ + 2 e⁻
+ * O₂(g) + 2 H⁺ + 2 e⁻
  *
  *
  * Q =
@@ -213,7 +213,7 @@ exports.PAR_OXIGENIO_PEROXIDO = {
     redutor: exports.H2O2,
     numeroEletrons: 2,
     potencialPadraoReducao: 0.682,
-    semirreacaoReducao: "O₂ + 2 H⁺ + 2 e⁻ ⇌ H₂O₂",
+    semirreacaoReducao: "O₂(g) + 2 H⁺ + 2 e⁻ ⇌ H₂O₂",
     meios: [
         "acido",
     ],
@@ -245,7 +245,7 @@ exports.PAR_OXIGENIO_PEROXIDO = {
  * Semirreação escrita no sentido
  * de redução:
  *
- * 2 CO₂ + 2 H⁺ + 2 e⁻
+ * 2 CO₂(g) + 2 H⁺ + 2 e⁻
  * ⇌
  * H₂C₂O₄
  *
@@ -257,7 +257,7 @@ exports.PAR_OXIGENIO_PEROXIDO = {
  *
  * H₂C₂O₄
  * ⇌
- * 2 CO₂ + 2 H⁺ + 2 e⁻
+ * 2 CO₂(g) + 2 H⁺ + 2 e⁻
  *
  *
  * Q =

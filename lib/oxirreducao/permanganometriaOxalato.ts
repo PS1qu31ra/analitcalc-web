@@ -12,7 +12,7 @@ import {
 import { calcularPotencialFormalPermanganato } from "./permanganometria";
 
 export const REACAO_PERMANGANATO_OXALATO =
-  "2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌ 2 Mn²⁺ + 10 CO₂ + 8 H₂O";
+  "2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌ 2 Mn²⁺ + 10 CO₂(g) + 8 H₂O";
 
 const COEFICIENTE_OXALATO = 5;
 const COEFICIENTE_MNO4 = 2;

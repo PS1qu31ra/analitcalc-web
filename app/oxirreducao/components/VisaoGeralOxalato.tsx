@@ -43,7 +43,7 @@ import type {
           </h3>
   
           <p>
-            O ácido oxálico é oxidado a CO₂ enquanto o permanganato
+            O ácido oxálico é oxidado a CO₂(g) enquanto o permanganato
             é reduzido a Mn²⁺ em meio ácido.
           </p>
         </header>
@@ -71,7 +71,7 @@ import type {
             </span>
   
             <strong>
-              CO₂
+              CO₂(g)
             </strong>
   
             <p>
@@ -118,7 +118,7 @@ import type {
   
           <strong>
             2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌
-            2 Mn²⁺ + 10 CO₂ + 8 H₂O
+            2 Mn²⁺ + 10 CO₂(g) + 8 H₂O
           </strong>
         </div>
   

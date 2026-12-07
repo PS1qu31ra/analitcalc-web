@@ -161,6 +161,9 @@ function VisaoGeralIodometria({
       <div className="oxirreducaoOverviewReaction">
         <span>Geração do triiodeto (predominante em KI em excesso)</span>
         <strong>{sistema.reacaoGlobalGeracaoIodo}</strong>
+        {sistema.id === "cloro-ativo" && (
+          <p>Cl₂(g) indica a espécie da reação de referência; o cloro ativo da amostra é expresso como Cl₂, independentemente do seu estado físico.</p>
+        )}
       </div>
 
       <div className="oxirreducaoOverviewReaction">
@@ -283,7 +286,7 @@ function SemirreacoesIodometria({
               <p className="redoxDerivationIntro">
                 O livro apresenta duas semirreações. Multiplicamos a primeira
                 por 2 para igualar os elétrons; a segunda é mantida. Depois,
-                somamos as equações, cancelamos Cl₂ e simplificamos por 2.
+                somamos as equações, cancelamos Cl₂(g) e simplificamos por 2.
               </p>
 
               <div className="redoxSourceReactionGrid">
@@ -292,11 +295,11 @@ function SemirreacoesIodometria({
                     <span>Referência 1 · Skoog A-14</span>
                     <span className="redoxOperationBadge">×2</span>
                   </header>
-                  <strong>HClO + H⁺ + e⁻ ⇌ ½ Cl₂ + H₂O</strong>
+                  <strong>HClO + H⁺ + e⁻ ⇌ ½ Cl₂(g) + H₂O</strong>
                   <small>E°red = +1,630 V · 1 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após multiplicar por 2 · sentido mantido</span>
-                    <strong>2 HClO + 2 H⁺ + 2 e⁻ ⇌ Cl₂ + 2 H₂O</strong>
+                    <strong>2 HClO + 2 H⁺ + 2 e⁻ ⇌ Cl₂(g) + 2 H₂O</strong>
                   </div>
                 </article>
 
@@ -305,11 +308,11 @@ function SemirreacoesIodometria({
                     <span>Referência 2 · Skoog A-14</span>
                     <span className="redoxOperationBadge redoxOperationBadge--neutral">×1</span>
                   </header>
-                  <strong>Cl₂ + 2 e⁻ ⇌ 2 Cl⁻</strong>
+                  <strong>Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻</strong>
                   <small>E°red = +1,359 V · 2 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após ajuste · sentido mantido</span>
-                    <strong>Cl₂ + 2 e⁻ ⇌ 2 Cl⁻</strong>
+                    <strong>Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻</strong>
                   </div>
                 </article>
               </div>
@@ -317,10 +320,10 @@ function SemirreacoesIodometria({
               <div className="redoxAlgebraPanel">
                 <span>Somatório das equações ajustadas</span>
                 <div className="redoxEquationOneLine" role="math" aria-label="Somatório das duas equações ajustadas">
-                  2 HClO + 2 H⁺ + 2 e⁻ + Cl₂ + 2 e⁻ ⇌ Cl₂ + 2 H₂O + 2 Cl⁻
+                  2 HClO + 2 H⁺ + 2 e⁻ + Cl₂(g) + 2 e⁻ ⇌ Cl₂(g) + 2 H₂O + 2 Cl⁻
                 </div>
                 <div className="redoxAlgebraRule" />
-                <small>Cancelamento do intermediário Cl₂ nos dois lados</small>
+                <small>Cancelamento do intermediário Cl₂(g) nos dois lados</small>
                 <strong>2 HClO + 2 H⁺ + 4 e⁻ ⇌ 2 Cl⁻ + 2 H₂O</strong>
                 <span className="redoxOperationBadge redoxOperationBadge--neutral">Dividir todos os coeficientes por 2</span>
                 <div className="redoxDerivationResult">
@@ -340,9 +343,9 @@ function SemirreacoesIodometria({
             <>
               <h2>Origem do potencial padrão de IO₃⁻/I⁻</h2>
               <p className="redoxDerivationIntro">
-                A tabela apresenta a redução do iodato até I₂ e a redução de
-                I₂ até I⁻. Multiplicamos a segunda semirreação por ½ para
-                obter ½ I₂ e 1 elétron; os intermediários I₂ se cancelam.
+                A tabela apresenta a redução do iodato até I₂(s) e a redução de
+                I₂(s) até I⁻. Multiplicamos a segunda semirreação por ½ para
+                obter ½ I₂(s) e 1 elétron; os intermediários I₂(s) se cancelam.
               </p>
 
               <div className="redoxSourceReactionGrid">
@@ -351,11 +354,11 @@ function SemirreacoesIodometria({
                     <span>Referência 1 · Skoog A-13</span>
                     <span className="redoxOperationBadge redoxOperationBadge--neutral">×1</span>
                   </header>
-                  <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ ⇌ ½ I₂ + 3 H₂O</strong>
+                  <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ ⇌ ½ I₂(s) + 3 H₂O</strong>
                   <small>E°red = +1,196 V · 5 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após ajuste · sentido mantido</span>
-                    <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ ⇌ ½ I₂ + 3 H₂O</strong>
+                    <strong>IO₃⁻ + 6 H⁺ + 5 e⁻ ⇌ ½ I₂(s) + 3 H₂O</strong>
                   </div>
                 </article>
 
@@ -364,11 +367,11 @@ function SemirreacoesIodometria({
                     <span>Referência 2 · Skoog A-13</span>
                     <span className="redoxOperationBadge">×½</span>
                   </header>
-                  <strong>I₂ + 2 e⁻ ⇌ 2 I⁻</strong>
+                  <strong>I₂(s) + 2 e⁻ ⇌ 2 I⁻</strong>
                   <small>E°red = +0,5355 V · 2 e⁻</small>
                   <div className="redoxAdjustedReaction">
                     <span>Após multiplicar por ½ · sentido mantido</span>
-                    <strong>½ I₂ + e⁻ ⇌ I⁻</strong>
+                    <strong>½ I₂(s) + e⁻ ⇌ I⁻</strong>
                   </div>
                 </article>
               </div>
@@ -376,10 +379,10 @@ function SemirreacoesIodometria({
               <div className="redoxAlgebraPanel">
                 <span>Somatório das equações ajustadas</span>
                 <div className="redoxEquationOneLine" role="math" aria-label="Somatório das duas equações ajustadas">
-                  IO₃⁻ + 6 H⁺ + 5 e⁻ + ½ I₂ + e⁻ ⇌ ½ I₂ + 3 H₂O + I⁻
+                  IO₃⁻ + 6 H⁺ + 5 e⁻ + ½ I₂(s) + e⁻ ⇌ ½ I₂(s) + 3 H₂O + I⁻
                 </div>
                 <div className="redoxAlgebraRule" />
-                <small>Cancelamento do intermediário ½ I₂ nos dois lados</small>
+                <small>Cancelamento do intermediário ½ I₂(s) nos dois lados</small>
                 <div className="redoxDerivationResult">
                   <span>Semirreação global simplificada</span>
                   <strong>IO₃⁻ + 6 H⁺ + 6 e⁻ ⇌ I⁻ + 3 H₂O</strong>

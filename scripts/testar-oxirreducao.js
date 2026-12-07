@@ -30,6 +30,7 @@ const {
   PAR_FERRO_III_FERRO_II,
   PAR_PERMANGANATO_MANGANES,
   PAR_OXIGENIO_PEROXIDO,
+  PAR_DIOXIDO_CARBONO_ACIDO_OXALICO,
 } = require('../.redox-build/dadosRedox.js');
 const { calcularPotencialNernst } = require('../.redox-build/nernst.js');
 const {
@@ -48,6 +49,7 @@ const {
   E0_IO3_I_25C,
   EXCESSO_KI_PERCENTUAL,
   REACAO_TIOS,
+  EQUILIBRIO_TRIIODeto,
   sistemasIodometria: sistemasIodometriaCore,
 } = require('../.redox-build/iodometria.js');
 const { buscarSistemaIodometria } = require('../.redox-build/sistemasIodometria.js');
@@ -94,7 +96,7 @@ teste('Semirreações e potenciais padrão dos sistemas de permanganometria', ()
   );
   assert.equal(
     PAR_OXIGENIO_PEROXIDO.semirreacaoReducao,
-    'O₂ + 2 H⁺ + 2 e⁻ ⇌ H₂O₂'
+    'O₂(g) + 2 H⁺ + 2 e⁻ ⇌ H₂O₂'
   );
   proximoDe(PAR_PERMANGANATO_MANGANES.potencialPadraoReducao, 1.510, 1e-15, 'E° MnO₄⁻/Mn²⁺');
   proximoDe(PAR_FERRO_III_FERRO_II.potencialPadraoReducao, 0.771, 1e-15, 'E° Fe³⁺/Fe²⁺');
@@ -114,6 +116,26 @@ teste('Equações globais de equilíbrio são exibidas com seta dupla', () => {
     equacoes.every((equacao) => equacao.includes('⇌') && !equacao.includes('→')),
     'Todas as reações globais de equilíbrio devem usar ⇌.'
   );
+});
+
+teste('Estados físicos das equações de referência e globais', () => {
+  assert.equal(PAR_DIOXIDO_CARBONO_ACIDO_OXALICO.semirreacaoReducao,
+    '2 CO₂(g) + 2 H⁺ + 2 e⁻ ⇌ H₂C₂O₄');
+  assert.equal(REACAO_PERMANGANATO_PEROXIDO,
+    '2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O');
+  assert.equal(REACAO_PERMANGANATO_OXALATO,
+    '2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌ 2 Mn²⁺ + 10 CO₂(g) + 8 H₂O');
+  const cloro = buscarSistemaIodometriaCore('cloro-ativo');
+  assert.equal(cloro.formulaAnalito, 'Cl₂');
+  assert.equal(cloro.semirreacoes[0].equacao, 'Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻');
+  assert.equal(cloro.reacaoGlobalGeracaoIodo, 'Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻');
+  assert.deepEqual(cloro.etapasPreTitulacao, [cloro.reacaoGlobalGeracaoIodo]);
+  const hclo = buscarSistemaIodometriaCore('hipoclorito').semirreacoes[0].observacao;
+  assert.ok(hclo.includes('½ Cl₂(g) + H₂O'));
+  const iodato = buscarSistemaIodometriaCore('iodato').semirreacoes[0].observacao;
+  assert.ok(iodato.includes('½ I₂(s) + 3 H₂O'));
+  assert.ok(iodato.includes('I₂(s) + 2 e⁻ ⇌ 2 I⁻'));
+  assert.equal(EQUILIBRIO_TRIIODeto, 'I₂(aq) + I⁻ ⇌ I₃⁻');
 });
 
 // 1 — Balanços estequiométricos de referência.
@@ -436,7 +458,7 @@ teste('Dedução dos potenciais HClO/Cl⁻ e IO₃⁻/I⁻ reproduz as semirrea�
     'E° derivado IO₃⁻/I⁻ com 5 + 1 elétrons'
   );
   const observacaoHclo = buscarSistemaIodometriaCore('hipoclorito').semirreacoes[0].observacao;
-  assert.match(observacaoHclo, /Cl₂ \+ 2 e⁻/);
+  assert.match(observacaoHclo, /Cl₂\(g\) \+ 2 e⁻/);
   assert.match(observacaoHclo, /multiplica-se a primeira por 2/i);
   const observacaoIodato = buscarSistemaIodometriaCore('iodato').semirreacoes[0].observacao;
   assert.match(observacaoIodato, /multiplica-se a segunda por ½/i);

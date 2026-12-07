@@ -48,7 +48,7 @@ import type {
   
           <p>
             O peróxido de hidrogênio atua como redutor e é
-            oxidado a O₂ pelo permanganato em meio ácido.
+            oxidado a O₂(g) pelo permanganato em meio ácido.
           </p>
         </header>
   
@@ -76,7 +76,7 @@ import type {
             </span>
   
             <strong>
-              O₂
+              O₂(g)
             </strong>
   
             <p>
@@ -122,7 +122,7 @@ import type {
           </span>
   
           <strong>
-            2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂ + 8 H₂O
+            2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O
           </strong>
         </div>
   

@@ -82,7 +82,7 @@ function calcularDistribuicao({ potencialV, molOxalatoTotalInicial, molMnTotal, 
     });
     const fracoes = (0, especiacaoOxalato_1.calcularFracoesEspeciacaoOxalato)(concentracaoHPlusMolL);
     /*
-     * 2 CO₂ + 2 H⁺ + 2 e⁻
+     * 2 CO₂(g) + 2 H⁺ + 2 e⁻
      * ⇌
      * H₂C₂O₄
      *

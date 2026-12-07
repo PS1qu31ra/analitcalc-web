@@ -69,7 +69,7 @@ function calcularDistribuicao({ potencialV, molH2O2Total, molMnTotal, volumeTota
         numeroEletrons: 5,
     });
     /*
-     * O₂ + 2H⁺ + 2e⁻ ⇌ H₂O₂
+     * O₂(g) + 2H⁺ + 2e⁻ ⇌ H₂O₂
      *
      * E =
      * E° -

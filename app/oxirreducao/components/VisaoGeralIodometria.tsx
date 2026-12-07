@@ -92,7 +92,7 @@ export default function VisaoGeralIodometria() {
           </span>
   
           <strong>
-            Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻
+            Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻
           </strong>
         </div>
   
@@ -131,7 +131,8 @@ export default function VisaoGeralIodometria() {
             I₃⁻ pela reação com iodeto. A quantidade de
             tiossulfato necessária para consumir esse I₃⁻
             permite calcular a quantidade original de
-            cloro ativo.
+            cloro ativo. A indicação Cl₂(g) corresponde à reação de referência,
+            não ao estado físico da amostra.
           </p>
         </div>
   

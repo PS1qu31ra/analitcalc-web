@@ -32,12 +32,12 @@ import {
    * ⇌
    *
    * 2 Mn²⁺ +
-   * 5 O₂ +
+   * 5 O₂(g) +
    * 8 H₂O
    */
   
   export const REACAO_PERMANGANATO_PEROXIDO =
-    "2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂ + 8 H₂O";
+    "2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O";
   
   
   const COEFICIENTE_H2O2 =
@@ -203,7 +203,7 @@ import {
    * ======================================================= */
 
   /**
-   * O₂ + 2 H⁺ + 2 e⁻ ⇌ H₂O₂
+   * O₂(g) + 2 H⁺ + 2 e⁻ ⇌ H₂O₂
    *
    * E' = E° + (2,303 RT / F) log[H⁺]
    *

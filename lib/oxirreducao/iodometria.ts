@@ -71,8 +71,8 @@ export const E0_H2O2_H2O_25C = 1.776;
 
 /**
  * Potencial derivado para HClO/Cl⁻ a partir de duas linhas da tabela:
- * HClO + H⁺ + e⁻ ⇌ ½ Cl₂ + H₂O       E° = +1,630 V
- * Cl₂ + 2 e⁻ ⇌ 2 Cl⁻                 E° = +1,359 V
+ * HClO + H⁺ + e⁻ ⇌ ½ Cl₂(g) + H₂O       E° = +1,630 V
+ * Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻                 E° = +1,359 V
  * Multiplica-se a primeira por 2; somam-se as reações e divide-se o
  * resultado por 2. E° global = [2(1,630) + 2(1,359)] / 4 = +1,4945 V.
  */
@@ -101,7 +101,7 @@ export const REACAO_TIOS =
   "I₃⁻ + 2 S₂O₃²⁻ ⇌ 3 I⁻ + S₄O₆²⁻";
 
 export const EQUILIBRIO_TRIIODeto =
-  "I₂ + I⁻ ⇌ I₃⁻";
+  "I₂(aq) + I⁻ ⇌ I₃⁻";
 
 export const SEMIRREACAO_IODO =
   "I₃⁻ + 2 e⁻ ⇌ 3 I⁻";
@@ -128,7 +128,7 @@ export const sistemasIodometria: SistemaIodometria[] = [
     semirreacoes: [
       {
         titulo: "Redução do analito",
-        equacao: "Cl₂ + 2 e⁻ ⇌ 2 Cl⁻",
+        equacao: "Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻",
         eletrons: 2,
         potencialPadraoV: E0_CL2_CL_25C,
       },
@@ -142,10 +142,10 @@ export const sistemasIodometria: SistemaIodometria[] = [
       },
     ],
     etapasPreTitulacao: [
-      "Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
+      "Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
     ],
     reacaoGlobalGeracaoIodo:
-      "Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
+      "Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻",
     eletronsGeracaoIodo: 2,
     molI3PorMolAnalito: 1,
     molTiossulfatoPorMolAnalito: 2,
@@ -159,7 +159,7 @@ export const sistemasIodometria: SistemaIodometria[] = [
     agenteOxidantePrimeiraEtapa: "Cl₂",
     agenteRedutorPrimeiraEtapa: "I⁻",
     observacao:
-      "O cloro ativo é expresso como Cl₂. O iodeto deve estar em excesso para garantir geração quantitativa de iodo.",
+      "O cloro ativo é expresso como Cl₂; Cl₂(g) indica a espécie da reação de referência, não o estado físico da amostra. O iodeto deve estar em excesso para garantir geração quantitativa de iodo.",
     concentracaoAnalitoPadraoMolL: 0.01,
     concentracaoTiossulfatoPadraoMolL: 0.02,
   },
@@ -245,7 +245,7 @@ export const sistemasIodometria: SistemaIodometria[] = [
           E0_HCLO_CL_25C,
   
         observacao:
-          "Potencial derivado das semirreações do Skoog: HClO + H⁺ + e⁻ ⇌ ½ Cl₂ + H₂O (+1,630 V; 1 e⁻) e Cl₂ + 2 e⁻ ⇌ 2 Cl⁻ (+1,359 V; 2 e⁻). Multiplica-se a primeira por 2, somam-se as equações e divide-se a global por 2. Pela aditividade de ΔG°, E° = +1,4945 V (exibido como +1,495 V). ClO⁻ é protonado a HClO em meio ácido.",
+          "Potencial derivado das semirreações do Skoog: HClO + H⁺ + e⁻ ⇌ ½ Cl₂(g) + H₂O (+1,630 V; 1 e⁻) e Cl₂(g) + 2 e⁻ ⇌ 2 Cl⁻ (+1,359 V; 2 e⁻). Multiplica-se a primeira por 2, somam-se as equações e divide-se a global por 2. Pela aditividade de ΔG°, E° = +1,4945 V (exibido como +1,495 V). ClO⁻ é protonado a HClO em meio ácido.",
       },
   
       {
@@ -529,7 +529,7 @@ export function calcularResumoEstequiometricoIodometria(
     molAnalitoInicial * sistema.molI3PorMolAnalito;
 
   // Consumo global de I⁻ inclui o iodeto oxidado e o incorporado ao I₃⁻.
-  // Ex.: Cl₂ + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻.
+  // Ex.: Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻.
   const molKIEstequiometrico =
     molAnalitoInicial * sistema.molIodetoConsumidoPorMolAnalito;
 
