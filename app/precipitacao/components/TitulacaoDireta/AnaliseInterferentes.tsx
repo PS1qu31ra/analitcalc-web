@@ -625,7 +625,7 @@ export default function AnaliseInterferentes({
 
     clone.setAttribute(
       "height",
-      "580"
+      String(grafico.viewBox.baseVal.height)
     );
 
     const fundo =
@@ -642,7 +642,7 @@ export default function AnaliseInterferentes({
     );
     fundo.setAttribute(
       "height",
-      "580"
+      String(grafico.viewBox.baseVal.height)
     );
     fundo.setAttribute(
       "fill",
@@ -1489,7 +1489,7 @@ export default function AnaliseInterferentes({
                   <thead>
                     <tr>
                       <th>
-                        Primeiro já precipitado (X)
+                        % do primeiro precipitado formado (X)
                       </th>
 
                       <th>
@@ -1688,11 +1688,11 @@ function GraficoInterferencias({
   formulaInterferente,
 }: GraficoInterferenciasProps) {
   const largura = 940;
-  const altura = 580;
+  const altura = 622;
 
   const margemEsquerda = 78;
   const margemDireita = 32;
-  const margemSuperior = 42;
+  const margemSuperior = 84;
   const margemInferior = 70;
 
   const larguraUtil =
@@ -2083,32 +2083,14 @@ function GraficoInterferencias({
       />
 
       {inicioPrincipalValido && (
-        <text
-          x={
-            converterX(
-              seriePrincipal.volumeInicio
-            ) +
-            7
-          }
-          y={margemSuperior + 18}
-          className="interferenceGraphMainLabel"
-        >
-          Início {formulaPrincipal}
+        <text x={margemEsquerda} y={27} className="interferenceGraphMainLabel">
+          Início {formulaPrincipal} — {formatarNumeroBR(seriePrincipal.volumeInicio, 3)} mL
         </text>
       )}
 
       {inicioInterferenteValido && (
-        <text
-          x={
-            converterX(
-              serieInterferente.volumeInicio
-            ) +
-            7
-          }
-          y={margemSuperior + 38}
-          className="interferenceGraphCompetitorLabel"
-        >
-          Início {formulaInterferente}
+        <text x={margemEsquerda} y={53} className="interferenceGraphCompetitorLabel">
+          Início {formulaInterferente} — {formatarNumeroBR(serieInterferente.volumeInicio, 3)} mL
         </text>
       )}
 

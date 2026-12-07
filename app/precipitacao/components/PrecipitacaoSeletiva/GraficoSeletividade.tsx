@@ -96,11 +96,11 @@ export default function GraficoSeletividade({
     );
 
   const largura = 940;
-  const altura = 580;
+  const altura = 580 + 68 + curva.seriesIsoladas.length * 22;
 
   const margemEsquerda = 78;
   const margemDireita = 32;
-  const margemSuperior = 48;
+  const margemSuperior = 116 + curva.seriesIsoladas.length * 22;
   const margemInferior = 72;
 
   const larguraUtil =
@@ -1451,16 +1451,16 @@ const larguraIntervalo =
                   xInicioIntervalo
                 }
                 y1={
-                  margemSuperior +
-                  28
+                  margemSuperior -
+                  18
                 }
                 x2={
                   xInicioIntervalo +
                   larguraIntervalo
                 }
                 y2={
-                  margemSuperior +
-                  28
+                  margemSuperior -
+                  18
                 }
                 className="selectivityGraphSelectiveBracket"
               />
@@ -1470,15 +1470,15 @@ const larguraIntervalo =
                   xInicioIntervalo
                 }
                 y1={
-                  margemSuperior +
-                  21
+                  margemSuperior -
+                  25
                 }
                 x2={
                   xInicioIntervalo
                 }
                 y2={
-                  margemSuperior +
-                  35
+                  margemSuperior -
+                  11
                 }
                 className="selectivityGraphSelectiveBracket"
               />
@@ -1489,29 +1489,27 @@ const larguraIntervalo =
                   larguraIntervalo
                 }
                 y1={
-                  margemSuperior +
-                  21
+                  margemSuperior -
+                  25
                 }
                 x2={
                   xInicioIntervalo +
                   larguraIntervalo
                 }
                 y2={
-                  margemSuperior +
-                  35
+                  margemSuperior -
+                  11
                 }
                 className="selectivityGraphSelectiveBracket"
               />
 
               <text
                 x={
-                  xInicioIntervalo +
-                  larguraIntervalo /
-                    2
+                  largura / 2
                 }
                 y={
-                  margemSuperior +
-                  19
+                  margemSuperior -
+                  33
                 }
                 textAnchor="middle"
                 className="selectivityGraphSelectiveLabel"
@@ -1699,29 +1697,8 @@ const larguraIntervalo =
         volumeInicio
       );
 
-    const larguraRotulo =
-      150;
-
-    const xRotulo =
-      Math.min(
-        xInicio + 7,
-        largura -
-          margemDireita -
-          larguraRotulo
-      );
-
-    /*
-     * Os rótulos de início ficam abaixo da
-     * indicação verde da região seletiva.
-     *
-     * Isso evita a sobreposição que ocorria
-     * quando o volume máximo da bureta
-     * alterava a escala horizontal.
-     */
-    const yRotulo =
-      margemSuperior +
-      58 +
-      indice * 22;
+    const xRotulo = margemEsquerda;
+    const yRotulo = 30 + indice * 22;
 
     return (
       <g
@@ -1775,7 +1752,7 @@ const larguraIntervalo =
           {
             serie.sal
               .formulaExibicao
-          }
+          } — {formatarNumeroBR(volumeInicio, 3)} mL
         </text>
       </g>
     );
@@ -1905,8 +1882,7 @@ const larguraIntervalo =
                   margemDireita -
                   156
                 } ${
-                  margemSuperior +
-                  12
+                  18
                 })`}
               >
                 <rect
@@ -2460,108 +2436,6 @@ const larguraIntervalo =
                 </span>
               </div>
 
-              <div className="precipitacaoPointSpeciesTableWrapper">
-                <table className="precipitacaoPointSpeciesTable">
-                  <thead>
-                    <tr>
-                      <th>
-                        Precipitado
-                      </th>
-
-                      <th>
-                        Estado
-                      </th>
-
-                      <th>
-                        Precipitado (%)
-                      </th>
-
-                      <th>
-                        Em solução (%)
-                      </th>
-
-                      <th>
-                        Concentração livre (mol L⁻¹)
-                      </th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {avaliacaoPonto
-                      .itens.map(
-                        (
-                          item
-                        ) => (
-                          <tr
-                            key={
-                              item.sal
-                                .id
-                            }
-                          >
-                            <td>
-                              <strong>
-                                {
-                                  item
-                                    .formulaPrecipitado
-                                }
-                              </strong>
-
-                              <small>
-                                {
-                                  item
-                                    .ordemPrecipitacao
-                                }
-                                º na ordem
-                                prevista
-                              </small>
-                            </td>
-
-                            <td>
-                              <span
-                                className={obterClasseEstado(
-                                  item.estado
-                                )}
-                              >
-                                {obterRotuloEstado(
-                                  item.estado
-                                )}
-                              </span>
-                            </td>
-
-                            <td>
-                              <strong>
-                                {formatarNumeroBR(
-                                  item
-                                    .percentualPrecipitado,
-                                  4
-                                )}
-                              </strong>
-                            </td>
-
-                            <td>
-                              {formatarNumeroBR(
-                                item
-                                  .percentualEmSolucao,
-                                4
-                              )}
-                            </td>
-
-                            <td>
-                              <strong>
-                                {formatarValorCientifico(
-                                  item
-                                    .concentracaoAnalitoLivre
-                                )}
-                              </strong>
-
-                            </td>
-                          </tr>
-                        )
-                      )}
-                  </tbody>
-                </table>
-              </div>
-
               <div className="precipitacaoPointSpeciesDetails">
                 {avaliacaoPonto
                   .itens.map(
@@ -2598,6 +2472,10 @@ const larguraIntervalo =
                         </p>
 
                         <dl>
+                          <div><dt>Ordem prevista</dt><dd>{item.ordemPrecipitacao}º</dd></div>
+                          <div><dt>Precipitado (%)</dt><dd>{formatarNumeroBR(item.percentualPrecipitado, 4)}</dd></div>
+                          <div><dt>Em solução (%)</dt><dd>{formatarNumeroBR(item.percentualEmSolucao, 4)}</dd></div>
+                          <div><dt>Concentração livre (mol L⁻¹)</dt><dd>{formatarValorCientifico(item.concentracaoAnalitoLivre)}</dd></div>
                           <div>
                             <dt>
                               Quantidade inicial

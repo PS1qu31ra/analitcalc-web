@@ -732,7 +732,7 @@ const avaliacaoPrincipal =
 
         <article>
           <span>
-            Primeiro já precipitado
+            % do primeiro precipitado formado
           </span>
 
           <strong>
@@ -860,7 +860,7 @@ const avaliacaoPrincipal =
       <thead>
         <tr>
           <th>
-            Primeiro já precipitado
+            % do primeiro precipitado formado (X)
           </th>
 
           <th>

@@ -2,19 +2,9 @@
 
 import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
 
-import {
-  useMemo,
-  useState,
-} from "react";
+import { useState } from "react";
 
-import {
-  gerarCurvaTitulacaoRetorno,
-} from "@/lib/precipitacao/calculosCurvaTitulacaoRetorno";
-
-import {
-  formatarCientificoBR,
-  formatarNumeroBR,
-} from "@/lib/precipitacao/formatadores";
+import { formatarNumeroBR } from "@/lib/precipitacao/formatadores";
 
 import type {
   ResultadoTitulacaoRetornoPrecipitacao,
@@ -33,7 +23,6 @@ import SimulacaoCondicoesRetorno from "./SimulacaoCondicoesRetorno";
 import AnaliseInterferentesRetorno from "./AnaliseInterferentesRetorno";
 
 type AbaRetorno =
-  | "tabela"
   | "derivadas"
   | "erro"
   | "tempo-real"
@@ -52,12 +41,6 @@ type ConfiguracaoAbaRetorno = {
   };
 
   const abas: ConfiguracaoAbaRetorno[] = [
-    {
-      id: "tabela",
-      titulo: "Tabela de pontos",
-      descricao:
-        "Consulte os valores calculados ao longo da curva de retorno.",
-    },
     {
       id: "derivadas",
       titulo: "Derivadas",
@@ -104,41 +87,8 @@ export default function AnalisesRetornoTabs({
     setAbaAtiva,
   ] =
   useState<AbaRetorno>(
-    "tabela"
+    "derivadas"
   );
-
-  const [
-    filtroRegiao,
-    setFiltroRegiao,
-  ] = useState("Todas");
-
-  const curva = useMemo(
-    () =>
-      gerarCurvaTitulacaoRetorno({
-        resultado,
-        passo: 0.25,
-      }),
-    [resultado]
-  );
-
-  const pontosFiltrados =
-    useMemo(() => {
-      if (
-        filtroRegiao ===
-        "Todas"
-      ) {
-        return curva.pontos;
-      }
-
-      return curva.pontos.filter(
-        (ponto) =>
-          ponto.regiao ===
-          filtroRegiao
-      );
-    }, [
-      curva.pontos,
-      filtroRegiao,
-    ]);
 
   const configuracaoAbaAtiva =
     abas.find(
@@ -240,176 +190,7 @@ export default function AnalisesRetornoTabs({
           </article>
         </div>
 
-        {abaAtiva ===
-        "tabela" ? (
-          <section className="precipitacaoInlineTableSection">
-            <div className="precipitacaoInlineTableToolbar">
-              <div>
-                <span className="precipitacaoSectionLabel">
-                  Dados calculados
-                </span>
-
-                <h5>
-                  Pontos da curva de retorno
-                </h5>
-              </div>
-
-              <label>
-                Região da curva
-
-                <select
-                  value={
-                    filtroRegiao
-                  }
-                  onChange={(
-                    event
-                  ) =>
-                    setFiltroRegiao(
-                      event.target
-                        .value
-                    )
-                  }
-                >
-                  <option value="Todas">
-                    Todas
-                  </option>
-
-                  <option value="Antes do retorno">
-                    Antes do retorno
-                  </option>
-
-                  <option value="No ponto final do retorno">
-                    No ponto final
-                  </option>
-
-                  <option value="Após o retorno">
-                    Após o retorno
-                  </option>
-                </select>
-              </label>
-            </div>
-
-            <div className="precipitacaoInlineTableWrapper">
-              <table>
-                <thead>
-                  <tr>
-                    <th>
-                      Volume de SCN⁻ (mL)
-                    </th>
-
-                    <th>
-                      Região
-                    </th>
-
-                    <th>
-                      pAg
-                    </th>
-
-                    <th>
-                      [Ag⁺] livre (mol L⁻¹)
-                    </th>
-
-                    <th>
-                      [SCN⁻] livre (mol L⁻¹)
-                    </th>
-
-                    <th>
-                      Ag⁺ consumido (%)
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {pontosFiltrados.map(
-                    (
-                      ponto,
-                      indice
-                    ) => (
-                      <tr
-                        key={`${ponto.volumeAdicionado}-${indice}`}
-                        className={
-                          ponto.regiao ===
-                          "No ponto final do retorno"
-                            ? "precipitacaoInlineTablePERow"
-                            : undefined
-                        }
-                      >
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.volumeAdicionado,
-                            2
-                          )}
-                        </td>
-
-                        <td>
-                          <span
-                            className={[
-                              "precipitacaoInlineRegionBadge",
-                              ponto.regiao ===
-                              "No ponto final do retorno"
-                                ? "precipitacaoInlineRegionBadgePE"
-                                : "",
-                            ].join(
-                              " "
-                            )}
-                          >
-                            {
-                              ponto.regiao
-                            }
-                          </span>
-                        </td>
-
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.pPrecipitante,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarCientificoBR(
-                            ponto
-                              .concentracaoPrecipitanteLivre,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarCientificoBR(
-                            ponto
-                              .concentracaoTitulanteRetornoLivre,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.percentualRetorno,
-                            2
-                          )}
-                        </td>
-                      </tr>
-                    )
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            <footer className="precipitacaoInlineTableFooter">
-              <span>
-                {
-                  pontosFiltrados.length
-                }{" "}
-                ponto(s) exibido(s)
-              </span>
-
-              <span>
-                Passo da curva:
-                0,25 mL
-              </span>
-            </footer>
-          </section>
-                ) : abaAtiva === "derivadas" ? (
+        {abaAtiva === "derivadas" ? (
                     <DerivadasCurvaRetorno
                       resultado={resultado}
                     />

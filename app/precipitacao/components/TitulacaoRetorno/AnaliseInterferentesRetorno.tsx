@@ -700,7 +700,7 @@ const percentualReferenciaRemanescente =
 
         clone.setAttribute(
           "height",
-          "580"
+          String(grafico.viewBox.baseVal.height)
         );
 
         const fundo =
@@ -717,7 +717,7 @@ const percentualReferenciaRemanescente =
         );
         fundo.setAttribute(
           "height",
-          "580"
+          String(grafico.viewBox.baseVal.height)
         );
         fundo.setAttribute(
           "fill",
@@ -1046,7 +1046,7 @@ const percentualReferenciaRemanescente =
 
   <article>
   <span>
-    Referência já precipitada
+    % do precipitado de referência formado (X)
   </span>
 
   <strong>
@@ -1152,7 +1152,7 @@ const percentualReferenciaRemanescente =
       <thead>
         <tr>
           <th>
-            Referência já precipitada
+            % do precipitado de referência formado (X)
           </th>
 
           <th>
@@ -1452,11 +1452,11 @@ type GraficoInterferenciasRetornoProps = {
     }
   
     const largura = 940;
-    const altura = 580;
+    const altura = 622;
   
     const margemEsquerda = 78;
     const margemDireita = 32;
-    const margemSuperior = 42;
+    const margemSuperior = 84;
     const margemInferior = 70;
   
     const larguraUtil =
@@ -1861,49 +1861,15 @@ type GraficoInterferenciasRetornoProps = {
         />
   
         {inicioReferenciaValido && (
-          <text
-            x={
-              converterX(
-                serieReferencia
-                  .volumeInicio
-              ) +
-              7
-            }
-            y={
-              margemSuperior +
-              18
-            }
-            className="interferenceGraphMainLabel"
-          >
-            Início{" "}
-            {
-              dados
-                .formulaReferencia
-            }
-          </text>
+          <text x={margemEsquerda} y={27} className="interferenceGraphMainLabel">
+          Início {dados.formulaReferencia} — {formatarNumeroBR(serieReferencia.volumeInicio, 3)} mL
+        </text>
         )}
   
         {inicioInterferenteValido && (
-          <text
-            x={
-              converterX(
-                serieInterferente
-                  .volumeInicio
-              ) +
-              7
-            }
-            y={
-              margemSuperior +
-              38
-            }
-            className="interferenceGraphCompetitorLabel"
-          >
-            Início{" "}
-            {
-              dados
-                .formulaInterferente
-            }
-          </text>
+          <text x={margemEsquerda} y={53} className="interferenceGraphCompetitorLabel">
+          Início {dados.formulaInterferente} — {formatarNumeroBR(serieInterferente.volumeInicio, 3)} mL
+        </text>
         )}
   
         <text

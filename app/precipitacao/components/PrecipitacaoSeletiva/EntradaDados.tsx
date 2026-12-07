@@ -456,7 +456,7 @@ export default function EntradaDados({
               para calcular os volumes de início
               da precipitação.
             </p>
-            <p>Os valores iniciais são exemplos editáveis.</p>
+            <p>Os valores exibidos como exemplo não preenchem os campos. Informe os dados e clique em calcular.</p>
           </div>
         </header>
 

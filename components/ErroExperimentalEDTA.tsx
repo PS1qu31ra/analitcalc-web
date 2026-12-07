@@ -327,14 +327,14 @@ export default function ErroExperimentalEDTA({
           <span>Erro absoluto</span>
           <strong>{formatarNumeroBR(analiseErro.erroAbsolutoModulo, 3)} mL</strong>
           <small>
-            Desvio assinado (ΔV): {formatarComSinal(analiseErro.erroAbsoluto)} mL
+            Desvio (ΔV): {formatarComSinal(analiseErro.erroAbsoluto)} mL
           </small>
         </article>
         <article>
           <span>Erro relativo</span>
           <strong>{formatarNumeroBR(analiseErro.erroRelativoModulo, 4)}%</strong>
           <small>
-            Desvio relativo assinado: {formatarComSinal(analiseErro.erroRelativo, 4)}%
+            Desvio relativo: {formatarComSinal(analiseErro.erroRelativo, 4)}%
           </small>
         </article>
         <article>

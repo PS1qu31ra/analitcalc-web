@@ -29,7 +29,7 @@ const estudos: {
     numero: "02",
     titulo: "Titulação de Retorno",
     descricao:
-      "Um reagente precipitante é adicionado em excesso e a quantidade restante é determinada por uma segunda titulação.",
+      "Um reagente precipitante é adicionado em excesso e a quantidade restante é determinada por uma titulação.",
     orientacao:
       "Escolha esta opção quando o analito não for determinado diretamente pelo primeiro titulante.",
   },

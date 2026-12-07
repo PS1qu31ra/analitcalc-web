@@ -33,16 +33,16 @@ export default function TitulacaoDireta() {
     );
 
   const [concentracaoAnalito, setConcentracaoAnalito] =
-    useState("0,0100");
+    useState("");
 
   const [volumeAmostra, setVolumeAmostra] =
-    useState("25,00");
+    useState("");
 
   const [concentracaoTitulante, setConcentracaoTitulante] =
-    useState("0,0100");
+    useState("");
 
   const [volumeMaximoBureta, setVolumeMaximoBureta] =
-    useState("50,00");
+    useState("");
 
   const [erro, setErro] = useState("");
 

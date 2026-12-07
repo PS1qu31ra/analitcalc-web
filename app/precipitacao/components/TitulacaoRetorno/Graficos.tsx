@@ -1016,16 +1016,11 @@ export default function Graficos({
               />
 
               <text
-                x={
-                  xPontoFinal + 8
-                }
-                y={
-                  margemSuperior +
-                  16
-                }
+                x={margemEsquerda}
+                y={43}
                 className="precipitacaoChartPELabel"
               >
-                PF
+                PF: {formatarNumeroBR(volumePontoFinal, 2)} mL
               </text>
 
               <path

@@ -134,7 +134,7 @@ export default function PrecipitacaoSeletiva() {
             especieAnalito:
               "anion",
             concentracaoAnalito:
-              "0,0100",
+              "",
           },
           {
             id: "especie-2",
@@ -142,7 +142,7 @@ export default function PrecipitacaoSeletiva() {
             especieAnalito:
               "anion",
             concentracaoAnalito:
-              "0,0100",
+              "",
           },
         ];
       }
@@ -153,7 +153,7 @@ export default function PrecipitacaoSeletiva() {
     setVolumeAmostra,
   ] =
     useState(
-      "25,00"
+      ""
     );
 
   const [
@@ -161,7 +161,7 @@ export default function PrecipitacaoSeletiva() {
     setConcentracaoTitulante,
   ] =
     useState(
-      "0,0100"
+      ""
     );
 
   const [
@@ -169,7 +169,7 @@ export default function PrecipitacaoSeletiva() {
     setVolumeMaximoBureta,
   ] =
     useState(
-      "50,00"
+      ""
     );
 
   const [
@@ -274,7 +274,7 @@ export default function PrecipitacaoSeletiva() {
               especieTitulante
             ),
           concentracaoAnalito:
-            "0,0100",
+            "",
         },
       ]
     );

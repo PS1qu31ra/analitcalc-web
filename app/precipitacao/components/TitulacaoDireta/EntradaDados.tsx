@@ -226,7 +226,7 @@ export default function EntradaDados({
               Informe os dados da amostra e da solução padrão de
               AgNO₃.
             </p>
-            <p>Os valores iniciais são exemplos editáveis.</p>
+            <p>Os valores exibidos como exemplo não preenchem os campos. Informe os dados e clique em calcular.</p>
           </div>
         </header>
 

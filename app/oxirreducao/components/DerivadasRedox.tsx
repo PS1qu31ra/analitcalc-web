@@ -1,3 +1,4 @@
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
 import GraficoRedoxExportavel from "./GraficoRedoxExportavel";
 import { formatarCientificoPtBr } from "@/lib/oxirreducao/formatacao";
 import {
@@ -1199,6 +1200,10 @@ import {
     e o relativo é ((VPEpot − VPEteo) / VPEteo) × 100.
   </p>
 </div>
-      </section>
+      <ConsultaDerivadas
+        primeira={pontosPrimeira.map(({ volumeMl, valor }) => ({ volume: volumeMl, valor }))}
+        segunda={pontosSegunda.map(({ volumeMl, valor }) => ({ volume: volumeMl, valor }))}
+      />
+    </section>
     );
   }

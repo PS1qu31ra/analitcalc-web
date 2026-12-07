@@ -846,7 +846,7 @@ export default function ErroTitulacao({
           </strong>
 
           <small>
-            Desvio assinado (ΔV): {analiseErro.erroAbsoluto > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroAbsoluto, 3)} mL
+            Desvio (ΔV): {analiseErro.erroAbsoluto > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -862,7 +862,7 @@ export default function ErroTitulacao({
           </strong>
 
           <small>
-            Desvio relativo assinado: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
+            Desvio relativo: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
           </small>
         </article>
 

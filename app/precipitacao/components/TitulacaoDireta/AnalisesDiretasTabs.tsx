@@ -2,20 +2,9 @@
 
 import AnalysisTabs, { analysisPanelProps } from "@/components/AnalysisTabs";
 
-import {
-  useMemo,
-  useState,
-} from "react";
+import { useState } from "react";
 
-import {
-  gerarCurvaTitulacaoDireta,
-} from "@/lib/precipitacao/calculosCurvaTitulacaoDireta";
-
-import {
-  formatarCientificoBR,
-  formatarFormulaParaP,
-  formatarNumeroBR,
-} from "@/lib/precipitacao/formatadores";
+import { formatarNumeroBR } from "@/lib/precipitacao/formatadores";
 
 import type {
   ConfiguracaoAnalitoDireto,
@@ -38,7 +27,6 @@ import SimulacaoCondicoes from "./SimulacaoCondicoes";
 import AnaliseInterferentes from "./AnaliseInterferentes";
 
 type AbaDireta =
-  | "tabela"
   | "derivadas"
   | "erro"
   | "tempo-real"
@@ -58,12 +46,6 @@ type ConfiguracaoAba = {
 };
 
 const abas: ConfiguracaoAba[] = [
-  {
-    id: "tabela",
-    titulo: "Tabela de pontos",
-    descricao:
-      "Consulte os valores calculados ao longo da curva.",
-  },
   {
     id: "derivadas",
     titulo: "Derivadas",
@@ -107,32 +89,7 @@ export default function AnalisesDiretasTabs({
   analito,
 }: AnalisesDiretasTabsProps) {
   const [abaAtiva, setAbaAtiva] =
-  useState<AbaDireta>("tabela");
-
-  const [filtroRegiao, setFiltroRegiao] =
-    useState("Todas");
-
-  const curva = useMemo(
-    () =>
-      gerarCurvaTitulacaoDireta({
-        resultado,
-        passo: 0.25,
-        especieMonitorada:
-          resultado.especieTitulante,
-      }),
-    [resultado]
-  );
-
-  const pontosFiltrados = useMemo(() => {
-    if (filtroRegiao === "Todas") {
-      return curva.pontos;
-    }
-
-    return curva.pontos.filter(
-      (ponto) =>
-        ponto.regiao === filtroRegiao
-    );
-  }, [curva, filtroRegiao]);
+  useState<AbaDireta>("derivadas");
 
   const formulaAnalito =
     resultado.especieAnalito === "cation"
@@ -143,11 +100,6 @@ export default function AnalisesDiretasTabs({
     resultado.especieTitulante === "cation"
       ? resultado.sal.cation.formulaExibicao
       : resultado.sal.anion.formulaExibicao;
-
-      const formulaPTitulante =
-  formatarFormulaParaP(
-    formulaTitulante
-  );
 
   const configuracaoAbaAtiva =
     abas.find(
@@ -231,157 +183,7 @@ export default function AnalisesDiretasTabs({
           </article>
         </div>
 
-        {abaAtiva === "tabela" ? (
-          <section className="precipitacaoInlineTableSection">
-            <div className="precipitacaoInlineTableToolbar">
-              <div>
-                <span className="precipitacaoSectionLabel">
-                  Dados calculados
-                </span>
-
-                <h5>
-                  Pontos da curva
-                </h5>
-              </div>
-
-              <label>
-                Região da curva
-
-                <select
-                  value={filtroRegiao}
-                  onChange={(event) =>
-                    setFiltroRegiao(
-                      event.target.value
-                    )
-                  }
-                >
-                  <option value="Todas">
-                    Todas
-                  </option>
-
-                  <option value="Antes do PE">
-                    Antes do PE
-                  </option>
-
-                  <option value="No PE">
-                    No PE
-                  </option>
-
-                  <option value="Após o PE">
-                    Após o PE
-                  </option>
-                </select>
-              </label>
-            </div>
-
-            <div className="precipitacaoInlineTableWrapper">
-              <table>
-                <thead>
-                  <tr>
-                    <th>
-                      Volume adicionado (mL)
-                    </th>
-
-                    <th>
-                      Região
-                    </th>
-
-                    <th>
-  p{formulaPTitulante}
-</th>
-
-<th>
-  [{formulaTitulante}] livre (mol L⁻¹)
-</th>
-
-                    <th>
-                      [{formulaAnalito}] livre (mol L⁻¹)
-                    </th>
-
-                    <th>
-                      Analito precipitado (%)
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {pontosFiltrados.map(
-                    (ponto, indice) => (
-                      <tr
-                        key={`${ponto.volumeAdicionado}-${indice}`}
-                        className={
-                          ponto.regiao === "No PE"
-                            ? "precipitacaoInlineTablePERow"
-                            : undefined
-                        }
-                      >
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.volumeAdicionado,
-                            2
-                          )}
-                        </td>
-
-                        <td>
-                          <span
-                            className={[
-                              "precipitacaoInlineRegionBadge",
-                              ponto.regiao ===
-                              "No PE"
-                                ? "precipitacaoInlineRegionBadgePE"
-                                : "",
-                            ].join(" ")}
-                          >
-                            {ponto.regiao}
-                          </span>
-                        </td>
-
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.pEspecieMonitorada,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarCientificoBR(
-                            ponto.concentracaoTitulanteLivre,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarCientificoBR(
-                            ponto.concentracaoAnalitoLivre,
-                            3
-                          )}
-                        </td>
-
-                        <td>
-                          {formatarNumeroBR(
-                            ponto.percentualPrecipitado,
-                            2
-                          )}
-                        </td>
-                      </tr>
-                    )
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            <footer className="precipitacaoInlineTableFooter">
-              <span>
-                {pontosFiltrados.length} ponto(s)
-                exibido(s)
-              </span>
-
-              <span>
-                Passo da curva: 0,25 mL
-              </span>
-              </footer>
-          </section>
-                ) : abaAtiva === "derivadas" ? (
+        {abaAtiva === "derivadas" ? (
                   <DerivadasCurva
                     resultado={resultado}
                     formulaTitulante={formulaTitulante}

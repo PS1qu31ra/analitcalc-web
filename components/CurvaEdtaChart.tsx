@@ -300,17 +300,7 @@ export function CurvaEdtaChart({
                 opacity="0.95"
               />
 
-{ultimoPonto && (
-  <text
-    x={Math.min(xScale(ultimoPonto.volume) + 10, largura - 115)}
-    y={yScale(ultimoPonto.pM ?? 0) - 12 + index * 22}
-    fill={cor}
-    fontSize="15"
-    fontWeight="900"
-  >
-    {curvaInterferente.metal}
-  </text>
-)}
+
             </g>
           );
         })}
@@ -336,17 +326,6 @@ export function CurvaEdtaChart({
           />
         )}
 
-        {ultimoPontoPrincipal && (
-          <text
-            x={Math.min(xScale(ultimoPontoPrincipal.volume) + 10, largura - 145)}
-            y={yScale(ultimoPontoPrincipal.pM ?? 0) - 10}
-            fill="#a80000"
-            fontSize="13"
-            fontWeight="800"
-          >
-            {metalPrincipalLabel}
-          </text>
-        )}
 
 {xPE !== null && pontoPE && pontoPE.pM !== null && (
   <>

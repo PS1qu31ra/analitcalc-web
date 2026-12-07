@@ -152,7 +152,7 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
             </div>
           </article>
           <article className="redoxSourceReactionCard">
-            <header><span>2. Oxidação — ânodo</span><span className="redoxOperationBadge redoxOperationBadge--inverted">⇌ invertida · ×{fatorAnalito}</span></header>
+            <header><span>2. Oxidação — ânodo</span><span className="redoxOperationBadge redoxOperationBadge--inverted">⇌ invertida ×{fatorAnalito}</span></header>
             <strong>{oxidacao}</strong>
             <small>E°ox = −E°red = {potencial(-eAnalito, true)} V · {analito.numeroEletrons} e⁻</small>
             <div className="redoxAdjustedReaction">

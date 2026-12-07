@@ -161,10 +161,10 @@ const marcacoesYInternas = Array.from(
 );
 
   const larguraGrafico = 900;
-  const alturaGrafico = 500;
+  const alturaGrafico = 586;
   const margemEsquerda = 62;
   const margemDireita = 24;
-  const margemSuperior = 26;
+  const margemSuperior = 112;
   const margemInferior = 52;
 
   const larguraUtil =
@@ -881,11 +881,11 @@ const marcacoesYInternas = Array.from(
       />
 
       <text
-        x={xPE + 8}
-        y={margemSuperior + 16}
+        x={margemEsquerda}
+        y={43}
         className="precipitacaoChartPELabel"
       >
-        PE
+        PE: {formatarNumeroBR(resultado.volumePE, 2)} mL
       </text>
 
       <path
@@ -913,7 +913,7 @@ const marcacoesYInternas = Array.from(
     <g className="precipitacaoChartLegend">
       <rect
         x={larguraGrafico - margemDireita - 224}
-        y={margemSuperior + 12}
+        y={18}
         width="212"
         height="76"
         rx="10"
@@ -922,14 +922,14 @@ const marcacoesYInternas = Array.from(
 
       <circle
         cx={larguraGrafico - margemDireita - 206}
-        cy={margemSuperior + 33}
+        cy={39}
         r="5"
         className="precipitacaoChartPoint"
       />
 
       <text
         x={larguraGrafico - margemDireita - 194}
-        y={margemSuperior + 37}
+        y={43}
         className="precipitacaoChartLegendTitle"
       >
         Ponto consultado
@@ -937,7 +937,7 @@ const marcacoesYInternas = Array.from(
 
       <text
         x={larguraGrafico - margemDireita - 206}
-        y={margemSuperior + 58}
+        y={64}
         className="precipitacaoChartLegendValue"
       >
         Volume:{" "}
@@ -950,7 +950,7 @@ const marcacoesYInternas = Array.from(
 
       <text
   x={larguraGrafico - margemDireita - 206}
-  y={margemSuperior + 77}
+  y={83}
   className="precipitacaoChartLegendValue"
 >
   p{formulaPTitulante}:{" "}

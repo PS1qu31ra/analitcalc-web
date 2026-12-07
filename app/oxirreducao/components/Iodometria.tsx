@@ -1950,7 +1950,7 @@ function ErroExperimentalIodometria({
           </strong>
 
           <small>
-            Desvio assinado (ΔV): {formatarComSinalIodometria(erroExperimentalAbsoluto, 3)} mL
+            Desvio (ΔV): {formatarComSinalIodometria(erroExperimentalAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -1969,7 +1969,7 @@ function ErroExperimentalIodometria({
           </strong>
 
           <small>
-            Desvio relativo assinado: {formatarComSinalIodometria(erroExperimentalRelativo, 4)}%
+            Desvio relativo: {formatarComSinalIodometria(erroExperimentalRelativo, 4)}%
           </small>
         </article>
 

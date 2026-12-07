@@ -922,7 +922,7 @@ const rotuloAnalito =
           </strong>
 
           <small>
-            Desvio assinado (ΔV): {formatarComSinal(erroExperimentalAbsoluto, 3)} mL
+            Desvio (ΔV): {formatarComSinal(erroExperimentalAbsoluto, 3)} mL
           </small>
         </article>
 
@@ -941,7 +941,7 @@ const rotuloAnalito =
           </strong>
 
           <small>
-            Desvio relativo assinado: {formatarComSinal(erroExperimentalRelativo, 4)}%
+            Desvio relativo: {formatarComSinal(erroExperimentalRelativo, 4)}%
           </small>
         </article>
 

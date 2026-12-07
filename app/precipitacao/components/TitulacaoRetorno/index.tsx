@@ -59,32 +59,32 @@ export default function TitulacaoRetorno() {
   const [
     concentracaoAnalito,
     setConcentracaoAnalito,
-  ] = useState("0,0100");
+  ] = useState("");
 
   const [
     volumeAmostra,
     setVolumeAmostra,
-  ] = useState("25,00");
+  ] = useState("");
 
   const [
     concentracaoAgNO3,
     setConcentracaoAgNO3,
-  ] = useState("0,0200");
+  ] = useState("");
 
   const [
     volumeAgNO3,
     setVolumeAgNO3,
-  ] = useState("20,00");
+  ] = useState("");
 
   const [
     concentracaoSCN,
     setConcentracaoSCN,
-  ] = useState("0,0100");
+  ] = useState("");
 
   const [
     volumeMaximoBureta,
     setVolumeMaximoBureta,
-  ] = useState("50,00");
+  ] = useState("");
 
   const [
     erro,

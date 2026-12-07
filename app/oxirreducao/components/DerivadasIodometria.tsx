@@ -1,3 +1,4 @@
+import ConsultaDerivadas from "@/components/ConsultaDerivadas";
 import GraficoRedoxExportavel from "./GraficoRedoxExportavel";
 import { formatarCientificoPtBr } from "@/lib/oxirreducao/formatacao";
 import type {
@@ -402,6 +403,10 @@ export default function DerivadasIodometria({
           numéricas da curva.
         </p>
       </div>
+    <ConsultaDerivadas
+        primeira={pontosPrimeira.map(({ volumeMl, valor }) => ({ volume: volumeMl, valor }))}
+        segunda={pontosSegunda.map(({ volumeMl, valor }) => ({ volume: volumeMl, valor }))}
+      />
     </section>
   );
 }

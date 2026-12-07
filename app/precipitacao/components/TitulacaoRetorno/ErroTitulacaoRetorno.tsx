@@ -997,7 +997,7 @@ export default function ErroTitulacaoRetorno({
           </strong>
 
           <small>
-            Desvio assinado (ΔV): {analiseErro.erroVolume > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroVolume, 3)} mL
+            Desvio (ΔV): {analiseErro.erroVolume > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroVolume, 3)} mL
           </small>
         </article>
 
@@ -1015,7 +1015,7 @@ export default function ErroTitulacaoRetorno({
           </strong>
 
           <small>
-            Desvio relativo assinado: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
+            Desvio relativo: {analiseErro.erroRelativo > 0 ? "+" : ""}{formatarNumeroBR(analiseErro.erroRelativo, 4)}%
           </small>
         </article>
 
@@ -1189,7 +1189,7 @@ export default function ErroTitulacaoRetorno({
               {formatarCientificoBR(
                 analiseErro
                   .concentracaoAnalitoCalculada,
-                4
+                2
               )}
             </strong>
 

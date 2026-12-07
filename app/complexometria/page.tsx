@@ -1562,7 +1562,7 @@ const percentualComplexadoSimuladoEfeito =
     </div>
 
     <div className="resultCard">
-      <span>
+      <span className="chemLabel">
         β usados
       </span>
 
@@ -1653,33 +1653,6 @@ const percentualComplexadoSimuladoEfeito =
           </div>
         )}
       </div>
-
-      {curva && (
-        <div className="resultsPanel">
-          <h2>Parâmetros da curva</h2>
-
-          <div className="resultGrid">
-            <div className="resultCard">
-              <span>Volume de equivalência</span>
-              <strong>
-                {curva.volumePE
-                  ? `${formatarNumeroBR(curva.volumePE, 2)} mL`
-                  : "-"}
-              </strong>
-            </div>
-
-            <div className="resultCard">
-              <span>Volume máximo</span>
-              <strong>{formatarNumeroBR(curva.volumeMaximo, 2)} mL</strong>
-            </div>
-
-            <div className="resultCard">
-              <span>Passo</span>
-              <strong>{formatarNumeroBR(curva.passo, 2)} mL</strong>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   </section>
 )}
@@ -1790,42 +1763,6 @@ const percentualComplexadoSimuladoEfeito =
                   </div>
                 </div>
               )}
-            </div>
-
-            <div className="resultsPanel curveTablePanel">
-              <h2>Tabela da curva</h2>
-
-              <div className="curveTableScroll">
-                <table className="curve-table">
-                  <thead>
-                    <tr>
-                      <th>V EDTA</th>
-                      <th className="preservarNotacaoQuimica">pM</th>
-                      <th>% complexado</th>
-                      <th>Região</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {curva.pontos.slice(0, 120).map((ponto) => (
-                      <tr key={ponto.volume}>
-                        <td>{formatarNumeroBR(ponto.volume, 2)} mL</td>
-                        <td>
-                          <strong>{formatarNumeroBR(ponto.pM, 2)}</strong>
-                        </td>
-                        <td>
-                          {formatarNumeroBR(ponto.percentualComplexado, 2)}%
-                        </td>
-                        <td>{ponto.regiao}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <small>
-                Exibindo até 120 pontos para manter a tela leve no navegador.
-              </small>
             </div>
           </div>
         </section>
