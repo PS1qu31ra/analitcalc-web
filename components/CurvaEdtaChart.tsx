@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { formatarFormulaQuimica } from "./formatarFormulaQuimica";
 import type { CurvaEDTA, PontoCurvaEDTA } from "../lib/curvaEdta";
 import { formatarNumeroBR } from "../lib/curvaEdta";
 
@@ -429,7 +430,7 @@ export function CurvaEdtaChart({
 
       <div className="chartLegend">
         <span>
-          <i className="legendLine curve" /> {metalPrincipalLabel}
+          <i className="legendLine curve" /> {formatarFormulaQuimica(metalPrincipalLabel)}
         </span>
 
         {curvasInterferentes.map((item, index) => {
@@ -444,7 +445,7 @@ export function CurvaEdtaChart({
                   borderColor: cor,
                 }}
               />{" "}
-              {item.metal}
+              {formatarFormulaQuimica(item.metal)}
             </span>
           );
         })}

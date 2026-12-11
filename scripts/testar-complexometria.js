@@ -93,6 +93,12 @@ teste('Exige capacidade de bureta suficiente para atingir o PE', () => {
   if (!validacao.valido) assert.match(validacao.mensagem, /excede o volume máximo/i);
 });
 
+teste('Exige que o volume máximo da bureta seja informado', () => {
+  const validacao = validarEntradasEDTA({ ...entradaBase, volBureta: '' });
+  assert.equal(validacao.valido, false);
+  if (!validacao.valido) assert.match(validacao.mensagem, /volume máximo da bureta/i);
+});
+
 teste('Exige complexante auxiliar quando o metal foi previamente complexado', () => {
   const validacao = validarEntradasEDTA({ ...entradaBase, metalPrincipal: 'AG', metalComplexado: 'sim' });
   assert.equal(validacao.valido, false);

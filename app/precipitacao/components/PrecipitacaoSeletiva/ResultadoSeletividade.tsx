@@ -876,7 +876,7 @@ const avaliacaoPrincipal =
       <tbody>
         <tr>
           <td>
-            Menor que 90%
+            X &lt; 90%
           </td>
 
           <td>
@@ -892,7 +892,7 @@ const avaliacaoPrincipal =
 
         <tr>
           <td>
-            90% a menor que 99%
+            90% ≤ X &lt; 99%
           </td>
 
           <td>
@@ -908,7 +908,7 @@ const avaliacaoPrincipal =
 
         <tr>
           <td>
-            99% a menor que 99,9%
+            99% ≤ X &lt; 99,9%
           </td>
 
           <td>
@@ -924,7 +924,7 @@ const avaliacaoPrincipal =
 
         <tr>
           <td>
-            99,9% a menor que 99,99%
+            99,9% ≤ X &lt; 99,99%
           </td>
 
           <td>
@@ -940,7 +940,7 @@ const avaliacaoPrincipal =
 
         <tr>
           <td>
-            99,99% ou mais
+            X ≥ 99,99%
           </td>
 
           <td>

@@ -70,7 +70,7 @@ type AbaAtiva =
   const [concMetal, setConcMetal] = useState("");
   const [volAmostra, setVolAmostra] = useState("");
   const [concEDTA, setConcEDTA] = useState("");
-  const [volBureta, setVolBureta] = useState("50");
+  const [volBureta, setVolBureta] = useState("");
 
   const [metalComplexado, setMetalComplexado] = useState<"nao" | "sim">("nao");
   const [complexanteAuxiliar, setComplexanteAuxiliar] = useState("");
@@ -206,7 +206,7 @@ type AbaAtiva =
     setConcMetal("");
     setVolAmostra("");
     setConcEDTA("");
-    setVolBureta("50");
+    setVolBureta("");
 
     setMetalComplexado("nao");
     setComplexanteAuxiliar("");

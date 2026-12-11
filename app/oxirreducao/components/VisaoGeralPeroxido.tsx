@@ -1,3 +1,5 @@
+import EquacaoComEstadosFisicos from "@/components/EquacaoComEstadosFisicos";
+
 import type {
     ResultadoCurvaRedoxPeroxido,
   } from "@/lib/oxirreducao/curvaRedoxPeroxido";
@@ -47,8 +49,7 @@ import type {
           </h3>
   
           <p>
-            O peróxido de hidrogênio atua como redutor e é
-            oxidado a O₂(g) pelo permanganato em meio ácido.
+            <EquacaoComEstadosFisicos texto="O peróxido de hidrogênio atua como redutor e é oxidado a O₂(g) pelo permanganato em meio ácido." />
           </p>
         </header>
   
@@ -76,7 +77,7 @@ import type {
             </span>
   
             <strong>
-              O₂(g)
+              <EquacaoComEstadosFisicos texto="O₂(g)" />
             </strong>
   
             <p>
@@ -122,7 +123,7 @@ import type {
           </span>
   
           <strong>
-            2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O
+            <EquacaoComEstadosFisicos texto="2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O" />
           </strong>
         </div>
   

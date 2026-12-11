@@ -1,5 +1,7 @@
 "use client";
 
+import EquacaoComEstadosFisicos from "@/components/EquacaoComEstadosFisicos";
+
 import { analysisPanelProps } from "@/components/AnalysisTabs";
 
 import {
@@ -753,11 +755,11 @@ export default function Permanganometria() {
             </span>
 
             <strong>
-              {ehFerro
+              <EquacaoComEstadosFisicos texto={ehFerro
                 ? "MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ ⇌ Mn²⁺ + 5 Fe³⁺ + 4 H₂O"
                 : ehPeroxido
                   ? "2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ ⇌ 2 Mn²⁺ + 5 O₂(g) + 8 H₂O"
-                  : "2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌ 2 Mn²⁺ + 10 CO₂(g) + 8 H₂O"}
+                  : "2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ ⇌ 2 Mn²⁺ + 10 CO₂(g) + 8 H₂O"} />
             </strong>
           </div>
 

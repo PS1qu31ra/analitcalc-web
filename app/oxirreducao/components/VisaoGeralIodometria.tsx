@@ -1,3 +1,5 @@
+import EquacaoComEstadosFisicos from "@/components/EquacaoComEstadosFisicos";
+
 export default function VisaoGeralIodometria() {
     return (
       <section className="oxirreducaoTabPanel">
@@ -92,7 +94,7 @@ export default function VisaoGeralIodometria() {
           </span>
   
           <strong>
-            Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻
+            <EquacaoComEstadosFisicos texto="Cl₂(g) + 3 I⁻ ⇌ 2 Cl⁻ + I₃⁻" />
           </strong>
         </div>
   
@@ -131,8 +133,7 @@ export default function VisaoGeralIodometria() {
             I₃⁻ pela reação com iodeto. A quantidade de
             tiossulfato necessária para consumir esse I₃⁻
             permite calcular a quantidade original de
-            cloro ativo. A indicação Cl₂(g) corresponde à reação de referência,
-            não ao estado físico da amostra.
+            cloro ativo. <EquacaoComEstadosFisicos texto="A indicação Cl₂(g) corresponde à reação de referência, não ao estado físico da amostra." />
           </p>
         </div>
   

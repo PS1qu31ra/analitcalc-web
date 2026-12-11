@@ -1,3 +1,5 @@
+import EquacaoComEstadosFisicos from "@/components/EquacaoComEstadosFisicos";
+
 import {
   PAR_DIOXIDO_CARBONO_ACIDO_OXALICO,
   PAR_FERRO_III_FERRO_II,
@@ -84,7 +86,7 @@ function NernstCard({ par, rotulo, numerador, denominador, nota }: {
         <span>)</span>
       </div>
       <small>E°red = {potencial(par.potencialPadraoReducao, true)} V a 25 °C.</small>
-      <p>{nota}</p>
+      <p><EquacaoComEstadosFisicos texto={nota} /></p>
     </div>
   );
 }
@@ -125,9 +127,9 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
           </div>
           <div className="reactionWideCard">
             <span>Par do analito · {dados.rotuloPar} — agente redutor</span>
-            <strong>{analito.semirreacaoReducao}</strong>
+            <strong><EquacaoComEstadosFisicos texto={analito.semirreacaoReducao} /></strong>
             <small>{analito.numeroEletrons} e⁻ · E°red = {potencial(eAnalito, true)} V{sistema === "oxalato" ? " (aproximado)" : ""}</small>
-            <p>{dados.explicacao} Por isso, a semirreação tabelada do analito deve ser invertida na dedução da reação global.</p>
+            <p><EquacaoComEstadosFisicos texto={`${dados.explicacao} Por isso, a semirreação tabelada do analito deve ser invertida na dedução da reação global.`} /></p>
           </div>
         </div>
         <p className="redoxDerivationFootnote">Valores a 25 °C, conforme os pares redox cadastrados no AnalitCalc.</p>
@@ -153,21 +155,21 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
           </article>
           <article className="redoxSourceReactionCard">
             <header><span>2. Oxidação — ânodo</span><span className="redoxOperationBadge redoxOperationBadge--inverted">⇌ invertida ×{fatorAnalito}</span></header>
-            <strong>{oxidacao}</strong>
+            <strong><EquacaoComEstadosFisicos texto={oxidacao} /></strong>
             <small>E°ox = −E°red = {potencial(-eAnalito, true)} V · {analito.numeroEletrons} e⁻</small>
             <div className="redoxAdjustedReaction">
-              <span>Após inversão e ajuste dos coeficientes</span><strong>{oxidacaoAjustada}</strong>
+              <span>Após inversão e ajuste dos coeficientes</span><strong><EquacaoComEstadosFisicos texto={oxidacaoAjustada} /></strong>
               <span>{fatorAnalito} × {analito.numeroEletrons} e⁻ = {eletrons} e⁻ liberados</span>
             </div>
           </article>
         </div>
         <div className="redoxAlgebraPanel">
           <span>3. Somatório das semirreações ajustadas</span>
-          <div className="redoxEquationOneLine" role="math" tabIndex={0}>{redEsq} + {oxEsq} ⇌ {redDir} + {oxDir}</div>
+          <div className="redoxEquationOneLine" role="math" tabIndex={0}><EquacaoComEstadosFisicos texto={`${redEsq} + ${oxEsq} ⇌ ${redDir} + ${oxDir}`} /></div>
           <div className="redoxAlgebraRule" />
           <small>{dados.cancelamento}</small>
           <div className="redoxDerivationResult">
-            <span>Reação global balanceada</span><strong>{dados.global}</strong>
+            <span>Reação global balanceada</span><strong><EquacaoComEstadosFisicos texto={dados.global} /></strong>
           </div>
         </div>
         <div className="redoxGlobalReactionCard">
@@ -196,7 +198,7 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
         </div>
         <div className="redoxDerivationNotice">
           <strong>Qual par controla o potencial?</strong>
-          <p>Antes do PE: predomina o par {dados.rotuloPar}, pois ainda há {dados.formula} em excesso e formação de {dados.produto}.</p>
+          <p>Antes do PE: predomina o par {dados.rotuloPar}, pois ainda há {dados.formula} em excesso e formação de <EquacaoComEstadosFisicos texto={dados.produto} />.</p>
           <p>No PE: a quantidade adicionada de titulante é estequiometricamente equivalente à de analito. Os pares apresentam um potencial comum no equilíbrio, obtido pelo modelo do sistema.</p>
           <p>Após o PE: predomina o par MnO₄⁻/Mn²⁺, devido ao excesso de permanganato.</p>
           <strong>E°global não é o potencial medido no PE.</strong>
@@ -205,7 +207,7 @@ export default function SemirreacoesPermanganometria({ sistema }: { sistema: Sis
       </div>
       <div className="oxirreducaoEducationalNote">
         <strong>Interpretação química e experimental</strong>
-        <p>{dados.observacao} O permanganato funciona como autoindicador: uma leve coloração rosa persistente indica pequeno excesso de titulante no ponto final visual, que não é necessariamente idêntico ao ponto de equivalência teórico.</p>
+        <p><EquacaoComEstadosFisicos texto={`${dados.observacao} O permanganato funciona como autoindicador: uma leve coloração rosa persistente indica pequeno excesso de titulante no ponto final visual, que não é necessariamente idêntico ao ponto de equivalência teórico.`} /></p>
       </div>
     </section>
   );

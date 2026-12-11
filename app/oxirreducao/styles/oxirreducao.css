@@ -4335,3 +4335,18 @@
   display: inline-block;
   white-space: nowrap;
 }
+
+
+/* Estados físicos das espécies químicas em subscrito, seguindo a convenção visual da precipitação. */
+.oxirreducaoPage .redoxTextWithPhysicalStates {
+  display: inline;
+}
+
+.oxirreducaoPage .redoxPhysicalState {
+  position: relative;
+  bottom: -0.2em;
+  margin-left: 0.04em;
+  font-size: 0.7em;
+  line-height: 1;
+  vertical-align: baseline;
+}
