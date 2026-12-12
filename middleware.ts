@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
       });
       if (session.refreshToken) {
         response.cookies.set(REFRESH_COOKIE, session.refreshToken, {
-          httpOnly: true, secure: true, sameSite: "lax", path: "/",
+          httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 400,
         });
       }
     }
@@ -32,5 +32,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api/sso$|api/sso/logout$|_next/static|_next/image|favicon.ico|icon.png).*)"],
+  matcher: ["/((?!api/analitbot-conhecimento/sso(?:/|$)|_next/static|_next/image|favicon.ico|icon.png).*)"],
 };
