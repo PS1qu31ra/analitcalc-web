@@ -1181,7 +1181,14 @@ export default function AnaliseInterferentes({
     }{" "}
     isolado
   </span>
-  <span><i className="precipitacaoInterferenceLegendPE" /> Pontos de equivalência (PE)</span>
+  <span>
+    <i aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", border: "2px solid #111827", background: "#fff", marginRight: 6 }} />
+    PE acumulados da mistura
+  </span>
+  <span>
+    <i aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", border: "2px dashed #2563eb", background: "#fff", marginRight: 6 }} />
+    PE individual de cada espécie
+  </span>
 </footer>
         </section>
       </div>
@@ -1908,6 +1915,42 @@ function GraficoInterferencias({
           indice
     );
 
+  function obterPYNoVolume(
+    pontos: typeof pontosPrincipal,
+    volumeAlvo: number
+  ): number | null {
+    const ordenados = [...pontos].sort((a, b) => a.volumeAdicionado - b.volumeAdicionado);
+    for (let i = 0; i < ordenados.length - 1; i += 1) {
+      const a = ordenados[i];
+      const b = ordenados[i + 1];
+      if (volumeAlvo >= a.volumeAdicionado && volumeAlvo <= b.volumeAdicionado) {
+        const fracao = b.volumeAdicionado === a.volumeAdicionado ? 0 :
+          (volumeAlvo - a.volumeAdicionado) / (b.volumeAdicionado - a.volumeAdicionado);
+        return a.pTitulante + (b.pTitulante - a.pTitulante) * fracao;
+      }
+    }
+    return null;
+  }
+
+  const seriesPE = curva.seriesIsoladas
+    .filter((serie) => Number.isFinite(serie.volumeEquivalencia) && serie.volumeEquivalencia > 0)
+    .sort((a, b) => a.ordemPrecipitacao - b.ordemPrecipitacao);
+
+  const marcadoresPEIndividuais = [
+    { serie: seriePrincipal, pontos: pontosPrincipal, cor: '#2563eb', nome: formulaPrincipal },
+    { serie: serieInterferente, pontos: pontosInterferente, cor: '#dc2626', nome: formulaInterferente },
+  ].map(({ serie, pontos, cor, nome }) => {
+    const p = obterPYNoVolume(pontos, serie.volumeEquivalencia);
+    return p === null ? null : { x: converterX(serie.volumeEquivalencia), y: converterY(p), volume: serie.volumeEquivalencia, cor, nome };
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+
+  let volumeAcumuladoPE = 0;
+  const marcadoresPEMistura = seriesPE.map((serie, indice) => {
+    volumeAcumuladoPE += serie.volumeEquivalencia;
+    const p = obterPYNoVolume(pontosMistura, volumeAcumuladoPE);
+    return p === null ? null : { x: converterX(volumeAcumuladoPE), y: converterY(p), volume: volumeAcumuladoPE, indice: indice + 1, formula: serie.formulaPrecipitado };
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+
   const inicioPrincipalValido =
     Number.isFinite(
       seriePrincipal.volumeInicio
@@ -1917,41 +1960,6 @@ function GraficoInterferencias({
     Number.isFinite(
       serieInterferente.volumeInicio
     );
-
-  // Marca o PE de cada precipitado nas curvas isoladas e na mistura.
-  function obterPontoNoPE(
-    pontos: typeof pontosPrincipal,
-    volumePE: number
-  ) {
-    if (!Number.isFinite(volumePE)) return null;
-    return pontos.reduce<(typeof pontosPrincipal)[number] | null>(
-      (maisProximo, ponto) => {
-        if (!maisProximo) return ponto;
-        return Math.abs(ponto.volumeAdicionado - volumePE) <
-          Math.abs(maisProximo.volumeAdicionado - volumePE)
-          ? ponto
-          : maisProximo;
-      },
-      null
-    );
-  }
-
-  const pePrincipal = obterPontoNoPE(
-    pontosPrincipal,
-    seriePrincipal.volumeEquivalencia
-  );
-  const peInterferente = obterPontoNoPE(
-    pontosInterferente,
-    serieInterferente.volumeEquivalencia
-  );
-  const peMisturaPrincipal = obterPontoNoPE(
-    pontosMistura,
-    seriePrincipal.volumeEquivalencia
-  );
-  const peMisturaInterferente = obterPontoNoPE(
-    pontosMistura,
-    serieInterferente.volumeEquivalencia
-  );
 
   return (
     <svg
@@ -2118,56 +2126,19 @@ function GraficoInterferencias({
         className="interferenceGraphCompetitor"
       />
 
-      {pePrincipal && (
-        <g>
-          <circle
-            cx={converterX(pePrincipal.volumeAdicionado)}
-            cy={converterY(pePrincipal.pTitulante)}
-            r="8"
-            fill="#2563eb"
-            stroke="#ffffff"
-            strokeWidth="3"
-          />
-          <title>PE de {formulaPrincipal}: {formatarNumeroBR(seriePrincipal.volumeEquivalencia, 3)} mL</title>
+      {marcadoresPEMistura.map((ponto) => (
+        <g key={`pe-mistura-${ponto.indice}`}>
+          <circle cx={ponto.x} cy={ponto.y} r="7" fill="#fff" stroke="#111827" strokeWidth="2.5" />
+          <circle cx={ponto.x} cy={ponto.y} r="2.5" fill="#111827" />
+          <title>{`PE${ponto.indice} da mistura — ${ponto.formula}: ${formatarNumeroBR(ponto.volume, 3)} mL`}</title>
         </g>
-      )}
-      {peInterferente && (
-        <g>
-          <circle
-            cx={converterX(peInterferente.volumeAdicionado)}
-            cy={converterY(peInterferente.pTitulante)}
-            r="8"
-            fill="#dc2626"
-            stroke="#ffffff"
-            strokeWidth="3"
-          />
-          <title>PE de {formulaInterferente}: {formatarNumeroBR(serieInterferente.volumeEquivalencia, 3)} mL</title>
+      ))}
+      {marcadoresPEIndividuais.map((ponto) => (
+        <g key={`pe-individual-${ponto.nome}`}>
+          <circle cx={ponto.x} cy={ponto.y} r="5.5" fill="#fff" stroke={ponto.cor} strokeWidth="2.5" />
+          <title>{`PE individual de ${ponto.nome}: ${formatarNumeroBR(ponto.volume, 3)} mL`}</title>
         </g>
-      )}
-      {peMisturaPrincipal && (
-        <circle
-          cx={converterX(peMisturaPrincipal.volumeAdicionado)}
-          cy={converterY(peMisturaPrincipal.pTitulante)}
-          r="6"
-          fill="#2563eb"
-          stroke="#ffffff"
-          strokeWidth="2"
-        >
-          <title>PE do principal na mistura: {formatarNumeroBR(seriePrincipal.volumeEquivalencia, 3)} mL</title>
-        </circle>
-      )}
-      {peMisturaInterferente && (
-        <circle
-          cx={converterX(peMisturaInterferente.volumeAdicionado)}
-          cy={converterY(peMisturaInterferente.pTitulante)}
-          r="6"
-          fill="#dc2626"
-          stroke="#ffffff"
-          strokeWidth="2"
-        >
-          <title>PE do interferente na mistura: {formatarNumeroBR(serieInterferente.volumeEquivalencia, 3)} mL</title>
-        </circle>
-      )}
+      ))}
 
       {inicioPrincipalValido && (
         <text x={margemEsquerda} y={27} className="interferenceGraphMainLabel">

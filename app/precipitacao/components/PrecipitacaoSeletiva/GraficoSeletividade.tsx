@@ -701,6 +701,16 @@ const larguraIntervalo =
         item !== null
     );
 
+    const pontosEquivalenciaIsolados = seriesValidas
+      .map((serie, indice) => {
+        const volumePE = serie.volumeEquivalencia;
+        if (!Number.isFinite(volumePE) || volumePE < volumeMinimo || volumePE > volumeMaximo) return null;
+        const yPE = obterYNoVolumePE(serie.pontos, volumePE);
+        if (yPE === null) return null;
+        return { id: serie.sal.id, formula: serie.sal.formulaExibicao, volumePE, x: converterX(volumePE), y: yPE, cor: obterCorPE(indice) };
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null);
+
     const marcadorConsultaValido =
     avaliacaoPonto !== null &&
     avaliacaoPonto
@@ -1815,33 +1825,26 @@ const larguraIntervalo =
         fill={ponto.cor}
       />
 
-      <text
-        x={ponto.x + 9}
-        y={ponto.y - 10 - (ponto.indice % 2) * 15}
-        fill={ponto.cor}
-        fontSize="11"
-        fontWeight="700"
-        paintOrder="stroke"
-        stroke="#ffffff"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      >
-        {`PE${ponto.indice + 1}`}
-      </text>
-
       <title>
         {`PE ${
           ponto.indice + 1
-        } da mistura — ${
+        } — ${
           ponto.formula
         } = ${formatarNumeroBR(
           ponto.volumePE,
           2
-        )} mL; marcador posicionado na curva cinza da mistura completa.`}
+        )} mL`}
       </title>
     </g>
   )
 )}
+
+{pontosEquivalenciaIsolados.map((ponto) => (
+  <g key={`pe-isolado-${ponto.id}`}>
+    <circle cx={ponto.x} cy={ponto.y} r="5.5" fill="#ffffff" stroke={ponto.cor} strokeWidth="2.2" strokeDasharray="3 2" vectorEffect="non-scaling-stroke" />
+    <title>{`PE individual — ${ponto.formula}: ${formatarNumeroBR(ponto.volumePE, 3)} mL`}</title>
+  </g>
+))}
 
 {marcadorConsultaValido &&
           avaliacaoPonto &&
@@ -2041,10 +2044,9 @@ const larguraIntervalo =
         </strong>
 
         <small>
-          PE1, PE2 e os seguintes indicam cada
-          equivalência acumulada da amostra total,
-          posicionada diretamente sobre a curva cinza
-          da mistura completa (não nas curvas isoladas).
+          Os círculos preenchidos indicam os PE acumulados
+          sobre a curva da mistura. Os círculos tracejados
+          indicam o PE de cada espécie isolada.
         </small>
       </div>
     </header>

@@ -969,6 +969,14 @@ const percentualReferenciaRemanescente =
       <i className="precipitacaoInterferenceLegendCompetitor" />
       {curvaInterferencia.formulaInterferente} isolado
     </span>
+    <span>
+      <i aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", border: "2px solid #111827", background: "#fff", marginRight: 6 }} />
+      PE acumulados da mistura
+    </span>
+    <span>
+      <i aria-hidden="true" style={{ display: "inline-block", width: 10, height: 10, borderRadius: "50%", border: "2px dashed #2563eb", background: "#fff", marginRight: 6 }} />
+      PE individual de cada espécie
+    </span>
   </footer>
 )}
 
@@ -1677,6 +1685,42 @@ type GraficoInterferenciasRetornoProps = {
             indice
       );
   
+    function obterPYNoVolume(
+      pontos: typeof pontosReferencia,
+      volumeAlvo: number
+    ): number | null {
+      const ordenados = [...pontos].sort((a, b) => a.volumeAdicionado - b.volumeAdicionado);
+      for (let i = 0; i < ordenados.length - 1; i += 1) {
+        const a = ordenados[i];
+        const b = ordenados[i + 1];
+        if (volumeAlvo >= a.volumeAdicionado && volumeAlvo <= b.volumeAdicionado) {
+          const fracao = b.volumeAdicionado === a.volumeAdicionado ? 0 :
+            (volumeAlvo - a.volumeAdicionado) / (b.volumeAdicionado - a.volumeAdicionado);
+          return a.pTitulante + (b.pTitulante - a.pTitulante) * fracao;
+        }
+      }
+      return null;
+    }
+
+    const seriesPE = curva.seriesIsoladas
+      .filter((serie) => Number.isFinite(serie.volumeEquivalencia) && serie.volumeEquivalencia > 0)
+      .sort((a, b) => a.ordemPrecipitacao - b.ordemPrecipitacao);
+
+    const marcadoresPEIndividuais = [
+      { serie: serieReferencia, pontos: pontosReferencia, cor: '#2563eb', nome: dados.formulaReferencia },
+      { serie: serieInterferente, pontos: pontosInterferente, cor: '#dc2626', nome: dados.formulaInterferente },
+    ].map(({ serie, pontos, cor, nome }) => {
+      const p = obterPYNoVolume(pontos, serie.volumeEquivalencia);
+      return p === null ? null : { x: converterX(serie.volumeEquivalencia), y: converterY(p), volume: serie.volumeEquivalencia, cor, nome };
+    }).filter((item): item is NonNullable<typeof item> => item !== null);
+
+    let volumeAcumuladoPE = 0;
+    const marcadoresPEMistura = seriesPE.map((serie, indice) => {
+      volumeAcumuladoPE += serie.volumeEquivalencia;
+      const p = obterPYNoVolume(pontosMistura, volumeAcumuladoPE);
+      return p === null ? null : { x: converterX(volumeAcumuladoPE), y: converterY(p), volume: volumeAcumuladoPE, indice: indice + 1, formula: serie.formulaPrecipitado };
+    }).filter((item): item is NonNullable<typeof item> => item !== null);
+
     const inicioReferenciaValido =
       Number.isFinite(
         serieReferencia.volumeInicio
@@ -1859,6 +1903,20 @@ type GraficoInterferenciasRetornoProps = {
           )}
           className="interferenceGraphCompetitor"
         />
+
+        {marcadoresPEMistura.map((ponto) => (
+          <g key={`pe-mistura-${ponto.indice}`}>
+            <circle cx={ponto.x} cy={ponto.y} r="7" fill="#fff" stroke="#111827" strokeWidth="2.5" />
+            <circle cx={ponto.x} cy={ponto.y} r="2.5" fill="#111827" />
+            <title>{`PE${ponto.indice} da mistura — ${ponto.formula}: ${formatarNumeroBR(ponto.volume, 3)} mL`}</title>
+          </g>
+        ))}
+        {marcadoresPEIndividuais.map((ponto) => (
+          <g key={`pe-individual-${ponto.nome}`}>
+            <circle cx={ponto.x} cy={ponto.y} r="5.5" fill="#fff" stroke={ponto.cor} strokeWidth="2.5" />
+            <title>{`PE individual de ${ponto.nome}: ${formatarNumeroBR(ponto.volume, 3)} mL`}</title>
+          </g>
+        ))}
   
         {inicioReferenciaValido && (
           <text x={margemEsquerda} y={27} className="interferenceGraphMainLabel">
