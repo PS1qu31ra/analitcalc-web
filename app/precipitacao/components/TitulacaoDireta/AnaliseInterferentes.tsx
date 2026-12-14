@@ -1962,6 +1962,7 @@ function GraficoInterferencias({
     );
 
   return (
+    <>
     <svg
       ref={graficoRef}
       viewBox={`0 0 ${largura} ${altura}`}
@@ -2171,5 +2172,38 @@ function GraficoInterferencias({
         p{curva.formulaTitulante}
       </text>
     </svg>
+    {(marcadoresPEMistura.length > 0 || marcadoresPEIndividuais.length > 0) && (
+      <section className="precipitacaoSelectivityPELegend">
+        <header className="precipitacaoSelectivityPELegendHeader">
+          <div>
+            <strong>Pontos de equivalência da mistura e das espécies isoladas</strong>
+            <small>Os círculos preenchidos identificam os PE acumulados da mistura; os círculos tracejados identificam o PE de cada espécie isolada.</small>
+          </div>
+        </header>
+        {marcadoresPEMistura.length > 0 && (
+          <>
+            <div className="precipitacaoSelectivityPELegendList">
+              {marcadoresPEMistura.map((ponto) => (
+                <article key={`legenda-pe-mistura-${ponto.indice}`} className="precipitacaoSelectivityPELegendItem">
+                  <span className="precipitacaoSelectivityPELegendMarker" style={{ borderColor: "#111827" }} aria-hidden="true"><i style={{ backgroundColor: "#111827" }} /></span>
+                  <div><span>PE {ponto.indice} — mistura</span><strong>{ponto.formula}</strong><small>{formatarNumeroBR(ponto.volume, 3)} mL de {curva.formulaTitulante}</small></div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+        {marcadoresPEIndividuais.length > 0 && (
+          <div className="precipitacaoSelectivityPELegendList" style={{ marginTop: "0.75rem" }}>
+            {marcadoresPEIndividuais.map((ponto) => (
+              <article key={`legenda-pe-individual-${ponto.nome}`} className="precipitacaoSelectivityPELegendItem">
+                <span className="precipitacaoSelectivityPELegendMarker" style={{ borderColor: ponto.cor, borderStyle: "dashed" }} aria-hidden="true" />
+                <div><span>PE individual</span><strong>{ponto.nome}</strong><small>{formatarNumeroBR(ponto.volume, 3)} mL de {curva.formulaTitulante}</small></div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    )}
+    </>
   );
 }
