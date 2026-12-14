@@ -1997,6 +1997,7 @@ const percentualComplexadoSimuladoEfeito =
             : "riskBadge low"
       }
     >
+      {riscoGlobalInterferentes === "ALTO" ? "⚠ " : riscoGlobalInterferentes === "MODERADO" ? "◐ " : riscoGlobalInterferentes === "BAIXO" ? "✓ " : "• "}
       {riscoGlobalInterferentes}
     </strong>
 
@@ -2136,7 +2137,10 @@ const percentualComplexadoSimuladoEfeito =
 
           <div className="interferenceMiniCard">
             <span>Risco</span>
-            <strong>{item.risco}</strong>
+            <strong className={`interferenceRiskSignal ${classeRisco}`}>
+              {classeRisco === "high" ? "⚠ " : classeRisco === "medium" ? "◐ " : "✓ "}
+              {item.risco}
+            </strong>
           </div>
         </div>
       );

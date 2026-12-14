@@ -7,7 +7,6 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Header } from "../components/Header";
 import { AnalitBotProvider } from "./contexts/AnalitBotContext";
-import AnalitoMaintenanceFloating from "../components/AnalitoMaintenanceFloating";
 
 export const metadata: Metadata = {
   title: "AnalitCalc",
@@ -26,7 +25,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Header />
           {children}
         </AnalitBotProvider>
-        <AnalitoMaintenanceFloating />
         <Analytics />
       </body>
     </html>

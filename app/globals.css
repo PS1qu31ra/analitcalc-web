@@ -6996,3 +6996,21 @@ div.precipitacaoDirectTabSummary > article,
 .consultaDerivadasForm input { flex: 1 1 160px; min-width: 0; padding: 12px; border: 1px solid #d0d5dd; border-radius: 10px; background: #fff; }
 .consultaDerivadasResultados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; }
 .consultaDerivadasResultados .resultCard { min-width: 0; overflow-wrap: anywhere; }
+
+
+/* Indicadores compactos de risco na análise de interferentes. */
+.interferenceRiskSignal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem !important;
+  line-height: 1.2;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.interferenceRiskSignal.high { background: #fee2e2; color: #991b1b; }
+.interferenceRiskSignal.medium { background: #ffedd5; color: #9a3412; }
+.interferenceRiskSignal.low { background: #dcfce7; color: #166534; }

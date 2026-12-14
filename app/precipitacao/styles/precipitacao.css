@@ -4950,6 +4950,18 @@
   background: #2563eb;
 }
 
+ .precipitacaoInterferenceLegend i.precipitacaoInterferenceLegendPE {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #64748b;
+  vertical-align: middle;
+}
+
 .precipitacaoInterferenceLegendCompetitor {
   border-top: 3px dashed #dc2626;
 }
