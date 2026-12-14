@@ -8,21 +8,21 @@ export type AnalitCalcModule = {
 
 export const modules: AnalitCalcModule[] = [
   {
-    title: "Titulação por complexação",
-    description:
-      "Cálculo de pM, metal livre, complexo formado, percentual complexado, região da titulação e interpretação dos resultados.",
-    href: "/complexometria",
-    status: "Disponível",
-    area: "Equilíbrio e titulação",
-  },
-
-  {
     title: "Titulação ácido-base",
     description:
       "Estrutura para titulações de ácidos monopróticos, bases monobásicas, ácidos polipróticos e bases polibásicas, com curvas de pH, regiões tampão, indicadores e base do cálculo.",
     href: "/acido-base",
     status: "Disponível",
     area: "Equilíbrio ácido-base",
+  },
+
+  {
+    title: "Titulação por complexação",
+    description:
+      "Cálculo de pM, metal livre, complexo formado, percentual complexado, região da titulação e interpretação dos resultados.",
+    href: "/complexometria",
+    status: "Disponível",
+    area: "Equilíbrio e titulação",
   },
 
   {
@@ -39,7 +39,7 @@ export const modules: AnalitCalcModule[] = [
     description:
       "Titulações redox com balanço eletrônico, potenciais padrão de redução, equação de Nernst, estequiometria e curvas potenciométricas E × V.",
     href: "/oxirreducao",
-    status: "Em desenvolvimento",
+    status: "Disponível",
     area: "Equilíbrio e titulação redox",
   },
 ];

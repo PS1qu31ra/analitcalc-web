@@ -1815,15 +1815,29 @@ const larguraIntervalo =
         fill={ponto.cor}
       />
 
+      <text
+        x={ponto.x + 9}
+        y={ponto.y - 10 - (ponto.indice % 2) * 15}
+        fill={ponto.cor}
+        fontSize="11"
+        fontWeight="700"
+        paintOrder="stroke"
+        stroke="#ffffff"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      >
+        {`PE${ponto.indice + 1}`}
+      </text>
+
       <title>
         {`PE ${
           ponto.indice + 1
-        } — ${
+        } da mistura — ${
           ponto.formula
         } = ${formatarNumeroBR(
           ponto.volumePE,
           2
-        )} mL`}
+        )} mL; marcador posicionado na curva cinza da mistura completa.`}
       </title>
     </g>
   )
@@ -2027,9 +2041,10 @@ const larguraIntervalo =
         </strong>
 
         <small>
-          Os marcadores circulares indicam os
-          volumes de equivalência acumulados
-          sobre a curva cinza da mistura.
+          PE1, PE2 e os seguintes indicam cada
+          equivalência acumulada da amostra total,
+          posicionada diretamente sobre a curva cinza
+          da mistura completa (não nas curvas isoladas).
         </small>
       </div>
     </header>
