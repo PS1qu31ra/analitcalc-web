@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 type EquacaoComEstadosFisicosProps = {
   texto: string;
   className?: string;
@@ -13,19 +11,21 @@ export default function EquacaoComEstadosFisicos({
   texto,
   className,
 }: EquacaoComEstadosFisicosProps) {
-  const partes = texto.split(/(\((?:aq|s|l|g)\))/gi);
+  // Cada captura mantém juntos o coeficiente, a espécie e o estado físico.
+  const partes = texto.split(/((?:\d+ |½ )?[^\s()]*\((?:aq|s|l|g)\))/gi);
 
   return (
-    <span className={["redoxTextWithPhysicalStates", className ?? ""].join(" ")} aria-label={texto}>
-      {partes.map((parte, indice): ReactNode =>
-        /^\((aq|s|l|g)\)$/i.test(parte) ? (
-          <sub key={`${parte}-${indice}`} className="redoxPhysicalState">
-            {parte}
-          </sub>
-        ) : (
-          <span key={`${parte}-${indice}`}>{parte}</span>
-        )
-      )}
+    <span className={["redoxTextWithPhysicalStates", className].filter(Boolean).join(" ")} aria-label={texto}>
+      {partes.map((parte, indice) => {
+        if (indice % 2 === 0) return parte;
+
+        const inicioEstado = parte.indexOf("(");
+        return (
+          <span key={indice} className="redoxSpeciesWithState">
+            {parte.slice(0, inicioEstado)}<sub className="redoxPhysicalState">{parte.slice(inicioEstado)}</sub>
+          </span>
+        );
+      })}
     </span>
   );
 }

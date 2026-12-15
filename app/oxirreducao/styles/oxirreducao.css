@@ -515,7 +515,7 @@
     color: #ffffff;
   }
   
-  .oxirreducaoReactionBox span {
+  .oxirreducaoReactionBox > span {
     display: block;
     margin-bottom: 8px;
     color: #d4d4d8;
@@ -957,7 +957,7 @@
   background: #fafafa;
 }
 
-.oxirreducaoOverviewGrid span {
+.oxirreducaoOverviewGrid article > span {
   display: block;
 
   margin-bottom: 7px;
@@ -995,8 +995,8 @@
   color: #ffffff;
 }
 
-.oxirreducaoOverviewReaction span,
-.oxirreducaoGlobalEquation span {
+.oxirreducaoOverviewReaction > span,
+.oxirreducaoGlobalEquation > span {
   display: block;
 
   margin-bottom: 8px;
@@ -1181,7 +1181,7 @@
   background: #fafafa;
 }
 
-.oxirreducaoEquationFlow article span {
+.oxirreducaoEquationFlow article > span {
   display: block;
 
   margin-bottom: 7px;
@@ -2567,7 +2567,7 @@
 }
 
 
-.oxirreducaoConcentracaoComparison span {
+.oxirreducaoConcentracaoComparison article > span {
   display: block;
 
   margin-bottom: 7px;
@@ -2578,7 +2578,7 @@
 
   font-weight: 900;
 
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 
@@ -4283,12 +4283,12 @@
 .permanganometriaSemirreacoes > .resultsPanel {
   min-width: 0;
 }
-.permanganometriaSemirreacoes .reactionWideCard > p {
+.oxirreducaoPage .reactionWideCard > p {
   margin: 12px 0 0;
   color: #475467;
   line-height: 1.65;
 }
-.permanganometriaSemirreacoes .reactionWideCard > small {
+.oxirreducaoPage .reactionWideCard > small {
   display: block;
   margin-top: 10px;
   color: #475467;
@@ -4337,9 +4337,44 @@
 }
 
 
-/* Estados físicos das espécies químicas em subscrito, seguindo a convenção visual da precipitação. */
+/* Os rótulos também podem conter pares químicos, como Fe³⁺/Fe²⁺ e MnO₄⁻/Mn²⁺. */
+.oxirreducaoPage .reactionWideCard > span,
+.oxirreducaoPage .redoxHalfReactionCard > span,
+.oxirreducaoPage .redoxReactionCardHeader > span:first-child {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.oxirreducaoPage .reactionWideCard > strong {
+  word-break: normal;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .oxirreducaoPage .reactionWideCard {
+    padding-inline: 12px;
+  }
+
+  .oxirreducaoPage .reactionWideCard > strong {
+    font-size: clamp(1rem, 5vw, 1.15rem);
+    word-spacing: normal;
+  }
+}
+
+/* A frase pode quebrar entre termos, mas o estado físico acompanha a espécie. */
 .oxirreducaoPage .redoxTextWithPhysicalStates {
   display: inline;
+  text-transform: none;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.oxirreducaoPage .redoxSpeciesWithState {
+  white-space: nowrap;
 }
 
 .oxirreducaoPage .redoxPhysicalState {
@@ -4347,6 +4382,6 @@
   bottom: -0.2em;
   margin-left: 0.04em;
   font-size: 0.7em;
-  line-height: 1;
+  line-height: 0;
   vertical-align: baseline;
 }

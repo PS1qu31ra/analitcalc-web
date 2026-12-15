@@ -2885,7 +2885,7 @@ section.container.calculatorSection + section.container.calculatorSection {
   text-align: center;
 }
 
-.reactionWideCard span {
+.reactionWideCard > span {
   display: block;
   margin-bottom: 12px;
   color: #667085;
@@ -6534,7 +6534,7 @@ section.container.calculatorSection + section.container.calculatorSection {
   text-align: left;
 }
 
-.redoxHalfReactionCard span,
+.redoxHalfReactionCard > span,
 .redoxGlobalReactionCard > span,
 .redoxPotentialResult > span,
 .redoxDerivationNotice > span {
